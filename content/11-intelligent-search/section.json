@@ -1,0 +1,5 @@
+{
+  "title": "Intelligent search",
+  "blurb": "Full-text, vector and hybrid search: the vector type, vector indexes, ANN and ENN, distance metrics and reciprocal rank fusion.",
+  "icon": "search"
+}

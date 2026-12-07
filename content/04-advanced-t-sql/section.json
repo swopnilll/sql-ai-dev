@@ -1,0 +1,5 @@
+{
+  "title": "Advanced T-SQL",
+  "blurb": "CTEs, window functions, JSON functions, regular expressions, fuzzy string matching, graph MATCH, correlated queries and error handling.",
+  "icon": "code"
+}

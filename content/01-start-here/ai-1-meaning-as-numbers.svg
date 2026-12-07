@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three texts go into an embedding model and come out as vectors. On a map of meaning, the question about keeping coffee hot and the product that holds the temperature are near each other. The USB cable is far from both.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+    .v { font-size: 12px; fill: #efe7dd; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .4; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">An embedding is the meaning of a text, as numbers</text>
+
+  <!-- texts -->
+  <text x="50" y="92" class="k">1  TEXT</text>
+  <rect x="50" y="104" width="300" height="84" rx="14" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="70" y="134" class="k" style="fill:#0f4c8a">THE QUESTION</text>
+  <text x="70" y="160" font-size="14.500" font-weight="700" style="fill:#0f4c8a">"keep my coffee hot"</text>
+  <rect x="50" y="204" width="300" height="84" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="70" y="234" class="k" style="fill:#1f5c38">PRODUCT 17</text>
+  <text x="70" y="260" font-size="14.500" font-weight="700" style="fill:#1f5c38">"holds the temperature"</text>
+  <rect x="50" y="304" width="300" height="84" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="70" y="334" class="k" style="fill:#8f1c2a">PRODUCT 63</text>
+  <text x="70" y="360" font-size="14.500" font-weight="700" style="fill:#8f1c2a">"USB cable, 2 m"</text>
+
+  <!-- model -->
+  <path class="march" d="M350 146H392" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <path class="march" d="M350 246H392" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <path class="march" d="M350 346H392" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="400" y="92" class="k">2  VECTOR</text>
+  <rect x="400" y="104" width="300" height="284" rx="16" fill="#1e1a17"/>
+  <text x="420" y="134" class="k" style="fill:#ffd978">EMBEDDING MODEL RETURNS</text>
+  <text x="420" y="162" class="m v" xml:space="preserve">[ 0.021, -0.513,  0.334, … ]</text>
+  <text x="420" y="182" class="m v" style="fill:#b9ada0">1,536 numbers</text>
+  <text x="420" y="254" class="m v" xml:space="preserve">[ 0.018, -0.497,  0.351, … ]</text>
+  <text x="420" y="274" class="m v" style="fill:#9ece6a">nearly the same numbers</text>
+  <text x="420" y="346" class="m v" xml:space="preserve">[-0.402,  0.118, -0.276, … ]</text>
+  <text x="420" y="366" class="m v" style="fill:#ff9aa5">very different numbers</text>
+
+  <!-- map of meaning -->
+  <path class="march" d="M700 246H742" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="750" y="92" class="k">3  DISTANCE</text>
+  <rect x="750" y="104" width="400" height="284" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <path d="M790 350V130M790 350H1120" stroke="#d5cec2" stroke-width="1.500" fill="none"/>
+  <line x1="872" y1="188" x2="910" y2="168" stroke="#2b7a4b" stroke-width="2.500"/>
+  <line x1="880" y1="196" x2="1052" y2="312" stroke="#c0283a" stroke-width="2" stroke-dasharray="5 6"/>
+  <circle class="pulse" cx="866" cy="191" r="9" fill="#1668b8"/>
+  <circle cx="916" cy="165" r="9" fill="#2b7a4b"/>
+  <circle cx="1058" cy="316" r="9" fill="#c0283a"/>
+  <text x="806" y="222" font-size="13" font-weight="700" style="fill:#0f4c8a">the question</text>
+  <text x="934" y="162" font-size="13" font-weight="700" style="fill:#1f5c38">travel mug</text>
+  <text x="934" y="180" font-size="12.500" style="fill:#1f5c38">distance 0.31</text>
+  <text x="1040" y="350" font-size="13" font-weight="700" text-anchor="end" style="fill:#8f1c2a">USB cable</text>
+  <text x="1040" y="368" font-size="12.500" text-anchor="end" style="fill:#8f1c2a">distance 0.92</text>
+
+  <!-- bottom -->
+  <rect x="50" y="410" width="540" height="76" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="74" y="442" font-size="15" font-weight="700" style="fill:#1f5c38">Near: a similar meaning</text>
+  <text x="74" y="466" font-size="14" style="fill:#1f5c38">No word is the same. The vectors are near.</text>
+  <rect x="610" y="410" width="540" height="76" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="634" y="442" font-size="15" font-weight="700" style="fill:#8f1c2a">Far: a different meaning</text>
+  <text x="634" y="466" font-size="14" style="fill:#8f1c2a">A search by distance puts this row last.</text>
+  <rect x="50" y="504" width="1100" height="66" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="544" font-size="17" text-anchor="middle" font-weight="700">The real space has 1,536 dimensions. The picture shows two. The idea is the same.</text>
+</svg>

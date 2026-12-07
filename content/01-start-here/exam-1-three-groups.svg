@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Exam DP-800 has three skill groups. Design and develop database solutions is 35 to 40 percent, with four skill areas. Secure, optimize, and deploy database solutions is 35 to 40 percent, with four skill areas. Implement AI capabilities in database solutions is 25 to 30 percent, with three skill areas. The pass mark is 700.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .t { font-size: 18px; font-weight: 700; }
+    .w { font-size: 34px; font-weight: 700; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .a { font-size: 15px; font-weight: 700; }
+    .c { font-size: 12.5px; fill: #4a4239; }
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @media (prefers-reduced-motion: reduce) { .grow { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Three skill groups, twelve skill areas</text>
+
+  <!-- weight bar -->
+  <rect x="50" y="74" width="1100" height="18" rx="9" fill="#efe9e0"/>
+  <rect class="grow" x="50" y="74" width="412" height="18" rx="9" fill="#1668b8"/>
+  <rect class="grow" x="466" y="74" width="412" height="18" fill="#2b7a4b" style="animation-delay:.25s"/>
+  <rect class="grow" x="882" y="74" width="268" height="18" rx="9" fill="#b97500" style="animation-delay:.5s"/>
+
+  <!-- group 1 -->
+  <rect x="50" y="112" width="412" height="398" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="74" y="142" class="k" style="fill:#0f4c8a">GROUP 1</text>
+  <text x="74" y="184" class="w" style="fill:#0f4c8a">35–40%</text>
+  <text x="74" y="214" class="t" style="fill:#0f4c8a">Design and develop</text>
+  <g>
+    <rect x="70" y="232" width="372" height="58" rx="10" fill="#ffffff" stroke="#b9d6f0"/>
+    <text x="86" y="256" class="a">Database objects</text>
+    <text x="86" y="276" class="c">Tables, indexes, constraints, JSON, partitioning</text>
+    <rect x="70" y="298" width="372" height="58" rx="10" fill="#ffffff" stroke="#b9d6f0"/>
+    <text x="86" y="322" class="a">Programmability objects</text>
+    <text x="86" y="342" class="c">Views, functions, procedures, triggers</text>
+    <rect x="70" y="364" width="372" height="58" rx="10" fill="#ffffff" stroke="#b9d6f0"/>
+    <text x="86" y="388" class="a">Advanced T-SQL</text>
+    <text x="86" y="408" class="c">CTEs, windows, JSON, regex, fuzzy, graph</text>
+    <rect x="70" y="430" width="372" height="58" rx="10" fill="#ffffff" stroke="#b9d6f0"/>
+    <text x="86" y="454" class="a">AI-assisted tools</text>
+    <text x="86" y="474" class="c">GitHub Copilot, Copilot in Fabric, MCP</text>
+  </g>
+
+  <!-- group 2 -->
+  <rect x="478" y="112" width="400" height="398" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="502" y="142" class="k" style="fill:#1f5c38">GROUP 2</text>
+  <text x="502" y="184" class="w" style="fill:#1f5c38">35–40%</text>
+  <text x="502" y="214" class="t" style="fill:#1f5c38">Secure, optimize, deploy</text>
+  <g>
+    <rect x="498" y="232" width="360" height="58" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+    <text x="514" y="256" class="a">Security and compliance</text>
+    <text x="514" y="276" class="c">Encryption, masking, RLS, auditing, endpoints</text>
+    <rect x="498" y="298" width="360" height="58" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+    <text x="514" y="322" class="a">Performance</text>
+    <text x="514" y="342" class="c">Isolation levels, plans, Query Store, deadlocks</text>
+    <rect x="498" y="364" width="360" height="58" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+    <text x="514" y="388" class="a">CI/CD with SQL Database Projects</text>
+    <text x="514" y="408" class="c">Source control, tests, drift, pipelines</text>
+    <rect x="498" y="430" width="360" height="58" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+    <text x="514" y="454" class="a">Azure integration</text>
+    <text x="514" y="474" class="c">Data API builder, Azure Monitor, CDC and CES</text>
+  </g>
+
+  <!-- group 3 -->
+  <rect x="894" y="112" width="256" height="398" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="914" y="142" class="k" style="fill:#7a5000">GROUP 3</text>
+  <text x="914" y="184" class="w" style="fill:#7a5000">25–30%</text>
+  <text x="914" y="214" class="t" style="fill:#7a5000">AI capabilities</text>
+  <g>
+    <rect x="910" y="232" width="224" height="58" rx="10" fill="#ffffff" stroke="#ecd9a6"/>
+    <text x="924" y="256" class="a">Models and embeddings</text>
+    <text x="924" y="276" class="c">External models, chunks</text>
+    <rect x="910" y="298" width="224" height="58" rx="10" fill="#ffffff" stroke="#ecd9a6"/>
+    <text x="924" y="322" class="a">Intelligent search</text>
+    <text x="924" y="342" class="c">Full-text, vector, hybrid, RRF</text>
+    <rect x="910" y="364" width="224" height="58" rx="10" fill="#ffffff" stroke="#ecd9a6"/>
+    <text x="924" y="388" class="a">RAG</text>
+    <text x="924" y="408" class="c">Prompt, call the model, extract</text>
+  </g>
+  <text x="1022" y="462" font-size="12.500" text-anchor="middle" style="fill:#7a5000">The smallest group,</text>
+  <text x="1022" y="480" font-size="12.500" text-anchor="middle" style="fill:#7a5000">and the newest material.</text>
+
+  <rect x="50" y="526" width="1100" height="50" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="557" font-size="16" text-anchor="middle" font-weight="700">Pass mark: 700 of 1,000. About three quarters of the exam is not AI.</text>
+</svg>

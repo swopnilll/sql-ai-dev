@@ -1,0 +1,5 @@
+{
+  "title": "Retrieval-augmented generation",
+  "blurb": "Turn rows into JSON, build a prompt, call a language model with sp_invoke_external_rest_endpoint and read its answer.",
+  "icon": "chat"
+}

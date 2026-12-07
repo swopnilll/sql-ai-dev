@@ -1,0 +1,5 @@
+{
+  "title": "Programmability objects",
+  "blurb": "Views, scalar and table-valued functions, stored procedures and triggers.",
+  "icon": "function"
+}

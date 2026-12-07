@@ -1,0 +1,5 @@
+{
+  "title": "Models and embeddings",
+  "blurb": "External models, which columns to embed, chunks, how to generate embeddings and how to keep them up to date.",
+  "icon": "vector"
+}

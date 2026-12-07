@@ -1,0 +1,5 @@
+{
+  "title": "CI/CD with SQL Database Projects",
+  "blurb": "SDK-style projects, source control, tests, reference data, schema drift, secrets and the controls on a deployment pipeline.",
+  "icon": "branch"
+}

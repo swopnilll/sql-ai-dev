@@ -1,0 +1,5 @@
+{
+  "title": "Security and compliance",
+  "blurb": "Always Encrypted, Dynamic Data Masking, Row-Level Security, permissions, passwordless access, auditing, and secure model and API endpoints.",
+  "icon": "shield"
+}
