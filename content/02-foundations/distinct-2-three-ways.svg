@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three ways the engine removes duplicates. Hash Match puts each value in a numbered bucket in memory and looks in one bucket for each row. Distinct Sort sorts the rows so that equal values are next to each other. Stream Aggregate reads an index that is already in order and remembers only the last value. If memory is too small, hash and sort write a part of their work to tempdb, which is called a spill.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 19px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .b { font-size: 12.5px; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    .p2 { animation-delay: .6s; } .p3 { animation-delay: 1.200s; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Three ways to find the duplicates</text>
+
+  <!-- hash -->
+  <rect x="50" y="76" width="354" height="340" rx="18" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="72" y="106" class="k" style="fill:#0f4c8a">1  HASH MATCH</text>
+  <text x="72" y="134" class="t" style="fill:#0f4c8a">Calculate the place</text>
+  <g class="m b">
+    <rect x="72" y="154" width="44" height="30" rx="6" fill="#1668b8"/><text x="94" y="174" text-anchor="middle" style="fill:#fff;font-weight:700">1</text>
+    <rect class="pulse" x="122" y="154" width="260" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="136" y="174">Red</text>
+    <rect x="72" y="188" width="44" height="30" rx="6" fill="#1668b8"/><text x="94" y="208" text-anchor="middle" style="fill:#fff;font-weight:700">2</text>
+    <rect x="122" y="188" width="260" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0" stroke-dasharray="4 4"/>
+    <rect x="72" y="222" width="44" height="30" rx="6" fill="#1668b8"/><text x="94" y="242" text-anchor="middle" style="fill:#fff;font-weight:700">3</text>
+    <rect x="122" y="222" width="260" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0" stroke-dasharray="4 4"/>
+    <rect x="72" y="256" width="44" height="30" rx="6" fill="#1668b8"/><text x="94" y="276" text-anchor="middle" style="fill:#fff;font-weight:700">4</text>
+    <rect class="pulse p2" x="122" y="256" width="260" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="136" y="276">Black</text>
+    <rect x="72" y="290" width="44" height="30" rx="6" fill="#1668b8"/><text x="94" y="310" text-anchor="middle" style="fill:#fff;font-weight:700">5</text>
+    <rect x="122" y="290" width="260" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0" stroke-dasharray="4 4"/>
+    <rect x="72" y="324" width="44" height="30" rx="6" fill="#1668b8"/><text x="94" y="344" text-anchor="middle" style="fill:#fff;font-weight:700">6</text>
+    <rect class="pulse p3" x="122" y="324" width="260" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="136" y="344">Silver</text>
+  </g>
+  <text x="72" y="380" class="c" style="fill:#0f4c8a">hash(value) gives the bucket number.</text>
+  <text x="72" y="400" class="c" style="fill:#0f4c8a">One look in one bucket for each row.</text>
+
+  <!-- sort -->
+  <rect x="423" y="76" width="354" height="340" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="445" y="106" class="k" style="fill:#7a5000">2  DISTINCT SORT</text>
+  <text x="445" y="134" class="t" style="fill:#7a5000">Put them in order</text>
+  <g class="m b">
+    <rect x="445" y="154" width="310" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="459" y="174" style="font-weight:700">Black</text><text x="741" y="174" text-anchor="end" style="fill:#1f5c38">keep</text>
+    <rect x="445" y="188" width="310" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="459" y="208" opacity=".4">Black</text><text x="741" y="208" text-anchor="end" opacity=".5">same as above</text>
+    <rect x="445" y="222" width="310" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="459" y="242" opacity=".4">Black</text><text x="741" y="242" text-anchor="end" opacity=".5">same as above</text>
+    <rect x="445" y="256" width="310" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="459" y="276" style="font-weight:700">Red</text><text x="741" y="276" text-anchor="end" style="fill:#1f5c38">keep</text>
+    <rect x="445" y="290" width="310" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="459" y="310" opacity=".4">Red</text><text x="741" y="310" text-anchor="end" opacity=".5">same as above</text>
+    <rect x="445" y="324" width="310" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="459" y="344" style="font-weight:700">Silver</text><text x="741" y="344" text-anchor="end" style="fill:#1f5c38">keep</text>
+  </g>
+  <text x="445" y="380" class="c" style="fill:#7a5000">The sort is the costly part.</text>
+  <text x="445" y="400" class="c" style="fill:#7a5000">After it, duplicates are neighbours.</text>
+
+  <!-- stream -->
+  <rect x="796" y="76" width="354" height="340" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="818" y="106" class="k" style="fill:#1f5c38">3  STREAM AGGREGATE</text>
+  <text x="818" y="134" class="t" style="fill:#1f5c38">The order is already there</text>
+  <rect x="818" y="154" width="310" height="96" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="834" y="180" class="k" style="fill:#1f5c38">INDEX ON COLOR</text>
+  <text x="834" y="208" class="m b">Black · Black · Black · Red ·</text>
+  <text x="834" y="230" class="m b">Red · Silver</text>
+  <rect x="818" y="262" width="310" height="92" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="834" y="288" class="k" style="fill:#1f5c38">THE ENGINE REMEMBERS</text>
+  <text x="834" y="318" class="m" font-size="15" font-weight="700">1 value: the last one</text>
+  <text x="834" y="340" class="c">No hash table. No sort.</text>
+  <text x="818" y="380" class="c" style="fill:#1f5c38">Same idea as the sort, but the index</text>
+  <text x="818" y="400" class="c" style="fill:#1f5c38">did the sorting before. The cheapest.</text>
+
+  <!-- memory and tempdb -->
+  <rect x="50" y="434" width="727" height="70" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="462" class="k" style="fill:#8f1c2a">WAYS 1 AND 2 NEED MEMORY</text>
+  <text x="74" y="488" font-size="14" style="fill:#8f1c2a">Too little memory: a part of the work is written to tempdb. This is a spill.</text>
+  <rect x="796" y="434" width="354" height="70" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="818" y="462" class="k" style="fill:#1f5c38">WAY 3 NEEDS NEARLY NONE</text>
+  <text x="818" y="488" font-size="14" style="fill:#1f5c38">It cannot spill.</text>
+
+  <rect x="50" y="520" width="1100" height="56" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="554" font-size="17" text-anchor="middle" font-weight="700">The optimizer chooses the way. No temporary table is made.</text>
+</svg>

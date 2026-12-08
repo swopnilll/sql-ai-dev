@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One SELECT statement, drawn as one large box. Inside it are six lines, and each line is one clause: SELECT, FROM, WHERE, GROUP BY, HAVING and ORDER BY. Only the SELECT clause is required. Inside a clause there are smaller parts: a keyword, an expression and a predicate.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .cd { font-size: 15px; fill: #efe7dd; }
+    .kw { fill: #7dcfff; font-weight: 700; }
+    .l { font-size: 13px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .pulse { animation: pulse 2.200s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One statement, six clauses</text>
+
+  <!-- the statement -->
+  <rect class="pulse" x="50" y="76" width="760" height="330" rx="18" fill="none" stroke="#b97500" stroke-width="3"/>
+  <rect x="58" y="84" width="744" height="314" rx="12" fill="#1e1a17"/>
+  <text x="80" y="112" class="k" style="fill:#ffd978">THE STATEMENT: ALL OF THIS. IT RUNS.</text>
+
+  <g class="m cd">
+    <rect x="76" y="126" width="708" height="38" rx="8" fill="#2c2622" stroke="#2b7a4b" stroke-width="1.500"/>
+    <text x="92" y="150" xml:space="preserve"><tspan class="kw">SELECT</tspan>   Color, COUNT(*) AS Products</text>
+    <rect x="76" y="170" width="708" height="38" rx="8" fill="#2c2622" stroke="#4a4239"/>
+    <text x="92" y="194" xml:space="preserve"><tspan class="kw">FROM</tspan>     SalesLT.Product</text>
+    <rect x="76" y="214" width="708" height="38" rx="8" fill="#2c2622" stroke="#4a4239"/>
+    <text x="92" y="238" xml:space="preserve"><tspan class="kw">WHERE</tspan>    ListPrice &gt; 100</text>
+    <rect x="76" y="258" width="708" height="38" rx="8" fill="#2c2622" stroke="#4a4239"/>
+    <text x="92" y="282" xml:space="preserve"><tspan class="kw">GROUP BY</tspan> Color</text>
+    <rect x="76" y="302" width="708" height="38" rx="8" fill="#2c2622" stroke="#4a4239"/>
+    <text x="92" y="326" xml:space="preserve"><tspan class="kw">HAVING</tspan>   COUNT(*) &gt; 5</text>
+    <rect x="76" y="346" width="708" height="38" rx="8" fill="#2c2622" stroke="#4a4239"/>
+    <text x="92" y="370" xml:space="preserve"><tspan class="kw">ORDER BY</tspan> Products DESC;</text>
+  </g>
+
+  <!-- clause labels -->
+  <g class="l">
+    <text x="832" y="150" style="fill:#1f5c38">1  SELECT clause · required</text>
+    <text x="832" y="194">2  FROM clause</text>
+    <text x="832" y="238">3  WHERE clause</text>
+    <text x="832" y="282">4  GROUP BY clause</text>
+    <text x="832" y="326">5  HAVING clause</text>
+    <text x="832" y="370">6  ORDER BY clause</text>
+  </g>
+  <text x="832" y="106" class="k" style="fill:#6d635a">EACH LINE: ONE CLAUSE. A PART.</text>
+
+  <!-- smaller parts -->
+  <text x="50" y="440" class="k" style="fill:#6d635a">INSIDE A CLAUSE</text>
+  <rect x="50" y="452" width="354" height="56" rx="14" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="70" y="476" class="l" style="fill:#0f4c8a">Keyword</text>
+  <text x="70" y="496" class="c" style="fill:#0f4c8a">A word that T-SQL owns: <tspan class="m">WHERE</tspan></text>
+  <rect x="423" y="452" width="354" height="56" rx="14" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="443" y="476" class="l" style="fill:#7a5000">Expression</text>
+  <text x="443" y="496" class="c" style="fill:#7a5000">Gives one value: <tspan class="m">COUNT(*)</tspan></text>
+  <rect x="796" y="452" width="354" height="56" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="816" y="476" class="l" style="fill:#1f5c38">Predicate</text>
+  <text x="816" y="496" class="c" style="fill:#1f5c38">True or false: <tspan class="m">ListPrice &gt; 100</tspan></text>
+
+  <rect x="50" y="524" width="1100" height="52" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="556" font-size="17" text-anchor="middle" font-weight="700">A statement has clauses. A clause never has statements.</text>
+</svg>

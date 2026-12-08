@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A timeline of 1 July 2005 from midnight to midnight, with three orders at 09:15, 14:30 and 22:05. An equals test with the date matches only the instant of midnight and finds no order. A range from 1 July, up to but not including 2 July, covers the full day and finds all three orders.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .cd { font-size: 14.5px; fill: #efe7dd; }
+    .ax { stroke: #b9ada0; stroke-width: 2; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.800s ease-in-out infinite; }
+    .grow { stroke-dasharray: 720; animation: grow 2.600s ease-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.350); opacity: .5; } }
+    @keyframes grow { from { stroke-dashoffset: 720; } 60%, to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .grow { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A date with no time is one instant: midnight</text>
+
+  <!-- equals -->
+  <rect x="50" y="76" width="1100" height="200" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="108" class="k" style="fill:#8f1c2a">EQUALS: ONE INSTANT</text>
+  <rect x="74" y="120" width="360" height="36" rx="8" fill="#1e1a17"/>
+  <text x="88" y="144" class="m cd">WHERE OrderDate = '20050701'</text>
+  <text x="460" y="144" font-size="15" font-weight="700" style="fill:#8f1c2a">0 orders found</text>
+
+  <line class="ax" x1="240" y1="214" x2="960" y2="214"/>
+  <line class="ax" x1="240" y1="202" x2="240" y2="226"/><line class="ax" x1="960" y1="202" x2="960" y2="226"/>
+  <text x="240" y="250" class="m" font-size="12" text-anchor="middle">1 July 00:00</text>
+  <text x="960" y="250" class="m" font-size="12" text-anchor="middle">2 July 00:00</text>
+  <circle class="pulse" cx="240" cy="214" r="9" fill="#c0283a"/>
+  <text x="240" y="190" font-size="12.500" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">matches here only</text>
+  <g fill="#ffffff" stroke="#6d635a" stroke-width="2">
+    <circle cx="517" cy="214" r="7"/><circle cx="675" cy="214" r="7"/><circle cx="902" cy="214" r="7"/>
+  </g>
+  <g class="m" font-size="12" text-anchor="middle" style="fill:#6d635a">
+    <text x="517" y="196">09:15</text><text x="675" y="196">14:30</text><text x="902" y="196">22:05</text>
+  </g>
+  <text x="1000" y="206" class="c" style="fill:#8f1c2a">Three orders,</text>
+  <text x="1000" y="224" class="c" style="fill:#8f1c2a">none at midnight.</text>
+
+  <!-- range -->
+  <rect x="50" y="294" width="1100" height="202" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="74" y="326" class="k" style="fill:#1f5c38">A RANGE: THE FULL DAY</text>
+  <rect x="74" y="338" width="590" height="36" rx="8" fill="#1e1a17"/>
+  <text x="88" y="362" class="m cd">WHERE OrderDate &gt;= '20050701' AND OrderDate &lt; '20050702'</text>
+  <text x="690" y="362" font-size="15" font-weight="700" style="fill:#1f5c38">3 orders found</text>
+
+  <line class="ax" x1="240" y1="434" x2="960" y2="434"/>
+  <line class="grow" x1="240" y1="434" x2="948" y2="434" stroke="#2b7a4b" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="240" cy="434" r="10" fill="#2b7a4b"/>
+  <circle cx="960" cy="434" r="9" fill="#ffffff" stroke="#c0283a" stroke-width="3"/>
+  <text x="240" y="470" class="m" font-size="12" text-anchor="middle">&gt;= 1 July: included</text>
+  <text x="960" y="470" class="m" font-size="12" text-anchor="middle">&lt; 2 July: not included</text>
+  <g fill="#ffffff" stroke="#1f5c38" stroke-width="2.500">
+    <circle cx="517" cy="434" r="7"/><circle cx="675" cy="434" r="7"/><circle cx="902" cy="434" r="7"/>
+  </g>
+  <g class="m" font-size="12" text-anchor="middle" style="fill:#1f5c38" font-weight="700">
+    <text x="517" y="416">09:15</text><text x="675" y="416">14:30</text><text x="902" y="416">22:05</text>
+  </g>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="551" font-size="17" text-anchor="middle" font-weight="700">From the day, up to but not including the next day. The column stays alone, so an index can seek.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Four boxes, one inside the other. The subscription says who pays. The resource group dp-800 is a folder. The server dp-800-4821 is the address and the door. The database dp-800 holds the tables and the data. The server also has a database named master, made by Azure. The resource group has room for other resources later.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .pulse { animation: pulse 2.200s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A database sits inside four boxes</text>
+
+  <!-- subscription -->
+  <rect x="50" y="76" width="1100" height="430" rx="18" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.500"/>
+  <text x="74" y="106" class="k" style="fill:#6d635a">1  SUBSCRIPTION</text>
+  <text x="74" y="130" class="t">Who pays</text>
+  <text x="170" y="130" class="c">Pay-as-you-go</text>
+
+  <!-- resource group -->
+  <rect x="80" y="150" width="1040" height="336" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="104" y="180" class="k" style="fill:#0f4c8a">2  RESOURCE GROUP</text>
+  <text x="104" y="204" class="t" style="fill:#0f4c8a">A folder</text>
+  <text x="188" y="204" class="m" font-size="14" style="fill:#0f4c8a">dp-800</text>
+
+  <!-- server -->
+  <rect x="110" y="224" width="700" height="242" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="134" y="254" class="k" style="fill:#7a5000">3  SERVER</text>
+  <text x="134" y="278" class="t" style="fill:#7a5000">The address and the door</text>
+  <text x="372" y="278" class="m" font-size="14" style="fill:#7a5000">dp-800-4821</text>
+
+  <!-- database -->
+  <rect class="pulse" x="140" y="300" width="320" height="146" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="162" y="330" class="k" style="fill:#1f5c38">4  DATABASE</text>
+  <text x="162" y="356" class="t" style="fill:#1f5c38">The tables and the data</text>
+  <text x="162" y="382" class="m" font-size="14" style="fill:#1f5c38">dp-800</text>
+  <text x="162" y="412" class="c" style="fill:#1f5c38">Your queries run here.</text>
+
+  <!-- master -->
+  <rect x="480" y="300" width="300" height="146" rx="14" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500" stroke-dasharray="6 6"/>
+  <text x="502" y="330" class="k" style="fill:#6d635a">DATABASE</text>
+  <text x="502" y="356" class="m" font-size="14">master</text>
+  <text x="502" y="386" class="c">Made by Azure.</text>
+  <text x="502" y="407" class="c">Information about the server.</text>
+
+  <!-- other resources -->
+  <rect x="834" y="224" width="262" height="242" rx="16" fill="#ffffff" stroke="#1668b8" stroke-width="1.500" stroke-dasharray="6 6"/>
+  <text x="856" y="254" class="k" style="fill:#0f4c8a">LATER, IN THE SAME FOLDER</text>
+  <text x="856" y="290" class="c">An AI model</text>
+  <text x="856" y="316" class="c">A function</text>
+  <text x="856" y="342" class="c">An API in front of the data</text>
+  <text x="856" y="386" class="c" style="fill:#0f4c8a">Delete the resource group,</text>
+  <text x="856" y="407" class="c" style="fill:#0f4c8a">and all of them go.</text>
+
+  <rect x="50" y="522" width="1100" height="54" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="555" font-size="17" text-anchor="middle" font-weight="700">Subscription → resource group → server → database</text>
+</svg>

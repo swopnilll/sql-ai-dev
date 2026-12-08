@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A connection form with five fields. Host is the server name plus .database.windows.net. Port is 1433. User is the admin login of the server. Password is its password. Database is the name of the database. Host and port say where to go. User and password say who you are. Database says which database to open.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .f { font-size: 13px; fill: #b9ada0; }
+    .v { font-size: 13.5px; fill: #efe7dd; }
+    .a { font-size: 15px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .march { stroke-dasharray: 6 6; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: 12; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Five values, and where each one comes from</text>
+
+  <!-- the form -->
+  <rect x="50" y="78" width="520" height="414" rx="18" fill="#1e1a17"/>
+  <text x="76" y="112" class="k" style="fill:#ffd978">NEW CONNECTION · MICROSOFT SQL SERVER</text>
+
+  <text x="76" y="158" class="f">Host</text>
+  <rect x="170" y="136" width="376" height="36" rx="8" fill="#2c2622" stroke="#b97500" stroke-width="1.500"/>
+  <text x="184" y="159" class="m v" font-size="12.500">dp-800-4821.database.windows.net</text>
+
+  <text x="76" y="218" class="f">Port</text>
+  <rect x="170" y="196" width="376" height="36" rx="8" fill="#2c2622" stroke="#b97500" stroke-width="1.500"/>
+  <text x="184" y="219" class="m v">1433</text>
+
+  <text x="76" y="290" class="f">User</text>
+  <rect x="170" y="268" width="376" height="36" rx="8" fill="#2c2622" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="184" y="291" class="m v">sqladmin</text>
+
+  <text x="76" y="350" class="f">Password</text>
+  <rect x="170" y="328" width="376" height="36" rx="8" fill="#2c2622" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="184" y="352" class="m v">••••••••••••</text>
+
+  <text x="76" y="422" class="f">Database</text>
+  <rect x="170" y="400" width="376" height="36" rx="8" fill="#2c2622" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="184" y="423" class="m v">dp-800</text>
+
+  <rect x="430" y="448" width="116" height="30" rx="8" fill="#2b7a4b"/>
+  <text x="488" y="468" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Connect</text>
+
+  <!-- links -->
+  <path class="march" d="M546 184H640" stroke="#b97500" stroke-width="2" fill="none"/>
+  <path class="march" d="M546 316H640" stroke="#1668b8" stroke-width="2" fill="none"/>
+  <path class="march" d="M546 418H640" stroke="#2b7a4b" stroke-width="2" fill="none"/>
+
+  <!-- where to go -->
+  <rect x="640" y="126" width="510" height="116" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="664" y="156" class="k" style="fill:#7a5000">WHERE TO GO</text>
+  <text x="664" y="184" class="a" style="fill:#7a5000">The server</text>
+  <text x="664" y="208" class="c" style="fill:#7a5000">Host = server name + .database.windows.net</text>
+  <text x="664" y="228" class="c" style="fill:#7a5000">Port = 1433, always</text>
+
+  <!-- who you are -->
+  <rect x="640" y="258" width="510" height="116" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="664" y="288" class="k" style="fill:#0f4c8a">WHO YOU ARE</text>
+  <text x="664" y="316" class="a" style="fill:#0f4c8a">The admin login of the server</text>
+  <text x="664" y="340" class="c" style="fill:#0f4c8a">The login and the password that you set</text>
+  <text x="664" y="360" class="c" style="fill:#0f4c8a">when you made the server</text>
+
+  <!-- which database -->
+  <rect x="640" y="390" width="510" height="102" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="664" y="420" class="k" style="fill:#1f5c38">WHICH DATABASE TO OPEN</text>
+  <text x="664" y="448" class="a" style="fill:#1f5c38">The database name</text>
+  <text x="664" y="472" class="c" style="fill:#1f5c38">Empty means master. Your tables are not there.</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">The server name is an address. The database name is what you open there.</text>
+</svg>

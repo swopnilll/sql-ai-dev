@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The text 07/01/2005 in the middle. A session with month-day-year order reads it as 1 July 2005. A session with day-month-year order reads it as 7 January 2005. The text 20050701 is read as 1 July 2005 by both.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 19px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .big { font-size: 44px; font-weight: 700; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One text, two days</text>
+
+  <!-- the literal -->
+  <rect x="420" y="104" width="360" height="150" rx="18" fill="#1e1a17"/>
+  <text x="600" y="138" class="k" text-anchor="middle" style="fill:#ffd978">YOU TYPE</text>
+  <text x="600" y="194" class="m" font-size="34" font-weight="700" text-anchor="middle" style="fill:#efe7dd">'07/01/2005'</text>
+  <text x="600" y="230" font-size="13.500" text-anchor="middle" style="fill:#b9ada0">Which number is the month?</text>
+
+  <path class="march" d="M420 179H358" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <path class="march" d="M780 179H842" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- mdy -->
+  <rect x="50" y="78" width="300" height="202" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="74" y="110" class="k" style="fill:#1f5c38">SESSION: MDY</text>
+  <text x="74" y="136" class="c" style="fill:#1f5c38">month / day / year</text>
+  <rect x="74" y="152" width="110" height="106" rx="12" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <rect x="74" y="152" width="110" height="30" rx="12" fill="#2b7a4b"/>
+  <text x="129" y="173" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">JULY 2005</text>
+  <text x="129" y="236" class="big" text-anchor="middle" style="fill:#1f5c38">1</text>
+  <text x="200" y="200" class="t" style="fill:#1f5c38">1 July</text>
+  <text x="200" y="226" class="c" style="fill:#1f5c38">Rows found</text>
+
+  <!-- dmy -->
+  <rect x="850" y="78" width="300" height="202" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="874" y="110" class="k" style="fill:#8f1c2a">SESSION: DMY</text>
+  <text x="874" y="136" class="c" style="fill:#8f1c2a">day / month / year</text>
+  <rect x="874" y="152" width="110" height="106" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="1.500"/>
+  <rect x="874" y="152" width="110" height="30" rx="12" fill="#c0283a"/>
+  <text x="929" y="173" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">JAN 2005</text>
+  <text x="929" y="236" class="big" text-anchor="middle" style="fill:#8f1c2a">7</text>
+  <text x="1000" y="200" class="t" style="fill:#8f1c2a">7 January</text>
+  <text x="1000" y="226" class="c" style="fill:#8f1c2a">0 rows, no error</text>
+
+  <!-- the fix -->
+  <rect x="50" y="306" width="1100" height="188" rx="18" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="74" y="338" class="k" style="fill:#0f4c8a">THE FIX: THE LARGEST UNIT FIRST, NO SEPARATORS</text>
+  <rect x="74" y="356" width="330" height="112" rx="14" fill="#1e1a17"/>
+  <text x="239" y="406" class="m" font-size="30" font-weight="700" text-anchor="middle"><tspan style="fill:#ffd978">'2005</tspan><tspan style="fill:#7dcfff">07</tspan><tspan style="fill:#9ece6a">01'</tspan></text>
+  <text x="239" y="446" font-size="13" text-anchor="middle"><tspan style="fill:#ffd978">year</tspan><tspan style="fill:#b9ada0"> · </tspan><tspan style="fill:#7dcfff">month</tspan><tspan style="fill:#b9ada0"> · </tspan><tspan style="fill:#9ece6a">day</tspan></text>
+  <path d="M404 412H446" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="460" y="392" class="t" style="fill:#0f4c8a">1 July 2005</text>
+  <text x="460" y="420" class="c" style="fill:#0f4c8a">In a session with mdy, with dmy and with ymd.</text>
+  <text x="460" y="442" class="c" style="fill:#0f4c8a">For the types date, datetime2 and datetime.</text>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="551" font-size="17" text-anchor="middle" font-weight="700">A date that needs a setting to be read is a date that will be read wrongly one day.</text>
+</svg>

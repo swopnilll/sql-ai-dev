@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The server holds what its databases share: the address, the admin login and password, the firewall rules and the region. The database holds the data: its name, the tables, and its size and price. You connect to the server, and you work in the database.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 20px; font-weight: 700; }
+    .a { font-size: 15px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The server is the door. The database is the room.</text>
+
+  <!-- server -->
+  <rect x="50" y="78" width="500" height="410" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="76" y="110" class="k" style="fill:#7a5000">THE SERVER: SHARED BY ALL ITS DATABASES</text>
+  <text x="76" y="142" class="t" style="fill:#7a5000">You connect to it</text>
+  <rect x="72" y="162" width="456" height="68" rx="12" fill="#ffffff" stroke="#ecd9a6"/>
+  <text x="90" y="188" class="a">The address</text>
+  <text x="90" y="212" class="m" font-size="13">dp-800-4821.database.windows.net</text>
+  <rect x="72" y="240" width="456" height="68" rx="12" fill="#ffffff" stroke="#ecd9a6"/>
+  <text x="90" y="266" class="a">The admin login and its password</text>
+  <text x="90" y="290" class="c">Who can come in</text>
+  <rect x="72" y="318" width="456" height="68" rx="12" fill="#ffffff" stroke="#ecd9a6"/>
+  <text x="90" y="344" class="a">The firewall rules</text>
+  <text x="90" y="368" class="c">From which IP addresses</text>
+  <rect x="72" y="396" width="456" height="68" rx="12" fill="#ffffff" stroke="#ecd9a6"/>
+  <text x="90" y="422" class="a">The region</text>
+  <text x="90" y="446" class="c">Where in the world it runs</text>
+
+  <path class="march" d="M550 283H642" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="600" y="268" font-size="12.500" text-anchor="middle" font-weight="700">then</text>
+
+  <!-- database -->
+  <rect x="650" y="78" width="500" height="410" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="676" y="110" class="k" style="fill:#1f5c38">THE DATABASE: ITS OWN</text>
+  <text x="676" y="142" class="t" style="fill:#1f5c38">You work in it</text>
+  <rect x="672" y="162" width="456" height="68" rx="12" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="690" y="188" class="a">The name</text>
+  <text x="690" y="212" class="m" font-size="13">dp-800</text>
+  <rect x="672" y="240" width="456" height="68" rx="12" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="690" y="266" class="a">The data</text>
+  <text x="690" y="290" class="c">Tables, views, procedures, users</text>
+  <rect x="672" y="318" width="456" height="68" rx="12" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="690" y="344" class="a">The size and the price</text>
+  <text x="690" y="368" class="c">Compute and storage. Here: the free offer</text>
+  <rect x="672" y="396" width="456" height="68" rx="12" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="690" y="422" class="a">The starting data</text>
+  <text x="690" y="446" class="c">Empty or sample. Chosen at creation only</text>
+
+  <rect x="50" y="508" width="1100" height="64" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="547" font-size="17" text-anchor="middle" font-weight="700">One server can have many databases. No machine is yours to manage.</text>
+</svg>

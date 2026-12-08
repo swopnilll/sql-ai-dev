@@ -27,7 +27,7 @@ content/
     01-the-exam-map.md                  a lesson
     02-how-a-database-talks-to-a-model.md
     exam-1-three-groups.svg             a picture used by a note
-  02-database-objects/                  a section with no notes yet: "Coming soon"
+  03-database-objects/                  a section with no notes yet: "Coming soon"
 ```
 
 For a new section, add a folder with a `section.json`:

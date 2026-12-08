@@ -1,0 +1,5 @@
+{
+  "title": "Foundations",
+  "blurb": "Where the database lives in Azure, how your computer connects to it, and how the objects inside it are named: server, database, schema, table.",
+  "icon": "query"
+}

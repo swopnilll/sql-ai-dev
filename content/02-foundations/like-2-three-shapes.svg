@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three shapes of a LIKE pattern. Starts with: the fixed text is at the start and the percent sign after it. The engine can seek. Ends with: the percent sign is at the start. The engine must scan. Contains: a percent sign on each side. The engine must scan.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 20px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .pt { font-size: 17px; font-weight: 700; }
+    .fx { fill: #1e1a17; }
+    .wd { fill: #e6f1fb; stroke: #1668b8; stroke-width: 1.500; stroke-dasharray: 5 5; }
+    .lb { font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+    .slide { animation: slide 3s ease-in-out infinite; }
+    @keyframes slide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(60px); } }
+    @media (prefers-reduced-motion: reduce) { .slide { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Where is the percent sign?</text>
+
+  <!-- starts with -->
+  <rect x="50" y="76" width="1100" height="128" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="74" y="108" class="k" style="fill:#1f5c38">STARTS WITH</text>
+  <text x="74" y="140" class="m pt" style="fill:#1f5c38">LIKE 'LL Mo%'</text>
+  <text x="74" y="170" class="c" style="fill:#1f5c38">The start is fixed.</text>
+  <rect class="fx" x="380" y="112" width="170" height="54" rx="10"/>
+  <text x="465" y="145" class="m lb" style="fill:#efe7dd">LL Mo</text>
+  <rect class="wd" x="556" y="112" width="330" height="54" rx="10"/>
+  <text x="721" y="145" class="lb" style="fill:#0f4c8a">anything</text>
+  <rect x="920" y="118" width="200" height="42" rx="21" fill="#2b7a4b"/>
+  <text x="1020" y="145" font-size="15" font-weight="700" text-anchor="middle" style="fill:#ffffff">Seek: fast</text>
+
+  <!-- ends with -->
+  <rect x="50" y="220" width="1100" height="128" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="252" class="k" style="fill:#8f1c2a">ENDS WITH</text>
+  <text x="74" y="284" class="m pt" style="fill:#8f1c2a">LIKE '%38'</text>
+  <text x="74" y="314" class="c" style="fill:#8f1c2a">The start is unknown.</text>
+  <rect class="wd" x="380" y="256" width="400" height="54" rx="10"/>
+  <text x="580" y="289" class="lb" style="fill:#0f4c8a">anything</text>
+  <rect class="fx" x="786" y="256" width="100" height="54" rx="10"/>
+  <text x="836" y="289" class="m lb" style="fill:#efe7dd">38</text>
+  <rect x="920" y="262" width="200" height="42" rx="21" fill="#c0283a"/>
+  <text x="1020" y="289" font-size="15" font-weight="700" text-anchor="middle" style="fill:#ffffff">Scan: all rows</text>
+
+  <!-- contains -->
+  <rect x="50" y="364" width="1100" height="128" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="396" class="k" style="fill:#8f1c2a">CONTAINS</text>
+  <text x="74" y="428" class="m pt" style="fill:#8f1c2a">LIKE '%Frame%'</text>
+  <text x="74" y="458" class="c" style="fill:#8f1c2a">The text can be anywhere.</text>
+  <rect class="wd" x="380" y="400" width="506" height="54" rx="10"/>
+  <text x="420" y="433" class="lb" style="fill:#0f4c8a">anything</text>
+  <text x="846" y="433" class="lb" style="fill:#0f4c8a">anything</text>
+  <g class="slide">
+    <rect class="fx" x="520" y="400" width="160" height="54" rx="10"/>
+    <text x="600" y="433" class="m lb" style="fill:#efe7dd">Frame</text>
+  </g>
+  <rect x="920" y="406" width="200" height="42" rx="21" fill="#c0283a"/>
+  <text x="1020" y="433" font-size="15" font-weight="700" text-anchor="middle" style="fill:#ffffff">Scan: all rows</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">An index is sorted from the first character. Only a fixed start can use it.</text>
+</svg>

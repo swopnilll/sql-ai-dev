@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The pattern underscore, L Mountain Frame, percent, 38, shown in four parts above the product name HL Mountain Frame - Black, 38. The underscore matches the one character H. The fixed text L Mountain Frame matches itself. The percent sign matches the text - Black, with its spaces and comma. The fixed text 38 matches the end.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .p { font-size: 24px; font-weight: 700; text-anchor: middle; }
+    .c { font-size: 13px; fill: #4a4239; text-anchor: middle; }
+    .a { font-size: 15px; font-weight: 700; }
+    .march { stroke-dasharray: 6 6; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -12; } }
+    @keyframes pulse { 50% { opacity: .5; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A pattern is fixed text and wildcards</text>
+
+  <!-- pattern row -->
+  <text x="50" y="140" class="k" style="fill:#6d635a">THE PATTERN</text>
+  <rect class="pulse" x="235" y="100" width="70" height="66" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="270" y="142" class="m p" style="fill:#7a5000">_</text>
+  <rect x="315" y="100" width="320" height="66" rx="12" fill="#1e1a17"/>
+  <text x="475" y="142" class="m p" style="fill:#efe7dd">L Mountain Frame</text>
+  <rect class="pulse" x="645" y="100" width="250" height="66" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="770" y="142" class="m p" style="fill:#0f4c8a">%</text>
+  <rect x="905" y="100" width="90" height="66" rx="12" fill="#1e1a17"/>
+  <text x="950" y="142" class="m p" style="fill:#efe7dd">38</text>
+
+  <!-- connectors -->
+  <path class="march" d="M270 166V226" stroke="#b97500" stroke-width="2" fill="none"/>
+  <path d="M475 166V226" stroke="#231c16" stroke-width="2" fill="none"/>
+  <path class="march" d="M770 166V226" stroke="#1668b8" stroke-width="2" fill="none"/>
+  <path d="M950 166V226" stroke="#231c16" stroke-width="2" fill="none"/>
+
+  <!-- text row -->
+  <text x="50" y="268" class="k" style="fill:#6d635a">THE NAME</text>
+  <rect x="235" y="228" width="70" height="66" rx="12" fill="#ffffff" stroke="#b97500" stroke-width="2"/>
+  <text x="270" y="270" class="m p">H</text>
+  <rect x="315" y="228" width="320" height="66" rx="12" fill="#ffffff" stroke="#231c16" stroke-width="1.500"/>
+  <text x="475" y="270" class="m p">L Mountain Frame</text>
+  <rect x="645" y="228" width="250" height="66" rx="12" fill="#ffffff" stroke="#1668b8" stroke-width="2"/>
+  <text x="770" y="270" class="m p" xml:space="preserve"> - Black, </text>
+  <rect x="905" y="228" width="90" height="66" rx="12" fill="#ffffff" stroke="#231c16" stroke-width="1.500"/>
+  <text x="950" y="270" class="m p">38</text>
+
+  <text x="270" y="318" class="c">1 character</text>
+  <text x="475" y="318" class="c">must be the same</text>
+  <text x="770" y="318" class="c">any characters, any number</text>
+  <text x="950" y="318" class="c">the same</text>
+
+  <!-- legend -->
+  <rect x="50" y="350" width="540" height="140" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="80" y="408" class="m" font-size="44" font-weight="700" style="fill:#7a5000">_</text>
+  <text x="140" y="390" class="a" style="fill:#7a5000">One character, exactly</text>
+  <text x="140" y="416" font-size="13.500" style="fill:#7a5000">Not none. Not two.</text>
+  <text x="140" y="440" font-size="13.500" style="fill:#7a5000">HL, LL and ML pass. L alone does not.</text>
+  <text x="140" y="466" font-size="13.500" style="fill:#7a5000">Other tools use ? for this.</text>
+
+  <rect x="610" y="350" width="540" height="140" rx="18" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="636" y="420" class="m" font-size="44" font-weight="700" style="fill:#0f4c8a">%</text>
+  <text x="700" y="390" class="a" style="fill:#0f4c8a">Any number of characters</text>
+  <text x="700" y="416" font-size="13.500" style="fill:#0f4c8a">Also none.</text>
+  <text x="700" y="440" font-size="13.500" style="fill:#0f4c8a">" - Black, " passes. " - Silver, " passes.</text>
+  <text x="700" y="466" font-size="13.500" style="fill:#0f4c8a">Other tools use * for this.</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">The full name must fit the full pattern, from the first character to the last.</text>
+</svg>

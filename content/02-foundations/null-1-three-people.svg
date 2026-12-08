@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three cards for the middle name of a person. The first has the value Alexander: known. The second has an empty string, because the person said he has no middle name: also known. The third has NULL, because the person left before he was asked: not known.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 19px; font-weight: 700; }
+    .c { font-size: 13.5px; }
+    .q { font-size: 14px; font-style: italic; }
+    .v { font-size: 26px; font-weight: 700; text-anchor: middle; }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Middle name: three different facts</text>
+
+  <!-- known value -->
+  <rect x="50" y="76" width="354" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="72" y="108" class="k" style="fill:#1f5c38">KNOWN: A VALUE</text>
+  <circle cx="227" cy="166" r="30" fill="none" stroke="#1f5c38" stroke-width="2.500"/>
+  <path d="M187 232c8-24 24-32 40-32s32 8 40 32" fill="none" stroke="#1f5c38" stroke-width="2.500" stroke-linecap="round"/>
+  <text x="227" y="268" class="q" text-anchor="middle" style="fill:#1f5c38">"It is Alexander."</text>
+  <rect x="72" y="292" width="310" height="76" rx="12" fill="#1e1a17"/>
+  <text x="227" y="340" class="m v" style="fill:#9ece6a">'Alexander'</text>
+  <text x="72" y="404" class="t" style="fill:#1f5c38">A text</text>
+  <text x="72" y="432" class="c" style="fill:#1f5c38">You know the middle name.</text>
+  <text x="72" y="466" class="m c" style="fill:#1f5c38">= 'Alexander'  →  TRUE</text>
+
+  <!-- known empty -->
+  <rect x="423" y="76" width="354" height="420" rx="18" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="445" y="108" class="k" style="fill:#0f4c8a">KNOWN: NONE</text>
+  <circle cx="600" cy="166" r="30" fill="none" stroke="#0f4c8a" stroke-width="2.500"/>
+  <path d="M560 232c8-24 24-32 40-32s32 8 40 32" fill="none" stroke="#0f4c8a" stroke-width="2.500" stroke-linecap="round"/>
+  <text x="600" y="268" class="q" text-anchor="middle" style="fill:#0f4c8a">"I have no middle name."</text>
+  <rect x="445" y="292" width="310" height="76" rx="12" fill="#1e1a17"/>
+  <text x="600" y="340" class="m v" style="fill:#7dcfff">''</text>
+  <text x="445" y="404" class="t" style="fill:#0f4c8a">An empty text</text>
+  <text x="445" y="432" class="c" style="fill:#0f4c8a">You know that there is none.</text>
+  <text x="445" y="466" class="m c" style="fill:#0f4c8a">= ''  →  TRUE</text>
+
+  <!-- unknown -->
+  <rect x="796" y="76" width="354" height="420" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="818" y="108" class="k" style="fill:#7a5000">NOT KNOWN</text>
+  <g class="pulse">
+    <circle cx="973" cy="166" r="30" fill="none" stroke="#7a5000" stroke-width="2.500" stroke-dasharray="6 6"/>
+    <path d="M933 232c8-24 24-32 40-32s32 8 40 32" fill="none" stroke="#7a5000" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="6 6"/>
+  </g>
+  <text x="973" y="268" class="q" text-anchor="middle" style="fill:#7a5000">He left before you asked.</text>
+  <rect x="818" y="292" width="310" height="76" rx="12" fill="#1e1a17"/>
+  <text x="973" y="340" class="m v" style="fill:#ffd978">NULL</text>
+  <text x="818" y="404" class="t" style="fill:#7a5000">No value. No quotation marks</text>
+  <text x="818" y="432" class="c" style="fill:#7a5000">Alexander? None? Anything is possible.</text>
+  <text x="818" y="466" class="m c" style="fill:#7a5000">= anything  →  UNKNOWN</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">NULL is not empty and not zero. It is the place where a value is missing.</text>
+</svg>

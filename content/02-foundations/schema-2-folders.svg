@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The database dp-800 with its schemas drawn as folders. The schema SalesLT holds the sales tables, such as Product, Customer and SalesOrderHeader. The schema dbo holds ErrorLog and BuildVersion. Both are owned by the dbo user. A third schema, Billing, is one you could add: it could have its own table named Product and a different owner.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 20px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .chip { font-size: 13px; }
+    .pulse { animation: pulse 2.200s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A schema is a folder for tables</text>
+
+  <!-- database -->
+  <rect x="50" y="76" width="1100" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="76" y="108" class="k" style="fill:#1f5c38">DATABASE  dp-800</text>
+
+  <!-- SalesLT folder -->
+  <path d="M80 150h120l14 16h206v290H80z" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500" stroke-linejoin="round"/>
+  <text x="98" y="200" class="k" style="fill:#0f4c8a">SCHEMA</text>
+  <text x="98" y="228" class="m t" style="fill:#0f4c8a">SalesLT</text>
+  <g class="m chip">
+    <rect x="98" y="246" width="304" height="30" rx="8" fill="#ffffff" stroke="#b9d6f0"/><text x="112" y="266">Product</text>
+    <rect x="98" y="282" width="304" height="30" rx="8" fill="#ffffff" stroke="#b9d6f0"/><text x="112" y="302">Customer</text>
+    <rect x="98" y="318" width="304" height="30" rx="8" fill="#ffffff" stroke="#b9d6f0"/><text x="112" y="338">SalesOrderHeader</text>
+    <rect x="98" y="354" width="304" height="30" rx="8" fill="#ffffff" stroke="#b9d6f0"/><text x="112" y="374">SalesOrderDetail</text>
+  </g>
+  <text x="98" y="406" class="c">… and six more tables</text>
+  <rect x="98" y="418" width="150" height="26" rx="13" fill="#1668b8"/>
+  <text x="173" y="436" font-size="12.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">Owner: dbo user</text>
+
+  <!-- dbo folder -->
+  <path d="M440 150h120l14 16h206v290H440z" fill="#fff4d6" stroke="#b97500" stroke-width="1.500" stroke-linejoin="round"/>
+  <text x="458" y="200" class="k" style="fill:#7a5000">SCHEMA · THE DEFAULT</text>
+  <text x="458" y="228" class="m t" style="fill:#7a5000">dbo</text>
+  <g class="m chip">
+    <rect x="458" y="246" width="304" height="30" rx="8" fill="#ffffff" stroke="#ecd9a6"/><text x="472" y="266">ErrorLog</text>
+    <rect x="458" y="282" width="304" height="30" rx="8" fill="#ffffff" stroke="#ecd9a6"/><text x="472" y="302">BuildVersion</text>
+  </g>
+  <text x="458" y="338" class="c" style="fill:#7a5000">A table made with no schema</text>
+  <text x="458" y="358" class="c" style="fill:#7a5000">name goes here.</text>
+  <rect x="458" y="418" width="150" height="26" rx="13" fill="#b97500"/>
+  <text x="533" y="436" font-size="12.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">Owner: dbo user</text>
+
+  <!-- Billing folder (could add) -->
+  <path d="M800 150h120l14 16h186v290H800z" fill="#ffffff" stroke="#6d635a" stroke-width="1.500" stroke-dasharray="6 6" stroke-linejoin="round"/>
+  <text x="818" y="200" class="k" style="fill:#6d635a">A SCHEMA YOU COULD ADD</text>
+  <text x="818" y="228" class="m t">Billing</text>
+  <g class="m chip">
+    <rect class="pulse" x="818" y="246" width="284" height="30" rx="8" fill="#fdeaec" stroke="#c0283a"/><text x="832" y="266" style="fill:#8f1c2a">Product</text>
+    <rect x="818" y="282" width="284" height="30" rx="8" fill="#ffffff" stroke="#d5cec2"/><text x="832" y="302">Invoice</text>
+  </g>
+  <text x="818" y="338" class="c">A second table named Product.</text>
+  <text x="818" y="358" class="c">No conflict: a different folder.</text>
+  <rect x="818" y="418" width="190" height="26" rx="13" fill="#6d635a"/>
+  <text x="913" y="436" font-size="12.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">Owner: the finance team</text>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="551" font-size="17" text-anchor="middle" font-weight="700">One folder, one owner. The tables in the folder take that owner.</text>
+</svg>

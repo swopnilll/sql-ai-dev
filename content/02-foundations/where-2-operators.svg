@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Six comparison operators shown on a line of numbers with 710 in the middle. Equal keeps only 710. More than keeps the numbers above 710, without 710. More than or equal keeps 710 and above. Less than keeps the numbers below 710, without 710. Less than or equal keeps 710 and below. Not equal keeps all numbers but 710.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .op { font-size: 19px; font-weight: 700; }
+    .c { font-size: 13.5px; fill: #4a4239; }
+    .ax { stroke: #d5cec2; stroke-width: 2; }
+    .bar { stroke: #2b7a4b; stroke-width: 8; stroke-linecap: round; }
+    .in { fill: #2b7a4b; }
+    .out { fill: #ffffff; stroke: #c0283a; stroke-width: 3; }
+    .grow { stroke-dasharray: 300; animation: grow 2.400s ease-out infinite; }
+    @keyframes grow { from { stroke-dashoffset: 300; } 60%, to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .grow { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Which side, and is 710 included?</text>
+
+  <!-- column guide -->
+  <line x1="600" y1="78" x2="600" y2="486" stroke="#b97500" stroke-width="1.500" stroke-dasharray="4 6"/>
+  <text x="600" y="76" font-size="13" font-weight="700" text-anchor="middle" class="m" style="fill:#7a5000">710</text>
+  <text x="330" y="76" font-size="12" text-anchor="middle" style="fill:#6d635a">less</text>
+  <text x="870" y="76" font-size="12" text-anchor="middle" style="fill:#6d635a">more</text>
+
+  <!-- = -->
+  <text x="50" y="124" class="m op">= 710</text>
+  <line class="ax" x1="300" y1="118" x2="900" y2="118"/>
+  <circle class="in" cx="600" cy="118" r="10"/>
+  <text x="930" y="123" class="c">Only 710</text>
+
+  <!-- > -->
+  <text x="50" y="190" class="m op">&gt; 710</text>
+  <line class="ax" x1="300" y1="184" x2="900" y2="184"/>
+  <line class="bar grow" x1="614" y1="184" x2="900" y2="184"/>
+  <circle class="out" cx="600" cy="184" r="9"/>
+  <text x="930" y="189" class="c">711 and up. Not 710</text>
+
+  <!-- >= -->
+  <text x="50" y="256" class="m op">&gt;= 710</text>
+  <line class="ax" x1="300" y1="250" x2="900" y2="250"/>
+  <line class="bar grow" x1="600" y1="250" x2="900" y2="250"/>
+  <circle class="in" cx="600" cy="250" r="10"/>
+  <text x="930" y="255" class="c">710 and up</text>
+
+  <!-- < -->
+  <text x="50" y="322" class="m op">&lt; 710</text>
+  <line class="ax" x1="300" y1="316" x2="900" y2="316"/>
+  <line class="bar grow" x1="586" y1="316" x2="300" y2="316"/>
+  <circle class="out" cx="600" cy="316" r="9"/>
+  <text x="930" y="321" class="c">709 and down. Not 710</text>
+
+  <!-- <= -->
+  <text x="50" y="388" class="m op">&lt;= 710</text>
+  <line class="ax" x1="300" y1="382" x2="900" y2="382"/>
+  <line class="bar grow" x1="600" y1="382" x2="300" y2="382"/>
+  <circle class="in" cx="600" cy="382" r="10"/>
+  <text x="930" y="387" class="c">710 and down</text>
+
+  <!-- <> -->
+  <text x="50" y="454" class="m op">&lt;&gt; 710</text>
+  <text x="150" y="454" class="m" font-size="14" style="fill:#6d635a">or != 710</text>
+  <line class="ax" x1="300" y1="448" x2="900" y2="448"/>
+  <line class="bar grow" x1="586" y1="448" x2="300" y2="448"/>
+  <line class="bar grow" x1="614" y1="448" x2="900" y2="448"/>
+  <circle class="out" cx="600" cy="448" r="9"/>
+  <text x="930" y="453" class="c">All but 710</text>
+
+  <!-- legend -->
+  <rect x="50" y="506" width="1100" height="68" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <circle class="in" cx="92" cy="540" r="9"/>
+  <text x="112" y="545" font-size="15" font-weight="700">710 is included: the operator has an = in it</text>
+  <circle class="out" cx="640" cy="540" r="8"/>
+  <text x="660" y="545" font-size="15" font-weight="700">710 is not included</text>
+</svg>

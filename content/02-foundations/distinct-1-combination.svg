@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="On the left, six rows of one column, Color, become three rows with DISTINCT: Black, Red and Silver. On the right, five rows of two columns, category and model, become three rows: DISTINCT keeps each combination one time. Category 18 is in the result two times, because it has two different models.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .d { font-size: 14px; }
+    .h { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .x { opacity: .32; text-decoration: line-through; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">DISTINCT looks at the full row</text>
+
+  <!-- left: one column -->
+  <rect x="50" y="76" width="530" height="420" rx="18" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="74" y="108" class="k" style="fill:#0f4c8a">ONE COLUMN</text>
+  <text x="74" y="134" class="m" font-size="14" style="fill:#0f4c8a">SELECT DISTINCT Color</text>
+
+  <rect x="74" y="156" width="170" height="30" rx="8" fill="#1668b8"/><text x="90" y="176" class="m h">Color</text>
+  <g class="m d">
+    <rect x="74" y="192" width="170" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="90" y="212">Black</text>
+    <rect x="74" y="226" width="170" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="90" y="246">Red</text>
+    <rect x="74" y="260" width="170" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="90" y="280" class="x">Black</text>
+    <rect x="74" y="294" width="170" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="90" y="314">Silver</text>
+    <rect x="74" y="328" width="170" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="90" y="348" class="x">Red</text>
+    <rect x="74" y="362" width="170" height="30" rx="6" fill="#ffffff" stroke="#b9d6f0"/><text x="90" y="382" class="x">Black</text>
+  </g>
+  <path class="march" d="M256 274H346" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <rect x="356" y="156" width="170" height="30" rx="8" fill="#2b7a4b"/><text x="372" y="176" class="m h">Color</text>
+  <g class="m d">
+    <rect x="356" y="192" width="170" height="30" rx="6" fill="#ffffff" stroke="#bfe0cb"/><text x="372" y="212">Black</text>
+    <rect x="356" y="226" width="170" height="30" rx="6" fill="#ffffff" stroke="#bfe0cb"/><text x="372" y="246">Red</text>
+    <rect x="356" y="260" width="170" height="30" rx="6" fill="#ffffff" stroke="#bfe0cb"/><text x="372" y="280">Silver</text>
+  </g>
+  <text x="74" y="430" font-size="15" font-weight="700" style="fill:#0f4c8a">6 rows in, 3 rows out</text>
+  <text x="74" y="456" font-size="13.500" style="fill:#0f4c8a">In the real table: 295 rows in, 10 rows out.</text>
+
+  <!-- right: two columns -->
+  <rect x="620" y="76" width="530" height="420" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="644" y="108" class="k" style="fill:#7a5000">TWO COLUMNS</text>
+  <text x="644" y="134" class="m" font-size="14" style="fill:#7a5000">SELECT DISTINCT CategoryID, ModelID</text>
+
+  <rect x="644" y="156" width="190" height="30" rx="8" fill="#b97500"/><text x="660" y="176" class="m h">Category</text><text x="760" y="176" class="m h">Model</text>
+  <g class="m d">
+    <rect x="644" y="192" width="190" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="660" y="212">18</text><text x="760" y="212">6</text>
+    <rect x="644" y="226" width="190" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="660" y="246" class="x">18</text><text x="760" y="246" class="x">6</text>
+    <rect x="644" y="260" width="190" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="660" y="280">18</text><text x="760" y="280">7</text>
+    <rect x="644" y="294" width="190" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="660" y="314">35</text><text x="760" y="314">33</text>
+    <rect x="644" y="328" width="190" height="30" rx="6" fill="#ffffff" stroke="#ecd9a6"/><text x="660" y="348" class="x">35</text><text x="760" y="348" class="x">33</text>
+  </g>
+  <path class="march" d="M846 274H916" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <rect x="926" y="156" width="190" height="30" rx="8" fill="#2b7a4b"/><text x="942" y="176" class="m h">Category</text><text x="1042" y="176" class="m h">Model</text>
+  <g class="m d">
+    <rect x="926" y="192" width="190" height="30" rx="6" fill="#ffffff" stroke="#bfe0cb"/><text x="942" y="212">18</text><text x="1042" y="212">6</text>
+    <rect x="926" y="226" width="190" height="30" rx="6" fill="#ffffff" stroke="#bfe0cb"/><text x="942" y="246">18</text><text x="1042" y="246">7</text>
+    <rect x="926" y="260" width="190" height="30" rx="6" fill="#ffffff" stroke="#bfe0cb"/><text x="942" y="280">35</text><text x="1042" y="280">33</text>
+  </g>
+  <text x="644" y="430" font-size="15" font-weight="700" style="fill:#7a5000">Category 18 is there two times</text>
+  <text x="644" y="456" font-size="13.500" style="fill:#7a5000">18 + 6 and 18 + 7 are different combinations.</text>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="551" font-size="17" text-anchor="middle" font-weight="700">Two rows are duplicates only if all their columns are the same.</text>
+</svg>

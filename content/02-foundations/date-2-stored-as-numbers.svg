@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="On the left, the text that you type. In the middle, what the database stores for a datetime value: 8 bytes, as two numbers. The first is 38532, the days after 1 January 1900. The second is 0, the time after midnight. On the right, the text that your tool shows. The format exists only in the text on the two sides, not in the stored value.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 2.200s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Inside the database, a date has no format</text>
+
+  <!-- in -->
+  <rect x="50" y="96" width="250" height="300" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="72" y="128" class="k" style="fill:#7a5000">TEXT IN: YOU TYPE</text>
+  <rect x="72" y="146" width="206" height="40" rx="8" fill="#ffffff" stroke="#ecd9a6"/><text x="86" y="172" class="m" font-size="14">'20050701'</text>
+  <rect x="72" y="194" width="206" height="40" rx="8" fill="#ffffff" stroke="#ecd9a6"/><text x="86" y="220" class="m" font-size="14">'07/01/2005'</text>
+  <rect x="72" y="242" width="206" height="40" rx="8" fill="#ffffff" stroke="#ecd9a6"/><text x="86" y="268" class="m" font-size="14">'July 01 2005'</text>
+  <text x="72" y="316" class="t" style="fill:#7a5000">A format</text>
+  <text x="72" y="342" class="c" style="fill:#7a5000">Converted one time,</text>
+  <text x="72" y="362" class="c" style="fill:#7a5000">before any row is read.</text>
+
+  <path class="march" d="M300 246H352" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- stored -->
+  <rect x="360" y="96" width="480" height="300" rx="18" fill="#1e1a17"/>
+  <text x="384" y="128" class="k" style="fill:#ffd978">STORED: A DATETIME VALUE, 8 BYTES</text>
+  <rect class="pulse" x="384" y="148" width="210" height="112" rx="12" fill="#2c2622" stroke="#7dcfff" stroke-width="1.500"/>
+  <text x="400" y="174" class="k" style="fill:#7dcfff">4 BYTES: DAYS</text>
+  <text x="400" y="218" class="m" font-size="30" font-weight="700" style="fill:#efe7dd">38532</text>
+  <text x="400" y="244" font-size="12" style="fill:#b9ada0">after 1 January 1900</text>
+  <rect class="pulse" x="606" y="148" width="210" height="112" rx="12" fill="#2c2622" stroke="#9ece6a" stroke-width="1.500"/>
+  <text x="622" y="174" class="k" style="fill:#9ece6a">4 BYTES: TIME</text>
+  <text x="622" y="218" class="m" font-size="30" font-weight="700" style="fill:#efe7dd">0</text>
+  <text x="622" y="244" font-size="12" style="fill:#b9ada0">after midnight, 300 in a second</text>
+  <text x="384" y="302" font-size="18" font-weight="700" style="fill:#efe7dd">No format</text>
+  <text x="384" y="330" font-size="13" style="fill:#b9ada0">No slash, no hyphen, no month name, no language.</text>
+  <text x="384" y="352" font-size="13" style="fill:#b9ada0">A comparison is a comparison of numbers.</text>
+  <text x="384" y="374" font-size="13" style="fill:#b9ada0">The newer type date is 3 bytes: only a day count.</text>
+
+  <path class="march" d="M840 246H892" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- out -->
+  <rect x="900" y="96" width="250" height="300" rx="18" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="922" y="128" class="k" style="fill:#0f4c8a">TEXT OUT: YOUR TOOL SHOWS</text>
+  <rect x="922" y="146" width="206" height="40" rx="8" fill="#ffffff" stroke="#b9d6f0"/><text x="936" y="172" class="m" font-size="13">2005-07-01 00:00:00</text>
+  <rect x="922" y="194" width="206" height="40" rx="8" fill="#ffffff" stroke="#b9d6f0"/><text x="936" y="220" class="m" font-size="13">01/07/2005</text>
+  <rect x="922" y="242" width="206" height="40" rx="8" fill="#ffffff" stroke="#b9d6f0"/><text x="936" y="268" class="m" font-size="13">1 Jul 2005</text>
+  <text x="922" y="316" class="t" style="fill:#0f4c8a">A format again</text>
+  <text x="922" y="342" class="c" style="fill:#0f4c8a">Chosen by the tool or</text>
+  <text x="922" y="362" class="c" style="fill:#0f4c8a">the app, not by the data.</text>
+
+  <!-- bottom -->
+  <rect x="50" y="416" width="540" height="76" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="448" font-size="15" font-weight="700" style="fill:#8f1c2a">The risk is on the way in</text>
+  <text x="74" y="472" font-size="14" style="fill:#8f1c2a">A text with two meanings becomes the wrong number.</text>
+  <rect x="610" y="416" width="540" height="76" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="634" y="448" font-size="15" font-weight="700" style="fill:#1f5c38">After that, there is no risk</text>
+  <text x="634" y="472" font-size="14" style="fill:#1f5c38">Numbers have one meaning.</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">The format is in the text you type and the text you see. It is never in the table.</text>
+</svg>

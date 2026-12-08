@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Four levels from left to right: the server dp-800-4821, the database dp-800, the schema SalesLT and the table Product. The connection gives the server and the database. The query gives the schema and the table, written as SalesLT.Product.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 19px; font-weight: 700; }
+    .c { font-size: 13px; fill: #4a4239; }
+    .n { font-size: 15px; font-weight: 700; }
+    .pulse { animation: pulse 2.200s ease-in-out infinite; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes pulse { 50% { opacity: .5; } }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">From the server down to the table</text>
+
+  <!-- server -->
+  <rect x="50" y="96" width="245" height="170" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="72" y="128" class="k" style="fill:#7a5000">SERVER</text>
+  <text x="72" y="160" class="t" style="fill:#7a5000">The address</text>
+  <text x="72" y="190" class="m n" style="fill:#7a5000">dp-800-4821</text>
+  <text x="72" y="228" class="c" style="fill:#7a5000">holds databases</text>
+  <path class="march" d="M295 181H327" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- database -->
+  <rect x="335" y="96" width="245" height="170" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="357" y="128" class="k" style="fill:#1f5c38">DATABASE</text>
+  <text x="357" y="160" class="t" style="fill:#1f5c38">The data</text>
+  <text x="357" y="190" class="m n" style="fill:#1f5c38">dp-800</text>
+  <text x="357" y="228" class="c" style="fill:#1f5c38">holds schemas</text>
+  <path class="march" d="M580 181H612" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- schema -->
+  <rect class="pulse" x="620" y="96" width="245" height="170" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="2.500"/>
+  <text x="642" y="128" class="k" style="fill:#0f4c8a">SCHEMA · NEW</text>
+  <text x="642" y="160" class="t" style="fill:#0f4c8a">A folder</text>
+  <text x="642" y="190" class="m n" style="fill:#0f4c8a">SalesLT</text>
+  <text x="642" y="228" class="c" style="fill:#0f4c8a">holds tables</text>
+  <path class="march" d="M865 181H897" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- table -->
+  <rect x="905" y="96" width="245" height="170" rx="16" fill="#ffffff" stroke="#231c16" stroke-width="1.500"/>
+  <text x="927" y="128" class="k" style="fill:#6d635a">TABLE</text>
+  <text x="927" y="160" class="t">Rows and columns</text>
+  <text x="927" y="190" class="m n">Product</text>
+  <text x="927" y="228" class="c">295 rows</text>
+
+  <!-- braces -->
+  <path d="M50 290v14h530v-14" stroke="#6d635a" stroke-width="1.500" fill="none"/>
+  <path d="M620 290v14h530v-14" stroke="#6d635a" stroke-width="1.500" fill="none"/>
+
+  <rect x="50" y="322" width="530" height="150" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.500"/>
+  <text x="74" y="354" class="k" style="fill:#6d635a">THE CONNECTION GIVES THESE TWO</text>
+  <text x="74" y="386" class="c">Host:</text>
+  <text x="150" y="386" class="m" font-size="13">dp-800-4821.database.windows.net</text>
+  <text x="74" y="412" class="c">Database:</text>
+  <text x="150" y="412" class="m" font-size="13">dp-800</text>
+  <text x="74" y="448" font-size="14" font-weight="700">You typed them one time, when you connected.</text>
+
+  <rect x="620" y="322" width="530" height="150" rx="16" fill="#1e1a17"/>
+  <text x="644" y="354" class="k" style="fill:#ffd978">THE QUERY GIVES THESE TWO</text>
+  <text x="644" y="392" class="m" font-size="17" style="fill:#efe7dd" xml:space="preserve">SELECT * FROM <tspan style="fill:#7dcfff;font-weight:700">SalesLT</tspan>.<tspan style="fill:#9ece6a;font-weight:700">Product</tspan>;</text>
+  <text x="644" y="448" font-size="14" font-weight="700" style="fill:#efe7dd">You type them in each query.</text>
+
+  <rect x="50" y="494" width="1100" height="76" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="528" font-size="17" text-anchor="middle" font-weight="700">A table name has two parts: schema.table</text>
+  <text x="600" y="552" font-size="14" text-anchor="middle" style="fill:#4a4239">The word in front of the point is the folder. The word after it is the table.</text>
+</svg>
