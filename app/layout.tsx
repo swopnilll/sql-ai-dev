@@ -17,7 +17,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* The script must run from the server HTML only. On the client the type is
+            text/plain, so React does not warn about a script that it will not run.
+            See "How to prevent flash before hydration" in the Next.js docs. */}
+        <script
+          type={typeof window === 'undefined' ? 'text/javascript' : 'text/plain'}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
       </head>
       <body>
         <ProgressProvider outline={getOutline()}>

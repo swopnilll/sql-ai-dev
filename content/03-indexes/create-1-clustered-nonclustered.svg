@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two kinds of index. Left, a clustered index: it is the table itself, with the rows stored in the order of ScoreID. A table can have only one. PRIMARY KEY makes it by default. Right, a nonclustered index: a separate small list sorted by PupilID, where each entry points to a row of the table. A table can have many. UNIQUE and CREATE INDEX make this kind by default.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two kinds of index: the table itself, or a separate list</text>
+  <rect x="50" y="76" width="540" height="420" rx="18" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="74" y="108" class="k" style="fill:#1d4578">CLUSTERED INDEX</text>
+  <text x="74" y="136" class="t" style="fill:#1d4578">The table itself, stored in sorted order</text>
+  <rect x="74" y="152" width="492" height="28" rx="8" fill="#231c16"/>
+  <text x="88" y="171" class="m h">ScoreID</text>
+  <text x="200" y="171" class="m h">PupilID</text>
+  <text x="312" y="171" class="m h">Subject</text>
+  <text x="450" y="171" class="m h">Score</text>
+  <rect x="74" y="186" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="88" y="203" class="m d" font-weight="700">1</text>
+  <text x="200" y="203" class="m d">3</text>
+  <text x="312" y="203" class="m d">Maths</text>
+  <text x="450" y="203" class="m d">71</text>
+  <rect x="74" y="214" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="88" y="231" class="m d" font-weight="700">2</text>
+  <text x="200" y="231" class="m d">1</text>
+  <text x="312" y="231" class="m d">Maths</text>
+  <text x="450" y="231" class="m d">88</text>
+  <rect x="74" y="242" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="88" y="259" class="m d" font-weight="700">3</text>
+  <text x="200" y="259" class="m d">4</text>
+  <text x="312" y="259" class="m d">Art</text>
+  <text x="450" y="259" class="m d">64</text>
+  <rect x="74" y="270" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="88" y="287" class="m d" font-weight="700">4</text>
+  <text x="200" y="287" class="m d">2</text>
+  <text x="312" y="287" class="m d">Maths</text>
+  <text x="450" y="287" class="m d">59</text>
+  <rect x="74" y="298" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="88" y="315" class="m d" font-weight="700">5</text>
+  <text x="200" y="315" class="m d">1</text>
+  <text x="312" y="315" class="m d">Art</text>
+  <text x="450" y="315" class="m d">92</text>
+  <rect x="74" y="326" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="88" y="343" class="m d" font-weight="700">6</text>
+  <text x="200" y="343" class="m d">4</text>
+  <text x="312" y="343" class="m d">Maths</text>
+  <text x="450" y="343" class="m d">80</text>
+  <text x="74" y="392" class="c" style="fill:#1d4578">The rows are stored in the order of ScoreID.</text>
+  <text x="74" y="418" class="c" style="fill:#1d4578" font-weight="700">Only 1 for each table: rows can have only one order.</text>
+  <text x="74" y="444" class="c" style="fill:#1d4578">PRIMARY KEY makes this kind by default.</text>
+  <rect x="610" y="76" width="540" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="634" y="108" class="k" style="fill:#1f5c38">NONCLUSTERED INDEX</text>
+  <text x="634" y="136" class="t" style="fill:#1f5c38">A separate sorted list that points to the table</text>
+  <rect x="634" y="152" width="300" height="28" rx="8" fill="#231c16"/>
+  <text x="648" y="171" class="m h">PupilID</text><text x="760" y="171" class="m h">The row: ScoreID</text>
+  <rect x="634" y="186" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="648" y="203" class="m d" font-weight="700">1</text><text x="760" y="203" class="m d">2</text>
+  <rect x="634" y="214" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="648" y="231" class="m d" font-weight="700">1</text><text x="760" y="231" class="m d">5</text>
+  <rect x="634" y="242" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="648" y="259" class="m d" font-weight="700">2</text><text x="760" y="259" class="m d">4</text>
+  <rect x="634" y="270" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="648" y="287" class="m d" font-weight="700">3</text><text x="760" y="287" class="m d">1</text>
+  <rect x="634" y="298" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="648" y="315" class="m d" font-weight="700">4</text><text x="760" y="315" class="m d">3</text>
+  <rect x="634" y="326" width="100" height="24" rx="5" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="648" y="343" class="m d" font-weight="700">4</text><text x="760" y="343" class="m d">6</text>
+  <text x="960" y="230" class="c" style="fill:#1f5c38">Sorted by PupilID.</text>
+  <text x="960" y="252" class="c" style="fill:#1f5c38">Each entry says</text>
+  <text x="960" y="272" class="c" style="fill:#1f5c38">which row to get.</text>
+  <text x="634" y="392" class="c" style="fill:#1f5c38">The table does not change. The list is an extra object.</text>
+  <text x="634" y="418" class="c" style="fill:#1f5c38" font-weight="700">Many for each table.</text>
+  <text x="634" y="444" class="c" style="fill:#1f5c38">UNIQUE and CREATE INDEX make this kind by default.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">Clustered: a dictionary, the words are the order of the book. Nonclustered: the index at the back.</text>
+</svg>

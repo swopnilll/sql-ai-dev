@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The cost of an index. One INSERT statement adds one row. The engine writes the row to the table. It must also add an entry to each index on the table. With five indexes, one insert makes six writes. A table with no index makes one write.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 16px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .big { font-size: 30px; font-weight: 700; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The cost: each index is updated at each write</text>
+
+  <!-- the insert -->
+  <rect x="50" y="76" width="300" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">ONE STATEMENT</text>
+  <text x="74" y="150" class="m" font-size="14">INSERT INTO</text>
+  <text x="74" y="172" class="m" font-size="14">  school.Scores</text>
+  <text x="74" y="194" class="m" font-size="14">VALUES (…);</text>
+  <text x="74" y="250" class="c" font-weight="700">One new row.</text>
+  <text x="74" y="300" class="c">The same is true for</text>
+  <text x="74" y="320" class="c">UPDATE and DELETE.</text>
+  <text x="74" y="370" class="c" style="fill:#4a4239">Each index is a list</text>
+  <text x="74" y="390" class="c" style="fill:#4a4239">about the rows. When a</text>
+  <text x="74" y="410" class="c" style="fill:#4a4239">row changes, each list</text>
+  <text x="74" y="430" class="c" style="fill:#4a4239">must be made correct.</text>
+
+  <!-- arrows -->
+  <path class="march" d="M350 114H432" stroke="#231c16" stroke-width="2.500" fill="none" marker-end="url(#ok)"/>
+  <path class="march" d="M350 286C392 286 392 190 432 190" stroke="#c0283a" stroke-width="2" fill="none" marker-end="url(#bad)"/>
+  <path class="march" d="M350 286C392 286 392 254 432 254" stroke="#c0283a" stroke-width="2" fill="none" marker-end="url(#bad)"/>
+  <path class="march" d="M350 286C392 286 392 318 432 318" stroke="#c0283a" stroke-width="2" fill="none" marker-end="url(#bad)"/>
+  <path class="march" d="M350 286C392 286 392 382 432 382" stroke="#c0283a" stroke-width="2" fill="none" marker-end="url(#bad)"/>
+  <path class="march" d="M350 286C392 286 392 446 432 446" stroke="#c0283a" stroke-width="2" fill="none" marker-end="url(#bad)"/>
+
+  <!-- targets -->
+  <rect x="440" y="76" width="400" height="76" rx="14" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="464" y="108" class="t">The table</text>
+  <text x="464" y="132" class="c">The new row goes in. Write 1.</text>
+
+  <g>
+    <rect x="440" y="162" width="400" height="56" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+    <text x="464" y="186" class="t" style="fill:#8f1c2a">Index on PupilID</text><text x="464" y="206" class="c" style="fill:#8f1c2a">A new entry, at the right place. Write 2.</text>
+    <rect x="440" y="226" width="400" height="56" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+    <text x="464" y="250" class="t" style="fill:#8f1c2a">Index on Subject</text><text x="464" y="270" class="c" style="fill:#8f1c2a">Write 3.</text>
+    <rect x="440" y="290" width="400" height="56" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+    <text x="464" y="314" class="t" style="fill:#8f1c2a">Index on Score</text><text x="464" y="334" class="c" style="fill:#8f1c2a">Write 4.</text>
+    <rect x="440" y="354" width="400" height="56" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+    <text x="464" y="378" class="t" style="fill:#8f1c2a">Index on Subject, Score</text><text x="464" y="398" class="c" style="fill:#8f1c2a">Write 5.</text>
+    <rect x="440" y="418" width="400" height="56" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+    <text x="464" y="442" class="t" style="fill:#8f1c2a">Index on PupilID, Subject</text><text x="464" y="462" class="c" style="fill:#8f1c2a">Write 6.</text>
+  </g>
+
+  <!-- the numbers -->
+  <rect x="870" y="76" width="280" height="420" rx="18" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="894" y="108" class="k" style="fill:#6d635a">WRITES FOR ONE NEW ROW</text>
+  <text x="894" y="150" class="c">No index</text>
+  <text x="894" y="186" class="m big">1</text>
+  <line x1="894" y1="208" x2="1126" y2="208" stroke="#d5cec2"/>
+  <text x="894" y="240" class="c">1 index</text>
+  <text x="894" y="276" class="m big">2</text>
+  <line x1="894" y1="298" x2="1126" y2="298" stroke="#d5cec2"/>
+  <text x="894" y="330" class="c">5 indexes</text>
+  <text x="894" y="366" class="m big" style="fill:#8f1c2a">6</text>
+  <text x="894" y="410" class="c" style="fill:#4a4239">For 100,000 new rows:</text>
+  <text x="894" y="430" class="c" style="fill:#4a4239">600,000 writes, not</text>
+  <text x="894" y="450" class="c" style="fill:#4a4239">100,000.</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">An index makes reads faster and writes slower. Each one must earn its place.</text>
+</svg>

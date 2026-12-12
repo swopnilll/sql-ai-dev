@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What an outside system can learn from your reference. Left, you send the Id: Monday at 9 the order is 1001, Tuesday at 9 the order is 1450. Anyone who sees the two numbers knows you had 449 orders in a day, that the next one is 1451, and the number 1001 exists in the test database and in the production database. Right, you send the code: Monday 550e8400, Tuesday 9b2f7c1e. There is nothing to count and nothing to guess, and one value means one order in all systems.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">What does your reference tell the world?</text>
+  <rect x="50" y="76" width="540" height="420" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="108" class="k" style="fill:#8f1c2a">YOU SEND THE ID</text>
+  <text x="74" y="136" class="t" style="fill:#8f1c2a">A number that goes up</text>
+  <rect x="74" y="156" width="492" height="50" rx="8" fill="#ffffff" stroke="#c0283a"/>
+  <text x="90" y="187" class="c" style="fill:#6d635a">Monday 09:00 · reference</text>
+  <text x="550" y="188" class="m" font-size="17" font-weight="700" text-anchor="end">order 1001</text>
+  <rect x="74" y="218" width="492" height="50" rx="8" fill="#ffffff" stroke="#c0283a"/>
+  <text x="90" y="249" class="c" style="fill:#6d635a">Tuesday 09:00 · reference</text>
+  <text x="550" y="250" class="m" font-size="17" font-weight="700" text-anchor="end">order 1450</text>
+  <text x="74" y="316" class="t" style="fill:#8f1c2a">It can be counted</text>
+  <text x="74" y="338" class="c" style="fill:#8f1c2a">1450 − 1001 = 449 orders in one day.</text>
+  <text x="74" y="372" class="t" style="fill:#8f1c2a">It can be guessed</text>
+  <text x="74" y="394" class="c" style="fill:#8f1c2a">The next order is 1451.</text>
+  <text x="74" y="428" class="t" style="fill:#8f1c2a">It is not unique outside</text>
+  <text x="74" y="450" class="c" style="fill:#8f1c2a">Order 1001 exists in test and in production.</text>
+  <rect x="610" y="76" width="540" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="634" y="108" class="k" style="fill:#1f5c38">YOU SEND THE CODE</text>
+  <text x="634" y="136" class="t" style="fill:#1f5c38">A random value</text>
+  <rect x="634" y="156" width="492" height="50" rx="8" fill="#ffffff" stroke="#2b7a4b"/>
+  <text x="650" y="187" class="c" style="fill:#6d635a">Monday 09:00 · reference</text>
+  <text x="1110" y="188" class="m" font-size="17" font-weight="700" text-anchor="end">550e8400-e29b-…</text>
+  <rect x="634" y="218" width="492" height="50" rx="8" fill="#ffffff" stroke="#2b7a4b"/>
+  <text x="650" y="249" class="c" style="fill:#6d635a">Tuesday 09:00 · reference</text>
+  <text x="1110" y="250" class="m" font-size="17" font-weight="700" text-anchor="end">9b2f7c1e-07aa-…</text>
+  <text x="634" y="316" class="t" style="fill:#1f5c38">Nothing to count</text>
+  <text x="634" y="338" class="c" style="fill:#1f5c38">The two values have no relation.</text>
+  <text x="634" y="372" class="t" style="fill:#1f5c38">Nothing to guess</text>
+  <text x="634" y="394" class="c" style="fill:#1f5c38">The next value can be anything.</text>
+  <text x="634" y="428" class="t" style="fill:#1f5c38">Unique in all systems</text>
+  <text x="634" y="450" class="c" style="fill:#1f5c38">One code is one order, in each environment.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">A reference that leaves your system is public. Send one that says nothing.</text>
+</svg>

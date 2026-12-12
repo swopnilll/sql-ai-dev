@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="An index on the PupilID column of the Scores table. The index is a small list, sorted by PupilID. Each entry points to one row of the table. The two entries for pupil 1 are next to each other at the top and point to rows 2 and 5. The engine reads those 2 rows. The other 6 rows are not read.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The index: a small sorted list that points to the rows</text>
+
+  <!-- the question -->
+  <rect x="50" y="76" width="220" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">THE ENGINE NEEDS</text>
+  <text x="74" y="150" class="c">The scores of</text>
+  <text x="74" y="186" class="m" font-size="22" font-weight="700">PupilID = 1</text>
+  <text x="74" y="330" class="c" font-weight="700">It does not read</text>
+  <text x="74" y="350" class="c" font-weight="700">the table.</text>
+  <text x="74" y="384" class="c">It reads the index,</text>
+  <text x="74" y="404" class="c">and the index says</text>
+  <text x="74" y="424" class="c">where the rows are.</text>
+
+  <path class="march" d="M270 178H322" stroke="#2b7a4b" stroke-width="2.500" fill="none" marker-end="url(#ok)"/>
+
+  <!-- the index -->
+  <rect x="330" y="76" width="290" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="354" y="108" class="k" style="fill:#1f5c38">THE INDEX ON PUPILID</text>
+  <rect x="354" y="122" width="242" height="30" rx="8" fill="#231c16"/>
+  <text x="368" y="142" class="m h">PupilID</text>
+  <text x="470" y="142" class="m h">The row is at</text>
+  <g class="m d">
+    <rect class="pulse" x="354" y="158" width="242" height="30" rx="6" fill="#2b7a4b"/>
+    <text x="368" y="178" font-weight="700" style="fill:#fff">1</text><text x="470" y="178" font-weight="700" style="fill:#fff">row 2</text>
+    <rect class="pulse" x="354" y="194" width="242" height="30" rx="6" fill="#2b7a4b"/>
+    <text x="368" y="214" font-weight="700" style="fill:#fff">1</text><text x="470" y="214" font-weight="700" style="fill:#fff">row 5</text>
+    <g opacity=".5">
+      <text x="368" y="250">2</text><text x="470" y="250">row 4</text>
+      <text x="368" y="286">2</text><text x="470" y="286">row 7</text>
+      <text x="368" y="322">3</text><text x="470" y="322">row 1</text>
+      <text x="368" y="358">3</text><text x="470" y="358">row 8</text>
+      <text x="368" y="394">4</text><text x="470" y="394">row 3</text>
+      <text x="368" y="430">4</text><text x="470" y="430">row 6</text>
+    </g>
+  </g>
+  <text x="354" y="462" class="c" font-weight="700" style="fill:#1f5c38">Sorted: the 1s are together.</text>
+  <text x="354" y="482" class="c" style="fill:#1f5c38">One column, not the full row.</text>
+
+  <path class="march" d="M596 173C660 173 650 209 702 209" stroke="#2b7a4b" stroke-width="2.500" fill="none" marker-end="url(#ok)"/>
+  <path class="march" d="M596 209C660 209 650 317 702 317" stroke="#2b7a4b" stroke-width="2.500" fill="none" marker-end="url(#ok)"/>
+
+  <!-- the table -->
+  <rect x="710" y="76" width="440" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="734" y="108" class="k" style="fill:#6d635a">SCHOOL.SCORES · THE TABLE</text>
+  <rect x="734" y="122" width="392" height="30" rx="8" fill="#231c16"/>
+  <text x="748" y="142" class="m h">ScoreID</text>
+  <text x="838" y="142" class="m h">PupilID</text>
+  <text x="930" y="142" class="m h">Subject</text>
+  <text x="1026" y="142" class="m h">Score</text>
+  <g class="m d">
+    <g opacity=".4"><text x="748" y="178">1</text><text x="838" y="178">3</text><text x="930" y="178">Maths</text><text x="1026" y="178">71</text></g>
+    <rect x="734" y="194" width="392" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+    <text x="748" y="214" font-weight="700">2</text><text x="838" y="214" font-weight="700">1</text><text x="930" y="214" font-weight="700">Maths</text><text x="1026" y="214" font-weight="700">88</text>
+    <g opacity=".4"><text x="748" y="250">3</text><text x="838" y="250">4</text><text x="930" y="250">Art</text><text x="1026" y="250">64</text>
+    <text x="748" y="286">4</text><text x="838" y="286">2</text><text x="930" y="286">Maths</text><text x="1026" y="286">59</text></g>
+    <rect x="734" y="302" width="392" height="30" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+    <text x="748" y="322" font-weight="700">5</text><text x="838" y="322" font-weight="700">1</text><text x="930" y="322" font-weight="700">Art</text><text x="1026" y="322" font-weight="700">92</text>
+    <g opacity=".4"><text x="748" y="358">6</text><text x="838" y="358">4</text><text x="930" y="358">Maths</text><text x="1026" y="358">80</text>
+    <text x="748" y="394">7</text><text x="838" y="394">2</text><text x="930" y="394">Art</text><text x="1026" y="394">75</text>
+    <text x="748" y="430">8</text><text x="838" y="430">3</text><text x="930" y="430">Art</text><text x="1026" y="430">67</text></g>
+  </g>
+  <text x="734" y="474" class="c" font-weight="700" style="fill:#1f5c38">2 rows read. 6 rows not read.</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">A seek: the engine uses the index to go to the rows it needs.</text>
+</svg>

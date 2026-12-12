@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One query with four clauses. The engine runs FROM first, then WHERE, then SELECT, then ORDER BY. FROM gives the table as schema.table. WHERE keeps the rows where the test is true. SELECT chooses and names the columns. ORDER BY sorts, and can use the alias. Below are the four kinds of value in a WHERE clause: text in single quotation marks, a date as year month day, a pattern with LIKE, and a missing value with IS NULL.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .cd { font-size: 15.5px; fill: #efe7dd; }
+    .kw { fill: #7dcfff; font-weight: 700; }
+    .n { font-size: 17px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
+    .a { font-size: 14.5px; font-weight: 700; }
+    .c { font-size: 12.5px; fill: #4a4239; }
+    .v { font-size: 15px; font-weight: 700; }
+    .p1 { animation: step 4s linear infinite; }
+    .p2 { animation: step 4s linear infinite; animation-delay: 1s; }
+    .p3 { animation: step 4s linear infinite; animation-delay: 2s; }
+    .p4 { animation: step 4s linear infinite; animation-delay: 3s; }
+    @keyframes step { 0%, 20% { opacity: 1; } 25%, 100% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .p1, .p2, .p3, .p4 { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="46" font-size="23" font-weight="700">The whole query in one picture</text>
+
+  <!-- code -->
+  <rect x="50" y="66" width="560" height="222" rx="18" fill="#1e1a17"/>
+  <text x="74" y="96" class="k" style="fill:#ffd978">ONE STATEMENT · FOUR CLAUSES</text>
+  <g class="m cd">
+    <text x="118" y="134" xml:space="preserve"><tspan class="kw">SELECT</tspan> DISTINCT Name <tspan class="kw">AS</tspan> ProductName</text>
+    <text x="118" y="176" xml:space="preserve"><tspan class="kw">FROM</tspan> SalesLT.Product</text>
+    <text x="118" y="218" xml:space="preserve"><tspan class="kw">WHERE</tspan> Color = 'White'</text>
+    <text x="118" y="260" xml:space="preserve"><tspan class="kw">ORDER BY</tspan> ProductName;</text>
+  </g>
+  <circle class="p3" cx="88" cy="128" r="15" fill="#b97500"/><text x="88" y="134" class="n">3</text>
+  <circle class="p1" cx="88" cy="170" r="15" fill="#1668b8"/><text x="88" y="176" class="n">1</text>
+  <circle class="p2" cx="88" cy="212" r="15" fill="#2b7a4b"/><text x="88" y="218" class="n">2</text>
+  <circle class="p4" cx="88" cy="254" r="15" fill="#6d635a"/><text x="88" y="260" class="n">4</text>
+
+  <!-- run order cards -->
+  <text x="640" y="84" class="k" style="fill:#6d635a">THE ORDER THE ENGINE RUNS</text>
+  <rect x="640" y="94" width="510" height="44" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <circle cx="664" cy="116" r="13" fill="#1668b8"/><text x="664" y="122" class="n" font-size="15">1</text>
+  <text x="688" y="113" class="a" style="fill:#0f4c8a">FROM: the table</text>
+  <text x="688" y="130" class="c" style="fill:#0f4c8a">schema.table. No schema: your default, then dbo.</text>
+  <rect x="640" y="144" width="510" height="44" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <circle cx="664" cy="166" r="13" fill="#2b7a4b"/><text x="664" y="172" class="n" font-size="15">2</text>
+  <text x="688" y="163" class="a" style="fill:#1f5c38">WHERE: the rows</text>
+  <text x="688" y="180" class="c" style="fill:#1f5c38">Keeps a row only if the test is TRUE. No alias here.</text>
+  <rect x="640" y="194" width="510" height="44" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <circle cx="664" cy="216" r="13" fill="#b97500"/><text x="664" y="222" class="n" font-size="15">3</text>
+  <text x="688" y="213" class="a" style="fill:#7a5000">SELECT: the columns</text>
+  <text x="688" y="230" class="c" style="fill:#7a5000">The alias is made here. Then DISTINCT removes duplicates.</text>
+  <rect x="640" y="244" width="510" height="44" rx="12" fill="#ffffff" stroke="#b9ada0" stroke-width="1.500"/>
+  <circle cx="664" cy="266" r="13" fill="#6d635a"/><text x="664" y="272" class="n" font-size="15">4</text>
+  <text x="688" y="263" class="a">ORDER BY: the order</text>
+  <text x="688" y="280" class="c">Runs last, so the alias works.</text>
+
+  <!-- four values -->
+  <text x="50" y="322" class="k" style="fill:#6d635a">FOUR KINDS OF VALUE IN A WHERE</text>
+  <rect x="50" y="334" width="262" height="160" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="70" y="362" class="k" style="fill:#0f4c8a">TEXT</text>
+  <text x="70" y="392" class="m v" style="fill:#0f4c8a">= 'White'</text>
+  <text x="70" y="420" class="c" style="fill:#0f4c8a">Single quotation marks.</text>
+  <text x="70" y="440" class="c" style="fill:#0f4c8a">"White" is a column name.</text>
+  <text x="70" y="474" class="m c" style="fill:#8f1c2a">not: = "White"</text>
+
+  <rect x="329" y="334" width="262" height="160" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="349" y="362" class="k" style="fill:#7a5000">DATE</text>
+  <text x="349" y="392" class="m v" style="fill:#7a5000">= '20050701'</text>
+  <text x="349" y="420" class="c" style="fill:#7a5000">Year, month, day.</text>
+  <text x="349" y="440" class="c" style="fill:#7a5000">No separators, four-digit year.</text>
+  <text x="349" y="474" class="m c" style="fill:#8f1c2a">not: = '07/01/05'</text>
+
+  <rect x="608" y="334" width="262" height="160" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="628" y="362" class="k" style="fill:#1f5c38">PATTERN</text>
+  <text x="628" y="392" class="m v" style="fill:#1f5c38">LIKE 'LL%'</text>
+  <text x="628" y="420" class="c" style="fill:#1f5c38">% any number of characters.</text>
+  <text x="628" y="440" class="c" style="fill:#1f5c38">_ one character.</text>
+  <text x="628" y="474" class="m c" style="fill:#8f1c2a">not: = 'LL%'</text>
+
+  <rect x="887" y="334" width="263" height="160" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="907" y="362" class="k" style="fill:#8f1c2a">MISSING</text>
+  <text x="907" y="392" class="m v" style="fill:#8f1c2a">IS NULL</text>
+  <text x="907" y="420" class="c" style="fill:#8f1c2a">Not known. A comparison is</text>
+  <text x="907" y="440" class="c" style="fill:#8f1c2a">UNKNOWN, and the row is dropped.</text>
+  <text x="907" y="474" class="m c" style="fill:#8f1c2a">not: = NULL</text>
+
+  <rect x="50" y="512" width="1100" height="62" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="540" font-size="16" text-anchor="middle" font-weight="700">NOT, then AND, then OR: write parentheses.   Keep the column alone on its side: then an index can seek.</text>
+  <text x="600" y="562" font-size="13" text-anchor="middle" style="fill:#4a4239">SELECT cuts columns. WHERE cuts rows. A statement has clauses.</text>
+</svg>

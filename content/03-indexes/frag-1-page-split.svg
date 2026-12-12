@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A page split. Before: page 1 holds Alice, Bob, Charlie and Daisy, page 2 holds Ethan, Fiona, Gita and Hugo. The two pages are full and the read order is page 1, page 2. Then Angela is inserted. She must go between Alice and Bob, but page 1 is full. The engine makes a new page 3 and moves Charlie and Daisy to it. The read order is now page 1, page 3, page 2. The pages are not in order: this is fragmentation.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A page split: one new row, and the pages are out of order</text>
+  <text x="50" y="112" class="k" style="fill:#6d635a">BEFORE</text>
+  <text x="50" y="140" class="c">An index is made of</text><text x="50" y="160" class="c">pages. Here a page</text><text x="50" y="180" class="c">has room for 4 names.</text>
+  <rect x="250" y="86" width="200" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="264" y="110" class="k" style="fill:#6d635a">PAGE 1 · FULL</text>
+  <rect x="262" y="120" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="272" y="135" class="m d">Alice</text>
+  <rect x="262" y="145" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="272" y="160" class="m d">Bob</text>
+  <rect x="262" y="170" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="272" y="185" class="m d">Charlie</text>
+  <rect x="262" y="195" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="272" y="210" class="m d">Daisy</text>
+  <rect x="500" y="86" width="200" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="514" y="110" class="k" style="fill:#6d635a">PAGE 2 · FULL</text>
+  <rect x="512" y="120" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="135" class="m d">Ethan</text>
+  <rect x="512" y="145" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="160" class="m d">Fiona</text>
+  <rect x="512" y="170" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="185" class="m d">Gita</text>
+  <rect x="512" y="195" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="210" class="m d">Hugo</text>
+  <path d="M450 156H492" stroke="#231c16" stroke-width="2.500" marker-end="url(#a)"/>
+  <text x="980" y="140" class="t">Read order</text><text x="980" y="170" class="m" font-size="20" font-weight="700">1 → 2</text>
+  <text x="980" y="198" class="c">Same as the page order.</text>
+  <path d="M50 250H1150" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="50" y="340" class="k" style="fill:#8f1c2a">AFTER INSERT ANGELA</text>
+  <text x="50" y="368" class="c">She goes between Alice</text><text x="50" y="388" class="c">and Bob. Page 1 is full,</text><text x="50" y="408" class="c">so it splits in two.</text>
+  <rect x="250" y="314" width="200" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="264" y="338" class="k" style="fill:#6d635a">PAGE 1</text>
+  <rect x="262" y="348" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="272" y="363" class="m d">Alice</text>
+  <rect x="262" y="373" width="176" height="21" rx="5" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="272" y="388" class="m d" font-weight="700">Angela</text>
+  <rect x="262" y="398" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="272" y="413" class="m d">Bob</text>
+  <rect x="262" y="423" width="176" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="500" y="314" width="200" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="514" y="338" class="k" style="fill:#6d635a">PAGE 2 · FULL</text>
+  <rect x="512" y="348" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="363" class="m d">Ethan</text>
+  <rect x="512" y="373" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="388" class="m d">Fiona</text>
+  <rect x="512" y="398" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="413" class="m d">Gita</text>
+  <rect x="512" y="423" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="522" y="438" class="m d">Hugo</text>
+  <rect x="750" y="314" width="200" height="140" rx="12" fill="#f6f2ec" stroke="#c0283a" stroke-width="2"/>
+  <text x="764" y="338" class="k" style="fill:#8f1c2a">PAGE 3 · NEW</text>
+  <rect x="762" y="348" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="772" y="363" class="m d">Charlie</text>
+  <rect x="762" y="373" width="176" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="772" y="388" class="m d">Daisy</text>
+  <rect x="762" y="398" width="176" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="762" y="423" width="176" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <path d="M430 310C520 268 770 268 846 308" stroke="#c0283a" stroke-width="2.500" fill="none" marker-end="url(#r)"/>
+  <path d="M850 458C800 500 660 500 604 460" stroke="#c0283a" stroke-width="2.500" fill="none" marker-end="url(#r)"/>
+  <text x="980" y="368" class="t" style="fill:#8f1c2a">Read order</text><text x="980" y="398" class="m" font-size="20" font-weight="700" style="fill:#8f1c2a">1 → 3 → 2</text>
+  <text x="980" y="426" class="c" style="fill:#8f1c2a">Not the page order.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">Fragmentation: the order of the pages on disk is not the order of the index.</text>
+</svg>

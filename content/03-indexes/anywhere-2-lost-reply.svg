@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The same lost reply, two designs. Top, the database makes the Id: the customer taps Place order, the order is inserted with Id 1001, the reply is lost, the app sends the order again, and a second order is inserted with Id 1002. Two orders. Bottom, the app makes the code: the app makes code 550e before it sends, the order is inserted, the reply is lost, the app sends again with the same code, and the unique constraint finds that the code exists. One order.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bm" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b62a8"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A lost reply: two orders, or one?</text>
+  <text x="50" y="98" class="k" style="fill:#8f1c2a">THE DATABASE MAKES THE ID</text>
+  <rect x="50" y="112" width="200" height="76" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="1.800"/>
+  <text x="150.0" y="145.0" class="c" text-anchor="middle" font-weight="700">Tap: Place order</text>
+  <text x="150.0" y="165.0" class="m d" text-anchor="middle">the app sends the order</text>
+  <path d="M252 150H268" stroke="#c0283a" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="272" y="112" width="200" height="76" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="1.800"/>
+  <text x="372.0" y="145.0" class="c" text-anchor="middle" font-weight="700">INSERT</text>
+  <text x="372.0" y="165.0" class="m d" text-anchor="middle">→ Id 1001</text>
+  <path d="M474 150H490" stroke="#c0283a" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="494" y="112" width="200" height="76" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.800"/>
+  <text x="594.0" y="145.0" class="c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">The reply is lost</text>
+  <text x="594.0" y="165.0" class="m d" text-anchor="middle" style="fill:#8f1c2a">the network drops</text>
+  <path d="M696 150H712" stroke="#c0283a" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="716" y="112" width="200" height="76" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="1.800"/>
+  <text x="816.0" y="145.0" class="c" text-anchor="middle" font-weight="700">The app sends again</text>
+  <text x="816.0" y="165.0" class="m d" text-anchor="middle">it is the same order</text>
+  <path d="M918 150H934" stroke="#c0283a" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="938" y="112" width="200" height="76" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.800"/>
+  <text x="1038.0" y="145.0" class="c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">INSERT</text>
+  <text x="1038.0" y="165.0" class="m d" text-anchor="middle" style="fill:#8f1c2a">→ Id 1002</text>
+  <text x="50" y="222" class="t" style="fill:#8f1c2a">2 orders in the table.</text>
+  <text x="50" y="246" class="c" style="fill:#8f1c2a">The database cannot know that the second request is the same order. Each INSERT gets a new Id.</text>
+  <path d="M50 282H1150" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="50" y="318" class="k" style="fill:#1f5c38">THE APP MAKES THE CODE, BEFORE IT SENDS</text>
+  <rect x="50" y="332" width="200" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.800"/>
+  <text x="150.0" y="365.0" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">Tap: Place order</text>
+  <text x="150.0" y="385.0" class="m d" text-anchor="middle" style="fill:#1f5c38">code = 550e8400-…</text>
+  <path d="M252 370H268" stroke="#2b7a4b" stroke-width="2" marker-end="url(#gm)"/>
+  <rect x="272" y="332" width="200" height="76" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="1.800"/>
+  <text x="372.0" y="365.0" class="c" text-anchor="middle" font-weight="700">INSERT</text>
+  <text x="372.0" y="385.0" class="m d" text-anchor="middle">code 550e8400-…</text>
+  <path d="M474 370H490" stroke="#2b7a4b" stroke-width="2" marker-end="url(#gm)"/>
+  <rect x="494" y="332" width="200" height="76" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="1.800"/>
+  <text x="594.0" y="365.0" class="c" text-anchor="middle" font-weight="700">The reply is lost</text>
+  <text x="594.0" y="385.0" class="m d" text-anchor="middle">the network drops</text>
+  <path d="M696 370H712" stroke="#2b7a4b" stroke-width="2" marker-end="url(#gm)"/>
+  <rect x="716" y="332" width="200" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.800"/>
+  <text x="816.0" y="365.0" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">The app sends again</text>
+  <text x="816.0" y="385.0" class="m d" text-anchor="middle" style="fill:#1f5c38">code 550e8400-…</text>
+  <path d="M918 370H934" stroke="#2b7a4b" stroke-width="2" marker-end="url(#gm)"/>
+  <rect x="938" y="332" width="200" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.800"/>
+  <text x="1038.0" y="365.0" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">UNIQUE: code exists</text>
+  <text x="1038.0" y="385.0" class="m d" text-anchor="middle" style="fill:#1f5c38">no second row</text>
+  <text x="50" y="442" class="t" style="fill:#1f5c38">1 order in the table.</text>
+  <text x="50" y="466" class="c" style="fill:#1f5c38">The same order has the same code. The unique index finds it, and the API sends back the order that exists.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">An identifier made before the request lets the server see that a retry is a retry.</text>
+</svg>

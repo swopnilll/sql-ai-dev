@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three ways the engine returns sorted rows. A Sort reads all the rows into memory and sorts them, and no row comes out before the last one is read. An index that has the order is read from one end, with no sort and no memory. A Top N Sort, for TOP 10, keeps only the 10 best rows while it reads.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 19px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .4; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Three ways to give you sorted rows</text>
+
+  <!-- sort -->
+  <rect x="50" y="76" width="354" height="420" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="72" y="108" class="k" style="fill:#8f1c2a">1  SORT</text>
+  <text x="72" y="136" class="t" style="fill:#8f1c2a">Read all, then sort</text>
+  <rect x="72" y="156" width="310" height="150" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="88" y="180" class="k" style="fill:#8f1c2a">MEMORY: ALL THE ROWS</text>
+  <g class="pulse" fill="#c0283a">
+    <rect x="88" y="194" width="120" height="14" rx="4"/><rect x="88" y="214" width="250" height="14" rx="4"/><rect x="88" y="234" width="70" height="14" rx="4"/><rect x="88" y="254" width="200" height="14" rx="4"/><rect x="88" y="274" width="150" height="14" rx="4"/>
+  </g>
+  <text x="72" y="338" class="c" style="fill:#8f1c2a" font-weight="700">Memory for every row.</text>
+  <text x="72" y="362" class="c" style="fill:#8f1c2a">No row comes out before the</text>
+  <text x="72" y="382" class="c" style="fill:#8f1c2a">last row is read.</text>
+  <text x="72" y="416" class="c" style="fill:#8f1c2a">Too little memory: a part goes</text>
+  <text x="72" y="436" class="c" style="fill:#8f1c2a">to tempdb. A spill.</text>
+  <text x="72" y="474" class="m" font-size="12.500" style="fill:#8f1c2a">Plan: Sort</text>
+
+  <!-- index -->
+  <rect x="423" y="76" width="354" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="445" y="108" class="k" style="fill:#1f5c38">2  INDEX ORDER</text>
+  <text x="445" y="136" class="t" style="fill:#1f5c38">The order is already there</text>
+  <rect x="445" y="156" width="310" height="150" rx="12" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="461" y="180" class="k" style="fill:#1f5c38">INDEX ON THE SORT COLUMN</text>
+  <g fill="#2b7a4b">
+    <rect x="461" y="194" width="70" height="14" rx="4"/><rect x="461" y="214" width="120" height="14" rx="4"/><rect x="461" y="234" width="150" height="14" rx="4"/><rect x="461" y="254" width="200" height="14" rx="4"/><rect x="461" y="274" width="250" height="14" rx="4"/>
+  </g>
+  <path class="march" d="M736 196V290" stroke="#2b7a4b" stroke-width="2.500" fill="none" marker-end="url(#ok)"/>
+  <text x="445" y="338" class="c" style="fill:#1f5c38" font-weight="700">No sort. No memory.</text>
+  <text x="445" y="362" class="c" style="fill:#1f5c38">The first row comes out at once.</text>
+  <text x="445" y="382" class="c" style="fill:#1f5c38">For DESC, read from the other end.</text>
+  <text x="445" y="416" class="c" style="fill:#1f5c38">With TOP (10): read 10 rows</text>
+  <text x="445" y="436" class="c" style="fill:#1f5c38">and stop.</text>
+  <text x="445" y="474" class="m" font-size="12.500" style="fill:#1f5c38">Plan: Index Scan, Ordered</text>
+
+  <!-- top n -->
+  <rect x="796" y="76" width="354" height="420" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="818" y="108" class="k" style="fill:#7a5000">3  TOP N SORT</text>
+  <text x="818" y="136" class="t" style="fill:#7a5000">Keep only the best N</text>
+  <rect x="818" y="156" width="310" height="150" rx="12" fill="#ffffff" stroke="#b97500" stroke-width="1.500"/>
+  <text x="834" y="180" class="k" style="fill:#7a5000">MEMORY: 10 ROWS</text>
+  <g fill="#b97500">
+    <rect x="834" y="194" width="250" height="14" rx="4"/><rect x="834" y="214" width="220" height="14" rx="4"/><rect x="834" y="234" width="200" height="14" rx="4"/>
+  </g>
+  <rect class="pulse" x="834" y="262" width="150" height="14" rx="4" fill="none" stroke="#b97500" stroke-width="1.500" stroke-dasharray="5 4"/>
+  <text x="996" y="274" font-size="12" style="fill:#7a5000">not in the best: dropped</text>
+  <text x="818" y="338" class="c" style="fill:#7a5000" font-weight="700">For TOP with no index to help.</text>
+  <text x="818" y="362" class="c" style="fill:#7a5000">All the rows are read, but only</text>
+  <text x="818" y="382" class="c" style="fill:#7a5000">N are kept. A new row replaces</text>
+  <text x="818" y="402" class="c" style="fill:#7a5000">the worst one, or is dropped.</text>
+  <text x="818" y="436" class="c" style="fill:#7a5000">Small memory. No spill.</text>
+  <text x="818" y="474" class="m" font-size="12.500" style="fill:#7a5000">Plan: Sort (Top N Sort)</text>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="551" font-size="17" text-anchor="middle" font-weight="700">An index on the ORDER BY column turns way 1 into way 2.</text>
+</svg>

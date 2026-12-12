@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The structure of an index on the Name column, with three levels. At the top is the root, one page. It says: names from Alice are on page A, names from Ivan are on page B. In the middle is the intermediate level, pages A and B. Page B says: from Ivan, leaf 3; from Maya, leaf 4. At the bottom is the leaf level: four pages with all the names in sorted order, linked to each other in the two directions. To find Kofi, the engine reads the root, then page B, then leaf 3: three pages.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">What the engine builds: a tree of pages</text>
+  <rect x="480" y="72" width="240" height="78" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.5"/>
+  <text x="494" y="94" class="k" style="fill:#1f5c38">ROOT · 1 PAGE</text>
+  <text x="494" y="116" class="m d" xml:space="preserve">from Alice → page A</text>
+  <text x="494" y="136" class="m d" xml:space="preserve" font-weight="700">from Ivan  → page B</text>
+  <rect x="190" y="204" width="240" height="78" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="204" y="226" class="k" style="fill:#6d635a">PAGE A</text>
+  <text x="204" y="248" class="m d">from Alice → leaf 1</text>
+  <text x="204" y="268" class="m d">from Ethan → leaf 2</text>
+  <rect x="770" y="204" width="240" height="78" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.5"/>
+  <text x="784" y="226" class="k" style="fill:#1f5c38">PAGE B</text>
+  <text x="784" y="248" class="m d" font-weight="700">from Ivan → leaf 3</text>
+  <text x="784" y="268" class="m d">from Maya → leaf 4</text>
+  <path d="M540 150L330 202" stroke="#231c16" stroke-width="1.500" fill="none" opacity=".5"/>
+  <path d="M660 150L880 200" stroke="#2b7a4b" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <rect x="50" y="344" width="245" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="64" y="368" class="k" style="fill:#6d635a">LEAF 1</text>
+  <rect x="62" y="378" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="72" y="393" class="m d">Alice</text>
+  <rect x="62" y="403" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="72" y="418" class="m d">Bob</text>
+  <rect x="62" y="428" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="72" y="443" class="m d">Charlie</text>
+  <rect x="62" y="453" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="72" y="468" class="m d">Daisy</text>
+  <path d="M299 404H331M331 424H299" stroke="#231c16" stroke-width="1.500" marker-end="url(#a)"/>
+  <rect x="335" y="344" width="245" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="349" y="368" class="k" style="fill:#6d635a">LEAF 2</text>
+  <rect x="347" y="378" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="357" y="393" class="m d">Ethan</text>
+  <rect x="347" y="403" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="357" y="418" class="m d">Fiona</text>
+  <rect x="347" y="428" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="357" y="443" class="m d">Gita</text>
+  <rect x="347" y="453" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="357" y="468" class="m d">Hugo</text>
+  <path d="M584 404H616M616 424H584" stroke="#231c16" stroke-width="1.500" marker-end="url(#a)"/>
+  <rect x="620" y="344" width="245" height="140" rx="12" fill="#f6f2ec" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="634" y="368" class="k" style="fill:#1f5c38">LEAF 3</text>
+  <rect x="632" y="378" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="642" y="393" class="m d">Ivan</text>
+  <rect x="632" y="403" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="642" y="418" class="m d">Jana</text>
+  <rect x="632" y="428" width="221" height="21" rx="5" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="642" y="443" class="m d" font-weight="700">Kofi</text>
+  <rect x="632" y="453" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="642" y="468" class="m d">Lena</text>
+  <path d="M869 404H901M901 424H869" stroke="#231c16" stroke-width="1.500" marker-end="url(#a)"/>
+  <rect x="905" y="344" width="245" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="919" y="368" class="k" style="fill:#6d635a">LEAF 4</text>
+  <rect x="917" y="378" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="927" y="393" class="m d">Maya</text>
+  <rect x="917" y="403" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="927" y="418" class="m d">Nico</text>
+  <rect x="917" y="428" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="927" y="443" class="m d">Omar</text>
+  <rect x="917" y="453" width="221" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="927" y="468" class="m d">Pia</text>
+  <path d="M250 282L172 342" stroke="#231c16" stroke-width="1.500" fill="none" opacity=".5"/>
+  <path d="M370 282L457 342" stroke="#231c16" stroke-width="1.500" fill="none" opacity=".5"/>
+  <path d="M830 282L742 340" stroke="#2b7a4b" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <path d="M950 282L1027 342" stroke="#231c16" stroke-width="1.500" fill="none" opacity=".5"/>
+  <text x="50" y="100" class="k" style="fill:#6d635a">LEVEL 1: THE ROOT</text><text x="50" y="122" class="c">Each seek starts here.</text>
+  <text x="600" y="236" class="k" text-anchor="middle" style="fill:#6d635a">LEVEL 2: INTERMEDIATE</text><text x="600" y="258" class="c" text-anchor="middle">Says which leaf page.</text>
+  <text x="600" y="308" class="k" text-anchor="middle" style="fill:#6d635a">LEVEL 3: LEAF PAGES</text><text x="600" y="330" class="c" text-anchor="middle">All the entries, sorted.</text>
+  <text x="1150" y="100" class="t" text-anchor="end" style="fill:#1f5c38">Find Kofi</text><text x="1150" y="122" class="c" text-anchor="end" style="fill:#1f5c38">root → page B → leaf 3</text><text x="1150" y="142" class="c" text-anchor="end" font-weight="700" style="fill:#1f5c38">3 pages read</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">A seek reads one page for each level. The number of rows in the table makes almost no difference.</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Fill factor. Left, FILLFACTOR 100, the default: 2 pages, each full with 4 names. There is no room for Angela in page 1, so the page must split. Right, FILLFACTOR 50: the same 8 names on 4 pages, each half full. Angela goes into the free space of page 1 and no page splits. The index is larger: 4 pages, not 2.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Fill factor: leave free space in each page</text>
+  <rect x="50" y="76" width="540" height="420" rx="18" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">THE DEFAULT</text>
+  <text x="74" y="138" class="m q">FILLFACTOR = 100</text>
+  <rect x="74" y="160" width="160" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="88" y="184" class="k" style="fill:#6d635a">PAGE 1 · FULL</text>
+  <rect x="86" y="194" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="96" y="209" class="m d">Alice</text>
+  <rect x="86" y="219" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="96" y="234" class="m d">Bob</text>
+  <rect x="86" y="244" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="96" y="259" class="m d">Charlie</text>
+  <rect x="86" y="269" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="96" y="284" class="m d">Daisy</text>
+  <rect x="254" y="160" width="160" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="268" y="184" class="k" style="fill:#6d635a">PAGE 2 · FULL</text>
+  <rect x="266" y="194" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="276" y="209" class="m d">Ethan</text>
+  <rect x="266" y="219" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="276" y="234" class="m d">Fiona</text>
+  <rect x="266" y="244" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="276" y="259" class="m d">Gita</text>
+  <rect x="266" y="269" width="136" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="276" y="284" class="m d">Hugo</text>
+  <rect x="442" y="194" width="124" height="24" rx="5" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="454" y="211" class="m d" font-weight="700">+ Angela</text>
+  <text x="442" y="240" class="c" style="fill:#8f1c2a">No room in page 1.</text>
+  <text x="442" y="260" class="c" style="fill:#8f1c2a">The page splits.</text>
+  <text x="74" y="350" class="t">2 pages</text>
+  <text x="74" y="380" class="c">The smallest index. The fastest to read.</text>
+  <text x="74" y="404" class="c">An insert in the middle splits a page.</text>
+  <text x="74" y="428" class="c">Good when new rows go at the end, or the data does not change.</text>
+  <rect x="610" y="76" width="540" height="420" rx="18" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="634" y="108" class="k" style="fill:#1f5c38">HALF FULL</text>
+  <text x="634" y="138" class="m q">FILLFACTOR = 50</text>
+  <rect x="634" y="160" width="117" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="648" y="184" class="k" style="fill:#6d635a">PAGE 1</text>
+  <rect x="646" y="194" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="656" y="209" class="m d">Alice</text>
+  <rect x="646" y="219" width="93" height="21" rx="5" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="656" y="234" class="m d" font-weight="700">Angela</text>
+  <rect x="646" y="244" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="656" y="259" class="m d">Bob</text>
+  <rect x="646" y="269" width="93" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="759" y="160" width="117" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="773" y="184" class="k" style="fill:#6d635a">PAGE 2</text>
+  <rect x="771" y="194" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="781" y="209" class="m d">Charlie</text>
+  <rect x="771" y="219" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="781" y="234" class="m d">Daisy</text>
+  <rect x="771" y="244" width="93" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="771" y="269" width="93" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="884" y="160" width="117" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="898" y="184" class="k" style="fill:#6d635a">PAGE 3</text>
+  <rect x="896" y="194" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="906" y="209" class="m d">Ethan</text>
+  <rect x="896" y="219" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="906" y="234" class="m d">Fiona</text>
+  <rect x="896" y="244" width="93" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="896" y="269" width="93" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="1009" y="160" width="117" height="140" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="1023" y="184" class="k" style="fill:#6d635a">PAGE 4</text>
+  <rect x="1021" y="194" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="1031" y="209" class="m d">Gita</text>
+  <rect x="1021" y="219" width="93" height="21" rx="5" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="1031" y="234" class="m d">Hugo</text>
+  <rect x="1021" y="244" width="93" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <rect x="1021" y="269" width="93" height="21" rx="5" fill="#ffffff" stroke="#d5cec2" stroke-dasharray="4 4"/>
+  <text x="634" y="350" class="t" style="fill:#1f5c38">4 pages</text>
+  <text x="634" y="380" class="c" style="fill:#1f5c38">Angela goes into the free space. No split.</text>
+  <text x="634" y="404" class="c" style="fill:#1f5c38">The index is larger, so a read touches more pages.</text>
+  <text x="634" y="428" class="c" style="fill:#1f5c38">Good when new rows go in the middle of the index.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">Free space makes inserts cheaper and reads more expensive. It is a trade.</text>
+</svg>

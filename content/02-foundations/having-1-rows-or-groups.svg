@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A line with five stations. The rows of the table go through WHERE, which removes single rows. The rows that are left go into boxes with GROUP BY. The boxes go through HAVING, which removes full boxes. The boxes that are left become the rows of the result.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two filters, at two moments</text>
+
+  <!-- 1 rows -->
+  <rect x="50" y="86" width="170" height="300" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.500"/>
+  <text x="66" y="114" class="k" style="fill:#6d635a">1  FROM</text>
+  <text x="66" y="138" class="t">Rows</text>
+  <g>
+    <rect x="66" y="154" width="138" height="20" rx="5" fill="#231c16"/><rect x="66" y="180" width="138" height="20" rx="5" fill="#c0283a"/>
+    <rect x="66" y="206" width="138" height="20" rx="5" fill="#c0283a"/><rect x="66" y="232" width="138" height="20" rx="5" fill="#231c16"/>
+    <rect x="66" y="258" width="138" height="20" rx="5" fill="#ffffff" stroke="#6d635a"/><rect x="66" y="284" width="138" height="20" rx="5" fill="#231c16"/>
+    <rect x="66" y="310" width="138" height="20" rx="5" fill="#fff4d6" stroke="#b97500"/><rect x="66" y="336" width="138" height="20" rx="5" fill="#ffffff" stroke="#6d635a"/>
+  </g>
+  <text x="66" y="376" class="c" style="fill:#6d635a">8 rows</text>
+  <path class="march" d="M220 236H246" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- 2 WHERE -->
+  <rect x="254" y="86" width="200" height="300" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="270" y="114" class="k" style="fill:#8f1c2a">2  WHERE</text>
+  <text x="270" y="138" class="t" style="fill:#8f1c2a">Tests each row</text>
+  <text x="270" y="162" class="m c" style="fill:#8f1c2a">Price &gt; 30</text>
+  <g>
+    <rect x="270" y="180" width="168" height="20" rx="5" fill="#231c16"/><rect x="270" y="206" width="168" height="20" rx="5" fill="#c0283a"/>
+    <rect x="270" y="232" width="168" height="20" rx="5" fill="#c0283a"/><rect x="270" y="258" width="168" height="20" rx="5" fill="#231c16"/>
+    <rect class="pulse" x="270" y="284" width="168" height="20" rx="5" fill="#ffffff" stroke="#c0283a" stroke-dasharray="5 4"/>
+    <rect x="270" y="310" width="168" height="20" rx="5" fill="#231c16"/><rect x="270" y="336" width="168" height="20" rx="5" fill="#fff4d6" stroke="#b97500"/>
+  </g>
+  <line class="pulse" x1="262" y1="294" x2="446" y2="294" stroke="#c0283a" stroke-width="2.500"/>
+  <text x="270" y="376" class="c" style="fill:#8f1c2a" font-weight="700">Single rows go</text>
+  <path class="march" d="M454 236H480" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- 3 GROUP BY -->
+  <rect x="488" y="86" width="200" height="300" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="504" y="114" class="k" style="fill:#0f4c8a">3  GROUP BY</text>
+  <text x="504" y="138" class="t" style="fill:#0f4c8a">Makes the boxes</text>
+  <rect x="504" y="156" width="168" height="62" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <text x="516" y="180" class="m c" font-weight="700">Black</text><text x="660" y="204" class="m" font-size="20" font-weight="700" text-anchor="end">3</text>
+  <rect x="504" y="226" width="168" height="62" rx="10" fill="#ffffff" stroke="#c0283a" stroke-width="2"/>
+  <text x="516" y="250" class="m c" font-weight="700" style="fill:#8f1c2a">Red</text><text x="660" y="274" class="m" font-size="20" font-weight="700" text-anchor="end">2</text>
+  <rect x="504" y="296" width="168" height="62" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="516" y="320" class="m c" font-weight="700" style="fill:#7a5000">NULL</text><text x="660" y="344" class="m" font-size="20" font-weight="700" text-anchor="end">1</text>
+  <text x="504" y="376" class="c" style="fill:#0f4c8a">Counts are final here</text>
+  <path class="march" d="M688 236H714" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- 4 HAVING -->
+  <rect x="722" y="86" width="200" height="300" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="738" y="114" class="k" style="fill:#8f1c2a">4  HAVING</text>
+  <text x="738" y="138" class="t" style="fill:#8f1c2a">Tests each box</text>
+  <text x="738" y="162" class="m c" style="fill:#8f1c2a">COUNT(*) &gt;= 2</text>
+  <rect x="738" y="180" width="168" height="50" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <text x="750" y="210" class="m c" font-weight="700">Black</text><text x="894" y="213" class="m" font-size="18" font-weight="700" text-anchor="end">3</text>
+  <rect x="738" y="238" width="168" height="50" rx="10" fill="#ffffff" stroke="#c0283a" stroke-width="2"/>
+  <text x="750" y="268" class="m c" font-weight="700" style="fill:#8f1c2a">Red</text><text x="894" y="271" class="m" font-size="18" font-weight="700" text-anchor="end">2</text>
+  <rect class="pulse" x="738" y="296" width="168" height="50" rx="10" fill="#ffffff" stroke="#c0283a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="750" y="326" class="m c" font-weight="700" style="fill:#7a5000">NULL</text><text x="894" y="329" class="m" font-size="18" font-weight="700" text-anchor="end" style="fill:#8f1c2a">1</text>
+  <line class="pulse" x1="730" y1="321" x2="914" y2="321" stroke="#c0283a" stroke-width="2.500"/>
+  <text x="738" y="376" class="c" style="fill:#8f1c2a" font-weight="700">Full boxes go</text>
+  <path class="march" d="M922 236H948" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- 5 SELECT -->
+  <rect x="956" y="86" width="194" height="300" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="972" y="114" class="k" style="fill:#1f5c38">5  SELECT</text>
+  <text x="972" y="138" class="t" style="fill:#1f5c38">The result</text>
+  <rect x="972" y="156" width="162" height="30" rx="8" fill="#2b7a4b"/>
+  <text x="984" y="176" class="m" font-size="12" font-weight="700" style="fill:#fff">Color</text><text x="1122" y="176" class="m" font-size="12" font-weight="700" text-anchor="end" style="fill:#fff">N</text>
+  <rect x="972" y="194" width="162" height="40" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="984" y="219" class="m c" font-weight="700">Black</text><text x="1122" y="220" class="m" font-size="16" font-weight="700" text-anchor="end">3</text>
+  <rect x="972" y="240" width="162" height="40" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="984" y="265" class="m c" font-weight="700">Red</text><text x="1122" y="266" class="m" font-size="16" font-weight="700" text-anchor="end">2</text>
+  <text x="972" y="376" class="c" style="fill:#1f5c38">2 rows</text>
+
+  <!-- bottom -->
+  <rect x="50" y="408" width="540" height="88" rx="16" fill="#ffffff" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="438" class="t" style="fill:#8f1c2a">WHERE: before the boxes</text>
+  <text x="74" y="462" font-size="13.500">A test on a column of one row. No aggregate is possible:</text>
+  <text x="74" y="482" font-size="13.500">there is nothing to count yet.</text>
+  <rect x="610" y="408" width="540" height="88" rx="16" fill="#ffffff" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="634" y="438" class="t" style="fill:#8f1c2a">HAVING: after the boxes</text>
+  <text x="634" y="462" font-size="13.500">A test on a value of a full group: COUNT, SUM, MAX.</text>
+  <text x="634" y="482" font-size="13.500">It sees only the rows that WHERE left.</text>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="551" font-size="17" text-anchor="middle" font-weight="700">WHERE removes rows. HAVING removes groups.</text>
+</svg>

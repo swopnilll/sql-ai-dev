@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two clustered keys. Left, an ascending key: each new row goes to the last page. Only that page changes, the pages stay full, and no page splits. Right, a random key such as NEWID: each new row goes to a different page somewhere in the table. Those pages are full, so they split. The pages end up about half full and out of order.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The clustered key decides where each new row goes</text>
+  <rect x="50" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#1f5c38">ASCENDING KEY</text>
+  <text x="74" y="134" class="m" font-size="15" font-weight="700">IDENTITY · NEWSEQUENTIALID()</text>
+  <rect x="230" y="156" width="80" height="26" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="270" y="174" class="m d" text-anchor="middle" font-weight="700">101</text>
+  <path d="M270 182L506 226" stroke="#2b7a4b" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="326" y="156" width="80" height="26" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="366" y="174" class="m d" text-anchor="middle" font-weight="700">102</text>
+  <path d="M366 182L514 226" stroke="#2b7a4b" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="422" y="156" width="80" height="26" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="462" y="174" class="m d" text-anchor="middle" font-weight="700">103</text>
+  <path d="M462 182L522 226" stroke="#2b7a4b" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="80" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="86" y="250" width="76" height="86" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="124" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">1–20</text>
+  <text x="124" y="360" class="c" text-anchor="middle" style="fill:#6d635a">full</text>
+  <rect x="178" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="184" y="250" width="76" height="86" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="222" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">21–40</text>
+  <text x="222" y="360" class="c" text-anchor="middle" style="fill:#6d635a">full</text>
+  <rect x="276" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="282" y="250" width="76" height="86" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="320" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">41–60</text>
+  <text x="320" y="360" class="c" text-anchor="middle" style="fill:#6d635a">full</text>
+  <rect x="374" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="380" y="250" width="76" height="86" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="418" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">61–80</text>
+  <text x="418" y="360" class="c" text-anchor="middle" style="fill:#6d635a">full</text>
+  <rect x="472" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="478" y="289" width="76" height="47" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="516" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">81–100</text>
+  <text x="516" y="360" class="c" text-anchor="middle" style="fill:#6d635a">has room</text>
+  <text x="74" y="406" class="t" style="fill:#1f5c38">Only the last page changes.</text>
+  <text x="74" y="434" class="c" style="fill:#1f5c38">The pages stay full. No page splits.</text>
+  <text x="74" y="456" class="c" style="fill:#1f5c38">The pages stay in order.</text>
+  <rect x="610" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#c0283a" stroke-width="2"/>
+  <text x="634" y="108" class="k" style="fill:#8f1c2a">RANDOM KEY</text>
+  <text x="634" y="134" class="m" font-size="15" font-weight="700">NEWID() · a random UUID from the app</text>
+  <rect x="644" y="156" width="80" height="26" rx="6" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="684" y="174" class="m d" text-anchor="middle" font-weight="700">12AB…</text>
+  <path d="M684 182L684 226" stroke="#c0283a" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="860" y="156" width="80" height="26" rx="6" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="900" y="174" class="m d" text-anchor="middle" font-weight="700">A010…</text>
+  <path d="M900 182L978 226" stroke="#c0283a" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="1036" y="156" width="80" height="26" rx="6" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="1076" y="174" class="m d" text-anchor="middle" font-weight="700">F820…</text>
+  <path d="M1076 182L1076 226" stroke="#c0283a" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="640" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="646" y="250" width="76" height="86" rx="5" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="684" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">0–2</text>
+  <text x="684" y="360" class="c" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">full → split</text>
+  <rect x="738" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="744" y="250" width="76" height="86" rx="5" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="782" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">3–5</text>
+  <text x="782" y="360" class="c" text-anchor="middle" style="fill:#6d635a">full</text>
+  <rect x="836" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="842" y="250" width="76" height="86" rx="5" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="880" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">6–8</text>
+  <text x="880" y="360" class="c" text-anchor="middle" style="fill:#6d635a">full</text>
+  <rect x="934" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="940" y="250" width="76" height="86" rx="5" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="978" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">9–B</text>
+  <text x="978" y="360" class="c" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">full → split</text>
+  <rect x="1032" y="232" width="88" height="110" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <rect x="1038" y="250" width="76" height="86" rx="5" fill="#fdeaec" stroke="#c0283a"/>
+  <text x="1076" y="322" class="m" font-size="12" text-anchor="middle" font-weight="700">C–F</text>
+  <text x="1076" y="360" class="c" text-anchor="middle" style="fill:#8f1c2a" font-weight="700">full → split</text>
+  <text x="634" y="406" class="t" style="fill:#8f1c2a">A different page changes each time.</text>
+  <text x="634" y="434" class="c" style="fill:#8f1c2a">Those pages are full, so they split.</text>
+  <text x="634" y="456" class="c" style="fill:#8f1c2a">The pages end up about half full, and out of order.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">A clustered index keeps the rows in key order. A random key puts each new row in the middle.</text>
+</svg>

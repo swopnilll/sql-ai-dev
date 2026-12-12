@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One order row with two identifiers. Inside the database, the Id: a BIGINT IDENTITY of 8 bytes that goes up, so new rows go at the end. It is the clustered index, and foreign keys and joins use it. It never leaves the database. Outside the database, the OrderCode: a UNIQUEIDENTIFIER of 16 bytes, random and hard to guess. It has a unique nonclustered index. The API and the customer see it, and it can be made anywhere.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bm" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b62a8"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two identifiers: one for the database, one for the world</text>
+  <rect x="50" y="76" width="350" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="74" y="108" class="k" style="fill:#1f5c38">INSIDE THE DATABASE</text>
+  <text x="74" y="150" class="m" font-size="19" font-weight="700" style="fill:#1f5c38">Id</text>
+  <text x="74" y="176" class="m" font-size="19" font-weight="700" style="fill:#1f5c38">1001</text>
+  <text x="74" y="236" class="t" style="fill:#1f5c38">BIGINT IDENTITY · 8 bytes</text>
+  <text x="74" y="257" class="c" style="fill:#1f5c38">The database makes it: 1001, 1002, 1003.</text>
+  <text x="74" y="286" class="t" style="fill:#1f5c38">It goes up</text>
+  <text x="74" y="307" class="c" style="fill:#1f5c38">New rows go to the last page. No split.</text>
+  <text x="74" y="336" class="t" style="fill:#1f5c38">The clustered index</text>
+  <text x="74" y="357" class="c" style="fill:#1f5c38">The rows are stored in its order.</text>
+  <text x="74" y="386" class="t" style="fill:#1f5c38">Foreign keys and joins use it</text>
+  <text x="74" y="407" class="c" style="fill:#1f5c38">Small, so the other indexes are small.</text>
+  <text x="74" y="436" class="t" style="fill:#1f5c38">It stays inside</text>
+  <text x="74" y="457" class="c" style="fill:#1f5c38">The customer does not see it.</text>
+  <rect x="800" y="76" width="350" height="420" rx="18" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="824" y="108" class="k" style="fill:#1d4578">OUTSIDE: THE API, THE CUSTOMER</text>
+  <text x="824" y="150" class="m" font-size="19" font-weight="700" style="fill:#1d4578">OrderCode</text>
+  <text x="824" y="176" class="m" font-size="19" font-weight="700" style="fill:#1d4578">550e8400-e29b-…</text>
+  <text x="824" y="236" class="t" style="fill:#1d4578">UNIQUEIDENTIFIER · 16 bytes</text>
+  <text x="824" y="257" class="c" style="fill:#1d4578">The database or the app can make it.</text>
+  <text x="824" y="286" class="t" style="fill:#1d4578">It is random</text>
+  <text x="824" y="307" class="c" style="fill:#1d4578">The next value cannot be guessed.</text>
+  <text x="824" y="336" class="t" style="fill:#1d4578">A unique nonclustered index</text>
+  <text x="824" y="357" class="c" style="fill:#1d4578">A narrow list: code → Id.</text>
+  <text x="824" y="386" class="t" style="fill:#1d4578">The API uses it</text>
+  <text x="824" y="407" class="c" style="fill:#1d4578">GET /orders/550e8400-e29b-…</text>
+  <text x="824" y="436" class="t" style="fill:#1d4578">It can go out</text>
+  <text x="824" y="457" class="c" style="fill:#1d4578">To the customer and to other systems.</text>
+  <rect x="430" y="196" width="340" height="180" rx="14" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="600" y="226" class="k" text-anchor="middle" style="fill:#6d635a">ONE ROW OF ORDERS</text>
+  <rect x="446" y="242" width="308" height="32" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="458" y="263" class="m d" font-weight="700">Id</text><text x="742" y="263" class="m d" text-anchor="end">1001</text>
+  <rect x="446" y="282" width="308" height="32" rx="6" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="458" y="303" class="m d" font-weight="700">OrderCode</text><text x="742" y="303" class="m d" text-anchor="end">550e8400-…</text>
+  <rect x="446" y="322" width="308" height="32" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1.500"/>
+  <text x="458" y="343" class="m d" font-weight="700">CustomerName</text><text x="742" y="343" class="m d" text-anchor="end">Asha</text>
+  <path d="M444 258H410" stroke="#2b7a4b" stroke-width="2.500" marker-end="url(#gm)"/>
+  <path d="M756 298H790" stroke="#2b62a8" stroke-width="2.500" marker-end="url(#bm)"/>
+  <text x="600" y="420" class="c" text-anchor="middle">The two columns identify</text><text x="600" y="440" class="c" text-anchor="middle">the same row.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">The Id decides how the rows are stored. The OrderCode is the name that people see.</text>
+</svg>

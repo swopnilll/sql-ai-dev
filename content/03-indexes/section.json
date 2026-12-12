@@ -1,0 +1,5 @@
+{
+  "title": "Indexes",
+  "blurb": "What an index is, how the engine stores rows in pages and builds a tree on top, how to create and maintain an index, and how the choice of key changes each insert.",
+  "icon": "search"
+}

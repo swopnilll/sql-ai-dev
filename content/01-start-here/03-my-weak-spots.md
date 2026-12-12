@@ -14,6 +14,7 @@ what the question asked, why the answer was wrong, and where the fix is.
 | # | Date | Topic | What went wrong | The rule to remember | Lesson |
 |---|---|---|---|---|---|
 | 1 | 9 Dec 2026 | Vocabulary: statement and clause | The four options used the same words in a different order: "statement made of clauses", "clause made of statements". I did not see which noun was the whole and which was the part. | A **statement** is the whole command. A **clause** is a part. The whole has parts, never the other way. | [Statement and clause](/learn/foundations/statement-and-clause) |
+| 2 | 9 Dec 2026 | GROUP BY | A long-standing struggle, not one question. The middle of the query is hidden: rows go in, different rows come out, and it is not clear what the engine does between. | **Deal cards into piles.** For each row, find its box or start one, and update the running values. One row out for each box. `WHERE` removes rows before the boxes, `HAVING` removes boxes after. | [GROUP BY](/learn/foundations/group-by) · [HAVING](/learn/foundations/having) |
 
 ## The patterns
 
@@ -24,6 +25,10 @@ When some rows have the same cause, write the cause here.
   *statement*, *schema* and *owner*, *login* and *user*, *server* and
   *database*. When two words feel like the same thing, stop and learn the
   difference.
+
+- **Seeing the steps.** `GROUP BY` hides its middle. The animations show it
+  one row at a time. When a clause feels like magic, step through it on
+  eight rows by hand before reading the rule.
 
 ## How to read a question with this weak spot
 

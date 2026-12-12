@@ -7,6 +7,7 @@ import rehypeHighlight from 'rehype-highlight';
 import rehypeSlug from 'rehype-slug';
 import CopyButton from './CopyButton';
 import Flow from './Flow';
+import Grouping from './Grouping';
 import Mermaid from './Mermaid';
 import ZoomImage from './ZoomImage';
 
@@ -53,7 +54,7 @@ const LANGS: Record<string, { label: string; logo?: string }> = {
   typescript: { label: 'TypeScript', logo: 'typescript' },
   tsx: { label: 'TypeScript', logo: 'typescript' },
   jsx: { label: 'JavaScript', logo: 'javascript' },
-  sql: { label: 'SQL', logo: 'postgresql' },
+  sql: { label: 'SQL' },
   json: { label: 'JSON' },
   bash: { label: 'Terminal' },
   sh: { label: 'Terminal' },
@@ -72,7 +73,7 @@ export default function Markdown({ children, assetBase, links }: Props) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkCallouts]}
-      rehypePlugins={[rehypeSlug, [rehypeHighlight, { plainText: ['mermaid', 'flow', 'text'] }]]}
+      rehypePlugins={[rehypeSlug, [rehypeHighlight, { plainText: ['mermaid', 'flow', 'groupby', 'text'] }]]}
       components={{
         pre({ node, children }) {
           const code: any = node?.children?.[0];
@@ -85,6 +86,13 @@ export default function Markdown({ children, assetBase, links }: Props) {
               return <Flow spec={JSON.parse(text)} />;
             } catch (e) {
               return <div className="callout gotcha plain"><div>This flow block is not valid JSON: {String(e)}</div></div>;
+            }
+          }
+          if (lang === 'groupby') {
+            try {
+              return <Grouping spec={JSON.parse(text)} />;
+            } catch (e) {
+              return <div className="callout gotcha plain"><div>This groupby block is not valid JSON: {String(e)}</div></div>;
             }
           }
           const info = LANGS[lang] ?? { label: lang || 'Code' };

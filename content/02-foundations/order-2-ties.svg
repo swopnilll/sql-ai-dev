@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="On the left, ORDER BY ProductCategoryID only. The four rows of category 5 are a tie, and they can come back in any order: the picture shows two possible orders. On the right, ORDER BY ProductCategoryID, ProductID. The ProductID is unique, so each row has one fixed place.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .cd { font-size: 14.5px; font-weight: 700; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .r { font-size: 14px; font-weight: 700; }
+    .s1 { animation: swapa 3.200s ease-in-out infinite; }
+    .s2 { animation: swapb 3.200s ease-in-out infinite; }
+    @keyframes swapa { 0%, 35% { transform: translateY(0); } 50%, 85% { transform: translateY(42px); } 100% { transform: translateY(0); } }
+    @keyframes swapb { 0%, 35% { transform: translateY(0); } 50%, 85% { transform: translateY(-42px); } 100% { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .s1, .s2 { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A tie is a place where the order is not decided</text>
+
+  <!-- left -->
+  <rect x="50" y="76" width="530" height="420" rx="18" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="74" y="108" class="k" style="fill:#8f1c2a">NON-DETERMINISTIC</text>
+  <text x="74" y="134" class="m cd" style="fill:#8f1c2a">ORDER BY ProductCategoryID</text>
+  <g class="m r">
+    <rect x="74" y="156" width="300" height="34" rx="8" fill="#ffffff" stroke="#d5cec2"/><text x="90" y="179">4</text><text x="170" y="179">712</text>
+    <g>
+      <rect x="66" y="196" width="316" height="176" rx="12" fill="none" stroke="#c0283a" stroke-width="2" stroke-dasharray="7 6"/>
+      <rect x="74" y="204" width="300" height="34" rx="8" fill="#ffffff" stroke="#c0283a"/><text x="90" y="227">5</text><text x="170" y="227">773</text>
+      <g class="s1"><rect x="74" y="246" width="300" height="34" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="2"/><text x="90" y="269">5</text><text x="170" y="269">771</text></g>
+      <g class="s2"><rect x="74" y="288" width="300" height="34" rx="8" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/><text x="90" y="311">5</text><text x="170" y="311">772</text></g>
+      <rect x="74" y="330" width="300" height="34" rx="8" fill="#ffffff" stroke="#c0283a"/><text x="90" y="353">5</text><text x="170" y="353">775</text>
+    </g>
+    <rect x="74" y="380" width="300" height="34" rx="8" fill="#ffffff" stroke="#d5cec2"/><text x="90" y="403">6</text><text x="170" y="403">792</text>
+  </g>
+  <text x="400" y="232" class="c" style="fill:#8f1c2a" font-weight="700">All four are</text>
+  <text x="400" y="252" class="c" style="fill:#8f1c2a" font-weight="700">category 5.</text>
+  <text x="400" y="286" class="c" style="fill:#8f1c2a">The statement</text>
+  <text x="400" y="306" class="c" style="fill:#8f1c2a">does not say which</text>
+  <text x="400" y="326" class="c" style="fill:#8f1c2a">is first. The engine</text>
+  <text x="400" y="346" class="c" style="fill:#8f1c2a">can swap them.</text>
+  <text x="74" y="448" class="t" style="fill:#8f1c2a">Correct each time. Not the same each time.</text>
+  <text x="74" y="474" class="c" style="fill:#8f1c2a">Category 4 is before 5, and 5 before 6. That is all you asked for.</text>
+
+  <!-- right -->
+  <rect x="620" y="76" width="530" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="644" y="108" class="k" style="fill:#1f5c38">DETERMINISTIC</text>
+  <text x="644" y="134" class="m cd" style="fill:#1f5c38">ORDER BY ProductCategoryID, ProductID</text>
+  <g class="m r">
+    <rect x="644" y="156" width="300" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/><text x="660" y="179">4</text><text x="740" y="179">712</text>
+    <rect x="644" y="204" width="300" height="34" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="2"/><text x="660" y="227">5</text><text x="740" y="227">771</text>
+    <rect x="644" y="246" width="300" height="34" rx="8" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/><text x="660" y="269">5</text><text x="740" y="269">772</text>
+    <rect x="644" y="288" width="300" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/><text x="660" y="311">5</text><text x="740" y="311">773</text>
+    <rect x="644" y="330" width="300" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/><text x="660" y="353">5</text><text x="740" y="353">775</text>
+    <rect x="644" y="380" width="300" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/><text x="660" y="403">6</text><text x="740" y="403">792</text>
+  </g>
+  <text x="970" y="232" class="c" style="fill:#1f5c38" font-weight="700">ProductID is</text>
+  <text x="970" y="252" class="c" style="fill:#1f5c38" font-weight="700">unique.</text>
+  <text x="970" y="286" class="c" style="fill:#1f5c38">It breaks each tie.</text>
+  <text x="970" y="306" class="c" style="fill:#1f5c38">Each row has one</text>
+  <text x="970" y="326" class="c" style="fill:#1f5c38">place, each time.</text>
+  <text x="644" y="448" class="t" style="fill:#1f5c38">The same order each time.</text>
+  <text x="644" y="474" class="c" style="fill:#1f5c38">The last sort column is the tiebreaker. Make it a unique one.</text>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="551" font-size="17" text-anchor="middle" font-weight="700">Deterministic: the sort columns, together, are unique for each row.</text>
+</svg>

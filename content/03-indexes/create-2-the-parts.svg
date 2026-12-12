@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The parts of a CREATE INDEX statement: CREATE NONCLUSTERED INDEX IX_Scores_PupilID ON school.Scores (PupilID). Part 1, NONCLUSTERED: the kind, and you can leave it out because it is the default. Part 2, the name. Part 3, the table. Part 4, the key columns in brackets: the index is sorted by them.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The parts of CREATE INDEX</text>
+  <rect x="50" y="76" width="500" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">THE STATEMENT</text>
+  <text x="74" y="170" class="m q" xml:space="preserve">CREATE <tspan style="fill:#2b62a8">NONCLUSTERED</tspan> INDEX</text>
+  <text x="74" y="204" class="m q" xml:space="preserve">  <tspan style="fill:#2b7a4b">IX_Scores_PupilID</tspan></text>
+  <text x="74" y="238" class="m q" xml:space="preserve">ON <tspan style="fill:#6b3fa0">school.Scores</tspan> <tspan style="fill:#c0283a">(PupilID)</tspan>;</text>
+  <circle cx="518" cy="164" r="12" fill="#2b62a8"/><text x="518" y="169" class="n">1</text>
+  <circle cx="518" cy="198" r="12" fill="#2b7a4b"/><text x="518" y="203" class="n">2</text>
+  <circle cx="490" cy="232" r="12" fill="#6b3fa0"/><text x="490" y="237" class="n">3</text>
+  <circle cx="518" cy="232" r="12" fill="#c0283a"/><text x="518" y="237" class="n">4</text>
+  <path d="M74 290H526" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="74" y="326" class="k" style="fill:#6d635a">THE SHORT FORM, THE SAME INDEX</text>
+  <text x="74" y="362" class="m" font-size="15" xml:space="preserve">CREATE INDEX IX_Scores_PupilID</text>
+  <text x="74" y="386" class="m" font-size="15" xml:space="preserve">ON school.Scores (PupilID);</text>
+  <text x="74" y="440" class="c" style="fill:#4a4239">Limits: 32 key columns, and 1,700 bytes</text>
+  <text x="74" y="460" class="c" style="fill:#4a4239">for the key of a nonclustered index.</text>
+  <rect x="580" y="76" width="570" height="96" rx="14" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.500"/>
+  <circle cx="612" cy="124" r="14" fill="#2b62a8"/><text x="612" y="129" class="n">1</text>
+  <text x="640" y="118" class="t" style="fill:#1d4578">The kind</text>
+  <text x="640" y="142" class="c" style="fill:#1d4578">Optional. With no word here, you get NONCLUSTERED.</text>
+  <rect x="580" y="182" width="570" height="96" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <circle cx="612" cy="230" r="14" fill="#2b7a4b"/><text x="612" y="235" class="n">2</text>
+  <text x="640" y="224" class="t" style="fill:#1f5c38">The name</text>
+  <text x="640" y="248" class="c" style="fill:#1f5c38">Your choice. A habit: IX, then the table, then the columns.</text>
+  <rect x="580" y="288" width="570" height="96" rx="14" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="1.500"/>
+  <circle cx="612" cy="336" r="14" fill="#6b3fa0"/><text x="612" y="341" class="n">3</text>
+  <text x="640" y="330" class="t" style="fill:#4b2a75">The table</text>
+  <text x="640" y="354" class="c" style="fill:#4b2a75">The table that the index is for, with its schema.</text>
+  <rect x="580" y="394" width="570" height="96" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <circle cx="612" cy="442" r="14" fill="#c0283a"/><text x="612" y="447" class="n">4</text>
+  <text x="640" y="436" class="t" style="fill:#8f1c2a">The key columns</text>
+  <text x="640" y="460" class="c" style="fill:#8f1c2a">In brackets, with a comma between them. The index is sorted by them.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">CREATE INDEX name ON table (columns). That is all you need.</text>
+</svg>

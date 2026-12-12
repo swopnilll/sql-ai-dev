@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The clause ORDER BY ProductCategoryID, ProductModelID, ProductID DESC. The first column sorts all rows, ascending. The second column is used only inside a tie of the first, ascending. The third column is used only inside a tie of the first two, and it is the only one that is descending. A small table shows six rows sorted this way.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .d { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    .bob { animation: bob 1.600s ease-in-out infinite; }
+    .bobu { animation: bobu 1.600s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(6px); } }
+    @keyframes bobu { 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .bob, .bobu { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Each sort column has its own job and its own direction</text>
+
+  <rect x="50" y="72" width="1100" height="56" rx="14" fill="#1e1a17"/>
+  <text x="74" y="107" class="m" font-size="16" style="fill:#efe7dd" xml:space="preserve"><tspan style="fill:#7dcfff;font-weight:700">ORDER BY</tspan> <tspan style="fill:#7dcfff">ProductCategoryID</tspan>, <tspan style="fill:#ffd978">ProductModelID</tspan>, <tspan style="fill:#9ece6a">ProductID</tspan> <tspan style="fill:#ff9aa5;font-weight:700">DESC</tspan></text>
+
+  <!-- three cards -->
+  <rect x="50" y="146" width="240" height="340" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="70" y="176" class="k" style="fill:#0f4c8a">COLUMN 1</text>
+  <text x="70" y="204" class="t" style="fill:#0f4c8a">Sorts all the rows</text>
+  <text x="70" y="232" class="c" style="fill:#0f4c8a">Ascending. No word after it,</text>
+  <text x="70" y="252" class="c" style="fill:#0f4c8a">so ASC is used.</text>
+  <g class="bob"><path d="M170 290v110m-22-26l22 26 22-26" fill="none" stroke="#1668b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="170" y="282" class="m" font-size="13" text-anchor="middle" style="fill:#0f4c8a">5</text>
+  <text x="170" y="440" class="m" font-size="13" text-anchor="middle" style="fill:#0f4c8a">6, 7 …</text>
+
+  <rect x="304" y="146" width="240" height="340" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="324" y="176" class="k" style="fill:#7a5000">COLUMN 2</text>
+  <text x="324" y="204" class="t" style="fill:#7a5000">Only inside a tie</text>
+  <text x="324" y="232" class="c" style="fill:#7a5000">of column 1. Ascending:</text>
+  <text x="324" y="252" class="c" style="fill:#7a5000">the DESC is not for it.</text>
+  <g class="bob"><path d="M424 290v110m-22-26l22 26 22-26" fill="none" stroke="#b97500" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="424" y="282" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000">19</text>
+  <text x="424" y="440" class="m" font-size="13" text-anchor="middle" style="fill:#7a5000">20 …</text>
+
+  <rect x="558" y="146" width="240" height="340" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="578" y="176" class="k" style="fill:#1f5c38">COLUMN 3</text>
+  <text x="578" y="204" class="t" style="fill:#1f5c38">Only inside a tie</text>
+  <text x="578" y="232" class="c" style="fill:#1f5c38">of columns 1 and 2.</text>
+  <text x="578" y="252" class="c" style="fill:#8f1c2a" font-weight="700">DESC: the largest first.</text>
+  <g class="bobu"><path d="M678 400V290m-22 26l22-26 22 26" fill="none" stroke="#c0283a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="678" y="282" class="m" font-size="13" text-anchor="middle" style="fill:#1f5c38">774</text>
+  <text x="678" y="440" class="m" font-size="13" text-anchor="middle" style="fill:#1f5c38">771</text>
+
+  <!-- result table -->
+  <rect x="822" y="146" width="328" height="340" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="842" y="176" class="k" style="fill:#6d635a">THE RESULT</text>
+  <rect x="842" y="188" width="92" height="28" rx="7" fill="#1668b8"/><text x="888" y="207" class="h">Category</text>
+  <rect x="940" y="188" width="92" height="28" rx="7" fill="#b97500"/><text x="986" y="207" class="h">Model</text>
+  <rect x="1038" y="188" width="92" height="28" rx="7" fill="#2b7a4b"/><text x="1084" y="207" class="h">ProductID</text>
+  <g class="m d">
+    <text x="888" y="246">5</text><text x="986" y="246">19</text><text x="1084" y="246">774</text>
+    <text x="888" y="284">5</text><text x="986" y="284">19</text><text x="1084" y="284">773</text>
+    <text x="888" y="322">5</text><text x="986" y="322">19</text><text x="1084" y="322">771</text>
+    <text x="888" y="360">5</text><text x="986" y="360">20</text><text x="1084" y="360">778</text>
+    <text x="888" y="398">5</text><text x="986" y="398">20</text><text x="1084" y="398">775</text>
+    <text x="888" y="436">6</text><text x="986" y="436">25</text><text x="1084" y="436">792</text>
+  </g>
+  <g stroke="#efe9e0"><line x1="842" y1="258" x2="1130" y2="258"/><line x1="842" y1="296" x2="1130" y2="296"/><line x1="842" y1="372" x2="1130" y2="372"/></g>
+  <g stroke="#b9ada0" stroke-width="1.500"><line x1="842" y1="334" x2="1130" y2="334"/><line x1="842" y1="410" x2="1130" y2="410"/></g>
+  <text x="842" y="470" font-size="12" style="fill:#6d635a">Up, up, and down inside each tie.</text>
+
+  <rect x="50" y="506" width="1100" height="68" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="536" font-size="17" text-anchor="middle" font-weight="700">DESC applies to one column: the one in front of it.</text>
+  <text x="600" y="560" font-size="13.500" text-anchor="middle" style="fill:#4a4239">For all three descending, write DESC three times.</text>
+</svg>

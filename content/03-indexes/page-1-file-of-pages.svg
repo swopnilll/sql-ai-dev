@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A database file is a long row of pages, each with a number. One page is shown large. It is 8 KB, 8,192 bytes. At the top is the page header, 96 bytes: the page number, the next page and the page before. Below it are the rows, one after the other. Then free space. At the bottom are the row offsets, which say where each row starts.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="gg" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The database file is a long row of pages</text>
+  <rect x="50" y="76" width="430" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">THE DATABASE FILE ON DISK</text>
+  <rect x="74" y="126" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="108" y="159" class="m d" text-anchor="middle" opacity=".6">0</text>
+  <rect x="152" y="126" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="186" y="159" class="m d" text-anchor="middle" opacity=".6">1</text>
+  <rect x="230" y="126" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="264" y="159" class="m d" text-anchor="middle" opacity=".6">2</text>
+  <rect x="308" y="126" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="342" y="159" class="m d" text-anchor="middle" opacity=".6">3</text>
+  <rect x="386" y="126" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="420" y="159" class="m d" text-anchor="middle" opacity=".6">4</text>
+  <rect x="74" y="192" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="108" y="225" class="m d" text-anchor="middle" opacity=".6">5</text>
+  <rect x="152" y="192" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="186" y="225" class="m d" text-anchor="middle" opacity=".6">6</text>
+  <rect x="230" y="192" width="68" height="56" rx="6" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="264" y="225" class="m d" text-anchor="middle" font-weight="700">7</text>
+  <rect x="308" y="192" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="342" y="225" class="m d" text-anchor="middle" opacity=".6">8</text>
+  <rect x="386" y="192" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="420" y="225" class="m d" text-anchor="middle" opacity=".6">9</text>
+  <rect x="74" y="258" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="108" y="291" class="m d" text-anchor="middle" opacity=".6">10</text>
+  <rect x="152" y="258" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="186" y="291" class="m d" text-anchor="middle" opacity=".6">11</text>
+  <rect x="230" y="258" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="264" y="291" class="m d" text-anchor="middle" opacity=".6">12</text>
+  <rect x="308" y="258" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="342" y="291" class="m d" text-anchor="middle" opacity=".6">13</text>
+  <rect x="386" y="258" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="420" y="291" class="m d" text-anchor="middle" opacity=".6">14</text>
+  <rect x="74" y="324" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="108" y="357" class="m d" text-anchor="middle" opacity=".6">15</text>
+  <rect x="152" y="324" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="186" y="357" class="m d" text-anchor="middle" opacity=".6">16</text>
+  <rect x="230" y="324" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="264" y="357" class="m d" text-anchor="middle" opacity=".6">17</text>
+  <rect x="308" y="324" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="342" y="357" class="m d" text-anchor="middle" opacity=".6">18</text>
+  <rect x="386" y="324" width="68" height="56" rx="6" fill="#ffffff" stroke="#b9b0a3" stroke-width="1"/>
+  <text x="420" y="357" class="m d" text-anchor="middle" opacity=".6">…</text>
+  <text x="74" y="420" class="c" font-weight="700">Each square is one page.</text>
+  <text x="74" y="442" class="c">Each page has a number.</text>
+  <text x="74" y="464" class="c">Tables and indexes are all stored in pages.</text>
+  <path d="M486 286H550" stroke="#2b7a4b" stroke-width="3" fill="none" marker-end="url(#gg)"/>
+  <text x="518" y="270" class="k" text-anchor="middle" style="fill:#1f5c38">PAGE 7</text>
+  <rect x="560" y="76" width="330" height="420" rx="12" fill="#ffffff" stroke="#2b7a4b" stroke-width="2.500"/>
+  <rect x="572" y="88" width="306" height="58" rx="6" fill="#231c16"/>
+  <text x="586" y="111" class="h">PAGE HEADER · 96 bytes</text>
+  <text x="586" y="132" class="m" font-size="12" style="fill:#fff">page 7 · next: 8 · before: 6</text>
+  <rect x="572" y="156" width="306" height="28" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="586" y="175" class="m d" xml:space="preserve">1 · 3 · Maths · 71</text>
+  <rect x="572" y="190" width="306" height="28" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="586" y="209" class="m d" xml:space="preserve">2 · 1 · Maths · 88</text>
+  <rect x="572" y="224" width="306" height="28" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="586" y="243" class="m d" xml:space="preserve">3 · 4 · Art   · 64</text>
+  <rect x="572" y="258" width="306" height="28" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="586" y="277" class="m d" xml:space="preserve">4 · 2 · Maths · 59</text>
+  <rect x="572" y="292" width="306" height="28" rx="5" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="586" y="311" class="m d" xml:space="preserve">5 · 1 · Art   · 92</text>
+  <rect x="572" y="328" width="306" height="100" rx="5" fill="#ffffff" stroke="#b9b0a3" stroke-dasharray="5 5"/>
+  <text x="725" y="383" class="c" text-anchor="middle" style="fill:#6d635a">free space</text>
+  <rect x="572" y="438" width="306" height="46" rx="6" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <text x="586" y="466" class="c" style="fill:#4b2a75" font-weight="700">ROW OFFSETS: where each row starts</text>
+  <text x="920" y="112" class="k" style="fill:#6d635a">ONE PAGE</text>
+  <text x="920" y="150" class="m" font-size="24" font-weight="700">8 KB</text>
+  <text x="920" y="176" class="c">8,192 bytes. Always.</text>
+  <text x="920" y="232" class="c">The rows are stored</text>
+  <text x="920" y="252" class="c">one after the other.</text>
+  <text x="920" y="296" class="c">The header has the</text>
+  <text x="920" y="316" class="c">links to the next page</text>
+  <text x="920" y="336" class="c">and the page before.</text>
+  <text x="920" y="380" class="c">When there is no free</text>
+  <text x="920" y="400" class="c">space, the page is full.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">The engine reads and writes a full page. It never reads one row by itself.</text>
+</svg>

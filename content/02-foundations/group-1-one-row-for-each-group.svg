@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="On the left, the rows of the table with mixed colours. In the middle, GROUP BY Color puts them into one box for each colour: Black, Red, Silver, and one box for NULL. On the right, the result has one row for each box, with the colour and the count: Black 89, Red 38, Silver 36, NULL 50, and six more groups.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .d { font-size: 13px; }
+    .g { font-size: 15px; font-weight: 700; }
+    .n { font-size: 22px; font-weight: 700; text-anchor: end; }
+    .c { font-size: 12.5px; fill: #4a4239; }
+    .h { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">295 rows, 10 groups, 10 rows out</text>
+
+  <!-- table -->
+  <rect x="50" y="76" width="250" height="420" rx="18" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.500"/>
+  <text x="72" y="108" class="k" style="fill:#6d635a">THE TABLE · 295 ROWS</text>
+  <g class="m d">
+    <rect x="72" y="122" width="206" height="30" rx="6" fill="#231c16"/><text x="86" y="142" style="fill:#fff">680  Black</text>
+    <rect x="72" y="158" width="206" height="30" rx="6" fill="#c0283a"/><text x="86" y="178" style="fill:#fff">706  Red</text>
+    <rect x="72" y="194" width="206" height="30" rx="6" fill="#231c16"/><text x="86" y="214" style="fill:#fff">708  Black</text>
+    <rect x="72" y="230" width="206" height="30" rx="6" fill="#b9ada0"/><text x="86" y="250">771  Silver</text>
+    <rect x="72" y="266" width="206" height="30" rx="6" fill="#fff4d6" stroke="#b97500" stroke-dasharray="5 4"/><text x="86" y="286" style="fill:#7a5000">994  NULL</text>
+    <rect x="72" y="302" width="206" height="30" rx="6" fill="#c0283a"/><text x="86" y="322" style="fill:#fff">707  Red</text>
+    <rect x="72" y="338" width="206" height="30" rx="6" fill="#231c16"/><text x="86" y="358" style="fill:#fff">722  Black</text>
+    <rect x="72" y="374" width="206" height="30" rx="6" fill="#b9ada0"/><text x="86" y="394">772  Silver</text>
+    <rect x="72" y="410" width="206" height="30" rx="6" fill="#fff4d6" stroke="#b97500" stroke-dasharray="5 4"/><text x="86" y="430" style="fill:#7a5000">995  NULL</text>
+  </g>
+  <text x="72" y="468" class="c">… 286 more rows</text>
+
+  <path class="march" d="M300 286H352" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- groups -->
+  <rect x="360" y="76" width="390" height="420" rx="18" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="382" y="108" class="k" style="fill:#0f4c8a">GROUP BY COLOR: ONE BOX FOR EACH COLOUR</text>
+
+  <rect x="382" y="122" width="346" height="70" rx="12" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <text x="398" y="148" class="g">Black</text>
+  <g fill="#231c16"><rect x="398" y="160" width="26" height="18" rx="4"/><rect x="430" y="160" width="26" height="18" rx="4"/><rect x="462" y="160" width="26" height="18" rx="4"/><rect x="494" y="160" width="26" height="18" rx="4"/><rect x="526" y="160" width="26" height="18" rx="4"/></g>
+  <text x="566" y="174" class="c">… 89 rows</text>
+
+  <rect x="382" y="200" width="346" height="70" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="2"/>
+  <text x="398" y="226" class="g" style="fill:#8f1c2a">Red</text>
+  <g fill="#c0283a"><rect x="398" y="238" width="26" height="18" rx="4"/><rect x="430" y="238" width="26" height="18" rx="4"/><rect x="462" y="238" width="26" height="18" rx="4"/></g>
+  <text x="502" y="252" class="c">… 38 rows</text>
+
+  <rect x="382" y="278" width="346" height="70" rx="12" fill="#ffffff" stroke="#6d635a" stroke-width="2"/>
+  <text x="398" y="304" class="g">Silver</text>
+  <g fill="#b9ada0"><rect x="398" y="316" width="26" height="18" rx="4"/><rect x="430" y="316" width="26" height="18" rx="4"/><rect x="462" y="316" width="26" height="18" rx="4"/></g>
+  <text x="502" y="330" class="c">… 36 rows</text>
+
+  <rect x="382" y="356" width="346" height="70" rx="12" fill="#fff4d6" stroke="#b97500" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="398" y="382" class="g" style="fill:#7a5000">NULL: one group</text>
+  <g fill="#ecd9a6"><rect x="398" y="394" width="26" height="18" rx="4"/><rect x="430" y="394" width="26" height="18" rx="4"/><rect x="462" y="394" width="26" height="18" rx="4"/><rect x="494" y="394" width="26" height="18" rx="4"/></g>
+  <text x="534" y="408" class="c" style="fill:#7a5000">… 50 rows</text>
+
+  <text x="382" y="460" class="c" style="fill:#0f4c8a">… and 6 more boxes: Blue, Grey, Multi,</text>
+  <text x="382" y="478" class="c" style="fill:#0f4c8a">Silver/Black, White, Yellow</text>
+
+  <path class="march" d="M750 286H802" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- result -->
+  <rect x="810" y="76" width="340" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="832" y="108" class="k" style="fill:#1f5c38">THE RESULT · 10 ROWS</text>
+  <rect x="832" y="122" width="296" height="32" rx="8" fill="#2b7a4b"/>
+  <text x="848" y="143" class="m h">Color</text><text x="1112" y="143" class="m h" text-anchor="end">NumberOfRows</text>
+  <g class="m">
+    <rect x="832" y="162" width="296" height="52" rx="10" fill="#ffffff" stroke="#bfe0cb"/><text x="848" y="194" class="g">Black</text><text x="1112" y="197" class="n">89</text>
+    <rect x="832" y="222" width="296" height="52" rx="10" fill="#ffffff" stroke="#bfe0cb"/><text x="848" y="254" class="g">Red</text><text x="1112" y="257" class="n">38</text>
+    <rect x="832" y="282" width="296" height="52" rx="10" fill="#ffffff" stroke="#bfe0cb"/><text x="848" y="314" class="g">Silver</text><text x="1112" y="317" class="n">36</text>
+    <rect x="832" y="342" width="296" height="52" rx="10" fill="#ffffff" stroke="#bfe0cb"/><text x="848" y="374" class="g" style="fill:#7a5000">NULL</text><text x="1112" y="377" class="n">50</text>
+  </g>
+  <text x="832" y="424" class="c" style="fill:#1f5c38">… and 6 more rows.</text>
+  <text x="832" y="452" class="c" style="fill:#1f5c38">All the counts together: 295.</text>
+  <text x="832" y="476" class="c" style="fill:#1f5c38">No order is promised.</text>
+
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">The aggregate runs one time for each box. Each box is one row of the result.</text>
+</svg>

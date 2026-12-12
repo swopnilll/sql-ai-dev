@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The round trip of the order code. Step 1: your API asks Stripe to create a Checkout Session and sends the order code as client_reference_id. Step 2: Stripe sends back the session id and the address of the payment page. The customer pays on the Stripe page. Step 3: Stripe calls your webhook with the event checkout.session.completed, and the same order code is in it. Step 4: your API finds the order by the code and marks it paid. The internal Id 1001 never leaves your database.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="bm" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b62a8"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The code goes to Stripe, and it comes back</text>
+  <rect x="50" y="76" width="290" height="420" rx="18" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="72" y="108" class="k" style="fill:#1f5c38">YOUR API AND DATABASE</text>
+  <rect x="68" y="126" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1"/>
+  <text x="80" y="147" class="k" style="fill:#6d635a">ID · STAYS HERE</text>
+  <text x="80" y="167" class="m" font-size="12.5" font-weight="700">1001</text>
+  <rect x="68" y="188" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="2.2"/>
+  <text x="80" y="209" class="k" style="fill:#6d635a">ORDERCODE</text>
+  <text x="80" y="229" class="m" font-size="12.5" font-weight="700">550e8400-e29b-…</text>
+  <rect x="68" y="250" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1"/>
+  <text x="80" y="271" class="k" style="fill:#6d635a">STATUS</text>
+  <text x="80" y="291" class="m" font-size="12.5" font-weight="700">pending → paid</text>
+  <rect x="68" y="312" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1"/>
+  <text x="80" y="333" class="k" style="fill:#6d635a">STRIPESESSIONID</text>
+  <text x="80" y="353" class="m" font-size="12.5" font-weight="700">cs_test_a1B2c3…</text>
+  <rect x="860" y="76" width="290" height="420" rx="18" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="882" y="108" class="k" style="fill:#1d4578">STRIPE</text>
+  <rect x="878" y="126" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1"/>
+  <text x="890" y="147" class="k" style="fill:#6d635a">CHECKOUT SESSION</text>
+  <text x="890" y="167" class="m" font-size="12.5" font-weight="700">cs_test_a1B2c3…</text>
+  <rect x="878" y="188" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="2.2"/>
+  <text x="890" y="209" class="k" style="fill:#6d635a">CLIENT_REFERENCE_ID</text>
+  <text x="890" y="229" class="m" font-size="12.5" font-weight="700">550e8400-e29b-…</text>
+  <rect x="878" y="250" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1"/>
+  <text x="890" y="271" class="k" style="fill:#6d635a">AMOUNT</text>
+  <text x="890" y="291" class="m" font-size="12.5" font-weight="700">24.50 AUD</text>
+  <rect x="878" y="312" width="254" height="52" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1"/>
+  <text x="890" y="333" class="k" style="fill:#6d635a">STATUS</text>
+  <text x="890" y="353" class="m" font-size="12.5" font-weight="700">open → complete</text>
+  <text x="195" y="412" class="c" text-anchor="middle" style="fill:#1f5c38">The Id is not in any</text><text x="195" y="432" class="c" text-anchor="middle" style="fill:#1f5c38">request or reply.</text>
+  <text x="1005" y="412" class="c" text-anchor="middle" style="fill:#1d4578">Stripe keeps your code</text><text x="1005" y="432" class="c" text-anchor="middle" style="fill:#1d4578">with the payment.</text>
+  <path d="M352 148H848" stroke="#2b7a4b" stroke-width="2.500" marker-end="url(#gm)"/>
+  <circle cx="372" cy="124" r="12" fill="#2b7a4b"/><text x="372" y="129" class="n">1</text>
+  <text x="394" y="118" class="t" style="fill:#1f5c38">Create a Checkout Session</text>
+  <text x="394" y="138" class="m" font-size="12.5">client_reference_id = 550e8400-e29b-…</text>
+  <path d="M848 232H352" stroke="#2b62a8" stroke-width="2.500" marker-end="url(#bm)"/>
+  <circle cx="372" cy="208" r="12" fill="#2b62a8"/><text x="372" y="213" class="n">2</text>
+  <text x="394" y="202" class="t" style="fill:#1d4578">The session, and the payment page</text>
+  <text x="394" y="222" class="m" font-size="12.5">id = cs_test_a1B2c3… · url = https://checkout…</text>
+  <path d="M352 272H848" stroke="#b9b0a3" stroke-width="1.500" stroke-dasharray="5 6"/>
+  <rect x="470" y="259" width="260" height="26" rx="13" fill="#ffffff" stroke="#b9b0a3"/>
+  <text x="600" y="277" class="c" text-anchor="middle">The customer pays on the Stripe page</text>
+  <path d="M848 352H352" stroke="#2b62a8" stroke-width="2.500" marker-end="url(#bm)"/>
+  <circle cx="372" cy="328" r="12" fill="#2b62a8"/><text x="372" y="333" class="n">3</text>
+  <text x="394" y="322" class="t" style="fill:#1d4578">Webhook: checkout.session.completed</text>
+  <text x="394" y="342" class="m" font-size="12.5">client_reference_id = 550e8400-e29b-…</text>
+  <rect x="352" y="386" width="496" height="92" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <circle cx="378" cy="412" r="12" fill="#2b7a4b"/><text x="378" y="417" class="n">4</text>
+  <text x="400" y="417" class="t" style="fill:#1f5c38">Find the order by the code. Mark it paid.</text>
+  <text x="368" y="444" class="m" font-size="12.5">UPDATE Orders SET Status = 'paid'</text>
+  <text x="368" y="464" class="m" font-size="12.5">WHERE OrderCode = '550e8400-e29b-…'</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">You send a code that means nothing to Stripe. Stripe sends it back, and it means one order to you.</text>
+</svg>

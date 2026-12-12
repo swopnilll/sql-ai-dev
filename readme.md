@@ -27,7 +27,7 @@ content/
     01-the-exam-map.md                  a lesson
     02-how-a-database-talks-to-a-model.md
     exam-1-three-groups.svg             a picture used by a note
-  03-database-objects/                  a section with no notes yet: "Coming soon"
+  04-database-objects/                  a section with no notes yet: "Coming soon"
 ```
 
 For a new section, add a folder with a `section.json`:
@@ -45,6 +45,7 @@ For a new section, add a folder with a `section.json`:
 | `# Heading` (the first one) | The lesson title |
 | ```` ```mermaid ```` | A drawn diagram |
 | ```` ```flow ```` | An animated walk-through with a play button. The format is at the top of `components/Flow.tsx`; `02-how-a-database-talks-to-a-model.md` has an example |
+| ```` ```groupby ```` | An animated GROUP BY: rows go into a box for each group, with running totals. The format is at the top of `components/Grouping.tsx` |
 | ```` ```js ````, ```` ```sql ```` ... | A highlighted code block with a copy button |
 | `> text` | A highlighted quote |
 | `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` | A labelled callout |
