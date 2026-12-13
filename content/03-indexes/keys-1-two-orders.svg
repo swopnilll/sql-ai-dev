@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The same ten index entries in two sort orders. Left, the index key is PupilID, Subject, DateTaken descending. The three entries for pupil 1 and Maths are one block, and inside the block they are in date order, newest first. Right, the index key is DateTaken descending, PupilID, Subject. The three entries for pupil 1 and Maths are in three different places in the list.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The order of the key columns is the sort order of the index</text>
+  <rect x="50" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#1f5c38">WHERE COLUMNS FIRST</text>
+  <text x="74" y="136" class="m" font-size="15" font-weight="700">(PupilID, Subject, DateTaken DESC)</text>
+  <text x="86" y="171" class="m d" opacity=".45" xml:space="preserve">1 · Art   · 2032-06-02</text>
+  <text x="86" y="199" class="m d" opacity=".45" xml:space="preserve">1 · Art   · 2032-03-10</text>
+  <rect x="74" y="210" width="270" height="24" rx="5" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="86" y="227" class="m d" font-weight="700" xml:space="preserve">1 · Maths · 2032-06-20</text>
+  <rect x="74" y="238" width="270" height="24" rx="5" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="86" y="255" class="m d" font-weight="700" xml:space="preserve">1 · Maths · 2032-05-20</text>
+  <rect x="74" y="266" width="270" height="24" rx="5" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="86" y="283" class="m d" font-weight="700" xml:space="preserve">1 · Maths · 2032-02-11</text>
+  <text x="86" y="311" class="m d" opacity=".45" xml:space="preserve">2 · Art   · 2032-04-01</text>
+  <text x="86" y="339" class="m d" opacity=".45" xml:space="preserve">2 · Maths · 2032-06-20</text>
+  <text x="86" y="367" class="m d" opacity=".45" xml:space="preserve">2 · Maths · 2032-01-15</text>
+  <text x="86" y="395" class="m d" opacity=".45" xml:space="preserve">3 · Maths · 2032-05-20</text>
+  <text x="86" y="423" class="m d" opacity=".45" xml:space="preserve">3 · Maths · 2032-03-10</text>
+  <text x="370" y="230" class="t" style="fill:#1f5c38">One block.</text>
+  <text x="370" y="256" class="c" style="fill:#1f5c38">The 3 entries are</text>
+  <text x="370" y="278" class="c" style="fill:#1f5c38">together, and in the</text>
+  <text x="370" y="300" class="c" style="fill:#1f5c38">order of the date.</text>
+  <text x="74" y="462" class="c" font-weight="700" style="fill:#1f5c38">One seek. No sort step.</text>
+  <rect x="610" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#c0283a" stroke-width="2"/>
+  <text x="634" y="108" class="k" style="fill:#8f1c2a">ORDER BY COLUMN FIRST</text>
+  <text x="634" y="136" class="m" font-size="15" font-weight="700">(DateTaken DESC, PupilID, Subject)</text>
+  <rect x="634" y="154" width="270" height="24" rx="5" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="646" y="171" class="m d" font-weight="700" xml:space="preserve">2032-06-20 · 1 · Maths</text>
+  <text x="646" y="199" class="m d" opacity=".45" xml:space="preserve">2032-06-20 · 2 · Maths</text>
+  <text x="646" y="227" class="m d" opacity=".45" xml:space="preserve">2032-06-02 · 1 · Art</text>
+  <rect x="634" y="238" width="270" height="24" rx="5" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="646" y="255" class="m d" font-weight="700" xml:space="preserve">2032-05-20 · 1 · Maths</text>
+  <text x="646" y="283" class="m d" opacity=".45" xml:space="preserve">2032-05-20 · 3 · Maths</text>
+  <text x="646" y="311" class="m d" opacity=".45" xml:space="preserve">2032-04-01 · 2 · Art</text>
+  <text x="646" y="339" class="m d" opacity=".45" xml:space="preserve">2032-03-10 · 1 · Art</text>
+  <text x="646" y="367" class="m d" opacity=".45" xml:space="preserve">2032-03-10 · 3 · Maths</text>
+  <rect x="634" y="378" width="270" height="24" rx="5" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="646" y="395" class="m d" font-weight="700" xml:space="preserve">2032-02-11 · 1 · Maths</text>
+  <text x="646" y="423" class="m d" opacity=".45" xml:space="preserve">2032-01-15 · 2 · Maths</text>
+  <text x="930" y="230" class="t" style="fill:#8f1c2a">Three places.</text>
+  <text x="930" y="256" class="c" style="fill:#8f1c2a">The entries for pupil 1</text>
+  <text x="930" y="278" class="c" style="fill:#8f1c2a">and Maths are all over</text>
+  <text x="930" y="300" class="c" style="fill:#8f1c2a">the list.</text>
+  <text x="634" y="462" class="c" font-weight="700" style="fill:#8f1c2a">The engine must read all the entries.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">WHERE PupilID = 1 AND Subject = 'Maths' ORDER BY DateTaken DESC</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The same query with two indexes. Left, the index has the key columns only. For each of the 3 entries it finds, the engine must go to the table to get the Score: 3 lookups. Right, the index also includes the Score column. The score is in the leaf entry, so the engine does not read the table at all. The index covers the query.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="gm" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b7791f"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">INCLUDE: put the column in the index, and the lookup goes away</text>
+  <rect x="50" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#b7791f" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#7a4f10">NOT COVERED</text>
+  <text x="74" y="136" class="m" font-size="14" font-weight="700">(PupilID, Subject, DateTaken DESC)</text>
+  <text x="74" y="176" class="k" style="fill:#6d635a">LEAF ENTRIES OF THE INDEX</text><text x="450" y="176" class="k" style="fill:#6d635a">THE TABLE</text>
+  <rect x="450" y="188" width="116" height="150" rx="10" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <rect x="74" y="192" width="300" height="38" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="84" y="216" class="m" font-size="12">1 · Maths · 2032-06-20 → 14</text>
+  <path d="M376 211H442" stroke="#b7791f" stroke-width="2.200" marker-end="url(#am)"/>
+  <text x="508" y="216" class="m" font-size="12" text-anchor="middle" font-weight="700">Score 88</text>
+  <rect x="74" y="242" width="300" height="38" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="84" y="266" class="m" font-size="12">1 · Maths · 2032-05-20 → 9</text>
+  <path d="M376 261H442" stroke="#b7791f" stroke-width="2.200" marker-end="url(#am)"/>
+  <text x="508" y="266" class="m" font-size="12" text-anchor="middle" font-weight="700">Score 71</text>
+  <rect x="74" y="292" width="300" height="38" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="84" y="316" class="m" font-size="12">1 · Maths · 2032-02-11 → 3</text>
+  <path d="M376 311H442" stroke="#b7791f" stroke-width="2.200" marker-end="url(#am)"/>
+  <text x="508" y="316" class="m" font-size="12" text-anchor="middle" font-weight="700">Score 64</text>
+  <text x="74" y="386" class="t" style="fill:#7a4f10">3 entries, 3 lookups.</text>
+  <text x="74" y="412" class="c" style="fill:#7a4f10">The index finds the rows, but it does not have the Score.</text>
+  <text x="74" y="434" class="c" style="fill:#7a4f10">For each row, the engine goes to the table.</text>
+  <text x="74" y="456" class="c" style="fill:#7a4f10">1,000 rows: 1,000 lookups.</text>
+  <rect x="610" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="634" y="108" class="k" style="fill:#1f5c38">COVERED</text>
+  <text x="634" y="136" class="m" font-size="14" font-weight="700">(PupilID, Subject, DateTaken DESC) INCLUDE (Score)</text>
+  <text x="634" y="176" class="k" style="fill:#6d635a">LEAF ENTRIES OF THE INDEX</text><text x="1010" y="176" class="k" style="fill:#6d635a">THE TABLE</text>
+  <rect x="1010" y="188" width="116" height="150" rx="10" fill="#ffffff" stroke="#b9b0a3" stroke-width="1.500" stroke-dasharray="5 5"/>
+  <text x="1068" y="268" class="c" text-anchor="middle" style="fill:#6d635a">not read</text>
+  <rect x="634" y="192" width="270" height="38" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="644" y="216" class="m" font-size="12">1 · Maths · 2032-06-20 → 14</text>
+  <rect x="908" y="192" width="82" height="38" rx="6" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="949" y="216" class="m" font-size="12" text-anchor="middle" font-weight="700">Score 88</text>
+  <rect x="634" y="242" width="270" height="38" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="644" y="266" class="m" font-size="12">1 · Maths · 2032-05-20 → 9</text>
+  <rect x="908" y="242" width="82" height="38" rx="6" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="949" y="266" class="m" font-size="12" text-anchor="middle" font-weight="700">Score 71</text>
+  <rect x="634" y="292" width="270" height="38" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="644" y="316" class="m" font-size="12">1 · Maths · 2032-02-11 → 3</text>
+  <rect x="908" y="292" width="82" height="38" rx="6" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="949" y="316" class="m" font-size="12" text-anchor="middle" font-weight="700">Score 64</text>
+  <text x="634" y="386" class="t" style="fill:#1f5c38">3 entries, no lookup.</text>
+  <text x="634" y="412" class="c" style="fill:#1f5c38">The Score is in the leaf entry.</text>
+  <text x="634" y="434" class="c" style="fill:#1f5c38">All the columns of the query are in the index.</text>
+  <text x="634" y="456" class="c" style="fill:#1f5c38" font-weight="700">The index covers the query.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">A covering index has all the columns that the query needs. The table is not read.</text>
+</svg>

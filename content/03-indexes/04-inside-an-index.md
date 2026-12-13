@@ -206,7 +206,8 @@ table and read the page that has the row.
 ```
 
 That last step has a name, the **lookup**. It is cheap for one row and
-expensive for many rows. A later lesson shows how to remove it.
+expensive for many rows.
+[Covering index](/learn/indexes/covering-index) shows how to remove it.
 
 ## Key takeaways
 

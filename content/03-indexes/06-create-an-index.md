@@ -146,8 +146,8 @@ ON school.Scores (PupilID);
 > **Key column**: a column that the index is sorted by.
 
 For more than one key column, put a comma between them:
-`(Subject, DateTaken)`. The **order of the columns is important**. A
-later lesson shows why.
+`(Subject, DateTaken)`. The **order of the columns is important**.
+[Key column order](/learn/indexes/key-column-order) shows why.
 
 The limits: **32** key columns, and **1,700 bytes** for the key of a
 nonclustered index. A good index is much smaller than that.

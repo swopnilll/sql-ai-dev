@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What is in a nonclustered index. The root and the upper levels hold the key columns only. A leaf entry has three parts. The key columns: PupilID, Subject, DateTaken. The index is sorted by them and the engine uses them to find rows. The clustered key, ScoreID: added by the engine, it is the pointer to the row. The included columns, here Score: stored at the leaf level only, not sorted, carried so that the query does not go to the table.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Three kinds of column in a leaf entry</text>
+  <rect x="210" y="84" width="280" height="62" rx="12" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="350" y="108" class="k" text-anchor="middle" style="fill:#6d635a">ROOT AND UPPER LEVELS</text>
+  <text x="350" y="130" class="c" text-anchor="middle">Key columns only</text>
+  <path d="M350 146V196" stroke="#231c16" stroke-width="1.500"/>
+  <rect x="50" y="198" width="640" height="298" rx="16" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="70" y="226" class="k" style="fill:#6d635a">A LEAF PAGE</text>
+  <text x="70" y="254" class="k" style="fill:#1f5c38">KEY COLUMNS</text>
+  <text x="368" y="254" class="k" style="fill:#1d4578">CLUSTERED KEY</text>
+  <text x="516" y="254" class="k" style="fill:#7a4f10">INCLUDED</text>
+  <rect x="70" y="266" width="290" height="34" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="82" y="288" class="m d" xml:space="preserve">1 · Art   · 2032-06-02</text>
+  <rect x="368" y="266" width="140" height="34" rx="6" fill="#e3eefb" stroke="#2b62a8"/>
+  <text x="380" y="288" class="m d" xml:space="preserve">ScoreID 12</text>
+  <rect x="516" y="266" width="154" height="34" rx="6" fill="#fff3d6" stroke="#b7791f"/>
+  <text x="528" y="288" class="m d" xml:space="preserve">Score 92</text>
+  <rect x="70" y="310" width="290" height="34" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="82" y="332" class="m d" xml:space="preserve">1 · Maths · 2032-06-20</text>
+  <rect x="368" y="310" width="140" height="34" rx="6" fill="#e3eefb" stroke="#2b62a8"/>
+  <text x="380" y="332" class="m d" xml:space="preserve">ScoreID 14</text>
+  <rect x="516" y="310" width="154" height="34" rx="6" fill="#fff3d6" stroke="#b7791f"/>
+  <text x="528" y="332" class="m d" xml:space="preserve">Score 88</text>
+  <rect x="70" y="354" width="290" height="34" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="82" y="376" class="m d" xml:space="preserve">1 · Maths · 2032-05-20</text>
+  <rect x="368" y="354" width="140" height="34" rx="6" fill="#e3eefb" stroke="#2b62a8"/>
+  <text x="380" y="376" class="m d" xml:space="preserve">ScoreID 9</text>
+  <rect x="516" y="354" width="154" height="34" rx="6" fill="#fff3d6" stroke="#b7791f"/>
+  <text x="528" y="376" class="m d" xml:space="preserve">Score 71</text>
+  <rect x="70" y="398" width="290" height="34" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="82" y="420" class="m d" xml:space="preserve">1 · Maths · 2032-02-11</text>
+  <rect x="368" y="398" width="140" height="34" rx="6" fill="#e3eefb" stroke="#2b62a8"/>
+  <text x="380" y="420" class="m d" xml:space="preserve">ScoreID 3</text>
+  <rect x="516" y="398" width="154" height="34" rx="6" fill="#fff3d6" stroke="#b7791f"/>
+  <text x="528" y="420" class="m d" xml:space="preserve">Score 64</text>
+  <rect x="70" y="442" width="290" height="34" rx="6" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="82" y="464" class="m d" xml:space="preserve">2 · Art   · 2032-04-01</text>
+  <rect x="368" y="442" width="140" height="34" rx="6" fill="#e3eefb" stroke="#2b62a8"/>
+  <text x="380" y="464" class="m d" xml:space="preserve">ScoreID 6</text>
+  <rect x="516" y="442" width="154" height="34" rx="6" fill="#fff3d6" stroke="#b7791f"/>
+  <text x="528" y="464" class="m d" xml:space="preserve">Score 75</text>
+  <rect x="720" y="84" width="430" height="128" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="744" y="116" class="t" style="fill:#1f5c38">Key columns</text>
+  <text x="744" y="142" class="c" style="fill:#1f5c38">The index is sorted by them.</text>
+  <text x="744" y="164" class="c" style="fill:#1f5c38">The engine uses them to find rows.</text>
+  <text x="744" y="186" class="c" style="fill:#1f5c38">They are in all the levels.</text>
+  <rect x="720" y="224" width="430" height="128" rx="14" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="744" y="256" class="t" style="fill:#1d4578">The clustered key</text>
+  <text x="744" y="282" class="c" style="fill:#1d4578">The engine adds it. You do not.</text>
+  <text x="744" y="304" class="c" style="fill:#1d4578">It is the pointer to the row.</text>
+  <text x="744" y="326" class="c" style="fill:#1d4578">Do not write it in the index again.</text>
+  <rect x="720" y="364" width="430" height="128" rx="14" fill="#fff3d6" stroke="#b7791f" stroke-width="1.500"/>
+  <text x="744" y="396" class="t" style="fill:#7a4f10">Included columns</text>
+  <text x="744" y="422" class="c" style="fill:#7a4f10">At the leaf level only. Not sorted.</text>
+  <text x="744" y="444" class="c" style="fill:#7a4f10">Not used to find rows.</text>
+  <text x="744" y="466" class="c" style="fill:#7a4f10">They save the trip to the table.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">Key columns are for finding. Included columns are for carrying.</text>
+</svg>
