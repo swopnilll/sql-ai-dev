@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSlug from 'rehype-slug';
+import Check from './Check';
 import CopyButton from './CopyButton';
 import Flow from './Flow';
 import Grouping from './Grouping';
@@ -73,7 +74,7 @@ export default function Markdown({ children, assetBase, links }: Props) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkCallouts]}
-      rehypePlugins={[rehypeSlug, [rehypeHighlight, { plainText: ['mermaid', 'flow', 'groupby', 'text'] }]]}
+      rehypePlugins={[rehypeSlug, [rehypeHighlight, { plainText: ['mermaid', 'flow', 'groupby', 'check', 'text'] }]]}
       components={{
         pre({ node, children }) {
           const code: any = node?.children?.[0];
@@ -86,6 +87,13 @@ export default function Markdown({ children, assetBase, links }: Props) {
               return <Flow spec={JSON.parse(text)} />;
             } catch (e) {
               return <div className="callout gotcha plain"><div>This flow block is not valid JSON: {String(e)}</div></div>;
+            }
+          }
+          if (lang === 'check') {
+            try {
+              return <Check spec={JSON.parse(text)} />;
+            } catch (e) {
+              return <div className="callout gotcha plain"><div>This check block is not valid JSON: {String(e)}</div></div>;
             }
           }
           if (lang === 'groupby') {

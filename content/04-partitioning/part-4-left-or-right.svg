@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The same three boundary values, 10, 20 and 30, with RANGE LEFT and with RANGE RIGHT. With RANGE LEFT a boundary value is in the partition on its left: partition 1 has the values to 10, partition 2 has 11 to 20, partition 3 has 21 to 30, and partition 4 has 31 and up. With RANGE RIGHT a boundary value is in the partition on its right: partition 1 has the values to 9, partition 2 has 10 to 19, partition 3 has 20 to 29, and partition 4 has 30 and up.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">RANGE LEFT or RANGE RIGHT: which partition gets the boundary value?</text>
+  <text x="50" y="150" class="m" font-size="19" font-weight="700">RANGE LEFT</text>
+  <text x="50" y="174" class="c">The boundary goes left.</text>
+  <rect x="254" y="116" width="217" height="84" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="362.5" y="142" class="k" text-anchor="middle" style="fill:#1d4578">PARTITION 1</text>
+  <text x="362.5" y="176" class="m" font-size="15" font-weight="700" text-anchor="middle">…, 9, 10</text>
+  <rect x="479" y="116" width="217" height="84" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="587.5" y="142" class="k" text-anchor="middle" style="fill:#1f5c38">PARTITION 2</text>
+  <text x="587.5" y="176" class="m" font-size="15" font-weight="700" text-anchor="middle">11 … 20</text>
+  <rect x="704" y="116" width="217" height="84" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="812.5" y="142" class="k" text-anchor="middle" style="fill:#4b2a75">PARTITION 3</text>
+  <text x="812.5" y="176" class="m" font-size="15" font-weight="700" text-anchor="middle">21 … 30</text>
+  <rect x="929" y="116" width="217" height="84" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1037.5" y="142" class="k" text-anchor="middle" style="fill:#7a4f10">PARTITION 4</text>
+  <text x="1037.5" y="176" class="m" font-size="15" font-weight="700" text-anchor="middle">31, 32, …</text>
+  <path d="M475 104V212" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="445" cy="226" r="17" fill="#2b62a8"/>
+  <text x="445" y="231" class="n">10</text>
+  <path d="M700 104V212" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="670" cy="226" r="17" fill="#2b7a4b"/>
+  <text x="670" y="231" class="n">20</text>
+  <path d="M925 104V212" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="895" cy="226" r="17" fill="#6b3fa0"/>
+  <text x="895" y="231" class="n">30</text>
+  <path d="M50 268H1150" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="50" y="350" class="m" font-size="19" font-weight="700">RANGE RIGHT</text>
+  <text x="50" y="374" class="c">The boundary goes right.</text>
+  <rect x="254" y="316" width="217" height="84" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="362.5" y="342" class="k" text-anchor="middle" style="fill:#1d4578">PARTITION 1</text>
+  <text x="362.5" y="376" class="m" font-size="15" font-weight="700" text-anchor="middle">…, 8, 9</text>
+  <rect x="479" y="316" width="217" height="84" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="587.5" y="342" class="k" text-anchor="middle" style="fill:#1f5c38">PARTITION 2</text>
+  <text x="587.5" y="376" class="m" font-size="15" font-weight="700" text-anchor="middle">10 … 19</text>
+  <rect x="704" y="316" width="217" height="84" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="812.5" y="342" class="k" text-anchor="middle" style="fill:#4b2a75">PARTITION 3</text>
+  <text x="812.5" y="376" class="m" font-size="15" font-weight="700" text-anchor="middle">20 … 29</text>
+  <rect x="929" y="316" width="217" height="84" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1037.5" y="342" class="k" text-anchor="middle" style="fill:#7a4f10">PARTITION 4</text>
+  <text x="1037.5" y="376" class="m" font-size="15" font-weight="700" text-anchor="middle">30, 31, …</text>
+  <path d="M475 304V412" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="505" cy="426" r="17" fill="#2b7a4b"/>
+  <text x="505" y="431" class="n">10</text>
+  <path d="M700 304V412" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="730" cy="426" r="17" fill="#6b3fa0"/>
+  <text x="730" y="431" class="n">20</text>
+  <path d="M925 304V412" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="955" cy="426" r="17" fill="#b7791f"/>
+  <text x="955" y="431" class="n">30</text>
+  <text x="250" y="470" class="c" style="fill:#6d635a">The circle shows the partition that has the boundary value. The colour is the colour of that partition.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">LEFT: the boundary is an end. RIGHT: the boundary is a start.</text>
+</svg>

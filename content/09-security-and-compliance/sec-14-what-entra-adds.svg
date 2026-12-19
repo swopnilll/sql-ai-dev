@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="Microsoft Entra ID in the centre, with six things that it adds. Groups: give access to a group, not to each person. Multi-factor authentication: a second check, a text message or a mobile app. Conditional access: more conditions before access is given. One central place: password rotation, monitoring, removal of an account. Managed identities: an Azure resource connects with no password. Azure Policy: rules for the logins on all the servers.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">What you get when Microsoft Entra ID checks the identity</text>
+  <rect x="440" y="290" width="320" height="90" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2.5"/>
+  <text x="600" y="330" font-size="20" font-weight="700" text-anchor="middle" style="fill:#231c16">Microsoft Entra ID</text>
+  <text x="600" y="356" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1d4578">checks who you are</text>
+  <rect x="50" y="100" width="350" height="110" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="225" y="132" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#4a2a73">GROUPS</text>
+  <text x="225" y="162" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Access for a group,</text>
+  <text x="225" y="184" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">not for each person.</text>
+  <rect x="425" y="100" width="350" height="110" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="600" y="132" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">MFA</text>
+  <text x="600" y="162" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">A second check: a text</text>
+  <text x="600" y="184" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">message or a mobile app.</text>
+  <rect x="800" y="100" width="350" height="110" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="975" y="132" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">CONDITIONAL ACCESS</text>
+  <text x="975" y="162" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">More conditions before</text>
+  <text x="975" y="184" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">access is given.</text>
+  <rect x="50" y="440" width="350" height="110" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="225" y="472" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">ONE CENTRAL PLACE</text>
+  <text x="225" y="502" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Password rotation, monitoring,</text>
+  <text x="225" y="524" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">removal of an account.</text>
+  <rect x="425" y="440" width="350" height="110" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="600" y="472" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">MANAGED IDENTITIES</text>
+  <text x="600" y="502" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">An Azure resource connects</text>
+  <text x="600" y="524" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">with no password.</text>
+  <rect x="800" y="440" width="350" height="110" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="975" y="472" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">AZURE POLICY</text>
+  <text x="975" y="502" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Rules for the logins,</text>
+  <text x="975" y="524" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">on all the servers.</text>
+  <path d="M225 210L470 300" stroke="#d5cec2" stroke-width="2" fill="none"/>
+  <path d="M600 210L600 290" stroke="#d5cec2" stroke-width="2" fill="none"/>
+  <path d="M975 210L730 300" stroke="#d5cec2" stroke-width="2" fill="none"/>
+  <path d="M225 440L470 370" stroke="#d5cec2" stroke-width="2" fill="none"/>
+  <path d="M600 440L600 380" stroke="#d5cec2" stroke-width="2" fill="none"/>
+  <path d="M975 440L730 370" stroke="#d5cec2" stroke-width="2" fill="none"/>
+  <text x="600" y="600" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">SQL authentication has none of these six.</text>
+</svg>

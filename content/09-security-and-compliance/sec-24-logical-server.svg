@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What you get in Azure SQL Database. Microsoft manages the machines, Windows, the SQL Server engine, the system databases model, msdb and tempdb, and sa. You cannot see them. You get a logical server: a name, such as your-server.database.windows.net, with the database master, which keeps the logins, and your database dp-800, which keeps your tables and its users.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Azure SQL Database: what is yours, and what is not</text>
+  <rect x="50" y="90" width="1100" height="410" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="80" y="124" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#6d635a">MICROSOFT MANAGES THIS</text>
+  <text x="80" y="148" font-size="13" text-anchor="start" style="fill:#6d635a">You cannot see it or change it.</text>
+  <rect x="80" y="172" width="270" height="46" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="215" y="200" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#6d635a">The machines</text>
+  <rect x="80" y="230" width="270" height="46" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="215" y="258" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#6d635a">Windows</text>
+  <rect x="80" y="288" width="270" height="46" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="215" y="316" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#6d635a">The SQL Server engine</text>
+  <rect x="80" y="346" width="270" height="46" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="215" y="374" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#6d635a">model, msdb, tempdb</text>
+  <rect x="80" y="404" width="270" height="46" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="215" y="432" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#6d635a">sa and sysadmin</text>
+  <rect x="390" y="116" width="730" height="358" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="420" y="150" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#1d4578">YOUR LOGICAL SERVER</text>
+  <text x="420" y="180" font-size="17" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">your-server.database.windows.net</text>
+  <text x="420" y="206" font-size="13" text-anchor="start" style="fill:#231c16">A name for the connection, and a container for your databases.</text>
+  <rect x="420" y="228" width="320" height="220" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="580" y="260" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">DATABASE: master</text>
+  <rect x="445" y="282" width="270" height="60" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="580" y="318" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">The logins</text>
+  <text x="580" y="378" font-size="13" text-anchor="middle" style="fill:#231c16">The first login is the</text>
+  <text x="580" y="398" font-size="13" font-weight="700" text-anchor="middle" style="fill:#7a4f10">server admin.</text>
+  <rect x="770" y="228" width="320" height="220" rx="12" fill="#ffffff" stroke="#2b62a8" stroke-width="2"/>
+  <text x="930" y="260" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">DATABASE: dp-800</text>
+  <rect x="795" y="282" width="270" height="60" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="930" y="318" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Your tables</text>
+  <rect x="795" y="354" width="270" height="60" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="930" y="390" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Its users</text>
+  <rect x="50" y="520" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="557" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A logical server is not a machine. It is a name, master, and your databases.</text>
+</svg>

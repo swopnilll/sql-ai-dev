@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A database named ShopDB. It has four filegroups. The filegroup PRIMARY holds the data file ShopDB.mdf. The filegroups FG_2024, FG_2025 and FG_2026 each hold one data file with the extension ndf. The transaction log file, ShopDB_log.ldf, is separate and is not in a filegroup. Pages are in a data file, and a data file is in a filegroup.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A database: filegroups, and the files inside them</text>
+  <rect x="50" y="76" width="1100" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">THE DATABASE · SHOPDB</text>
+  <rect x="74" y="124" width="200" height="270" rx="14" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="90" y="150" class="k" style="fill:#1d4578">FILEGROUP</text>
+  <text x="90" y="176" class="m" font-size="17" font-weight="700" style="fill:#1d4578">PRIMARY</text>
+  <rect x="88" y="198" width="172" height="180" rx="10" fill="#ffffff" stroke="#2b62a8"/>
+  <text x="100" y="222" class="k" style="fill:#6d635a">DATA FILE</text>
+  <text x="100" y="244" class="m d" font-weight="700">ShopDB.mdf</text>
+  <rect x="100" y="262" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <rect x="138" y="262" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <rect x="176" y="262" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <rect x="214" y="262" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <rect x="100" y="298" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <rect x="138" y="298" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <rect x="176" y="298" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <rect x="214" y="298" width="32" height="28" rx="4" fill="#e3eefb" stroke="#2b62a8"/>
+  <text x="174" y="358" class="c" text-anchor="middle" style="fill:#6d635a" font-size="11">8 KB pages</text>
+  <rect x="290" y="124" width="200" height="270" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="306" y="150" class="k" style="fill:#1f5c38">FILEGROUP</text>
+  <text x="306" y="176" class="m" font-size="17" font-weight="700" style="fill:#1f5c38">FG_2024</text>
+  <rect x="304" y="198" width="172" height="180" rx="10" fill="#ffffff" stroke="#2b7a4b"/>
+  <text x="316" y="222" class="k" style="fill:#6d635a">DATA FILE</text>
+  <text x="316" y="244" class="m d" font-weight="700">Orders2024.ndf</text>
+  <rect x="316" y="262" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <rect x="354" y="262" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <rect x="392" y="262" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <rect x="430" y="262" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <rect x="316" y="298" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <rect x="354" y="298" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <rect x="392" y="298" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <rect x="430" y="298" width="32" height="28" rx="4" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="390" y="358" class="c" text-anchor="middle" style="fill:#6d635a" font-size="11">8 KB pages</text>
+  <rect x="506" y="124" width="200" height="270" rx="14" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="522" y="150" class="k" style="fill:#4b2a75">FILEGROUP</text>
+  <text x="522" y="176" class="m" font-size="17" font-weight="700" style="fill:#4b2a75">FG_2025</text>
+  <rect x="520" y="198" width="172" height="180" rx="10" fill="#ffffff" stroke="#6b3fa0"/>
+  <text x="532" y="222" class="k" style="fill:#6d635a">DATA FILE</text>
+  <text x="532" y="244" class="m d" font-weight="700">Orders2025.ndf</text>
+  <rect x="532" y="262" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <rect x="570" y="262" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <rect x="608" y="262" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <rect x="646" y="262" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <rect x="532" y="298" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <rect x="570" y="298" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <rect x="608" y="298" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <rect x="646" y="298" width="32" height="28" rx="4" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <text x="606" y="358" class="c" text-anchor="middle" style="fill:#6d635a" font-size="11">8 KB pages</text>
+  <rect x="722" y="124" width="200" height="270" rx="14" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="738" y="150" class="k" style="fill:#7a4f10">FILEGROUP</text>
+  <text x="738" y="176" class="m" font-size="17" font-weight="700" style="fill:#7a4f10">FG_2026</text>
+  <rect x="736" y="198" width="172" height="180" rx="10" fill="#ffffff" stroke="#b7791f"/>
+  <text x="748" y="222" class="k" style="fill:#6d635a">DATA FILE</text>
+  <text x="748" y="244" class="m d" font-weight="700">Orders2026.ndf</text>
+  <rect x="748" y="262" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <rect x="786" y="262" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <rect x="824" y="262" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <rect x="862" y="262" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <rect x="748" y="298" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <rect x="786" y="298" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <rect x="824" y="298" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <rect x="862" y="298" width="32" height="28" rx="4" fill="#fff3d6" stroke="#b7791f"/>
+  <text x="822" y="358" class="c" text-anchor="middle" style="fill:#6d635a" font-size="11">8 KB pages</text>
+  <rect x="950" y="124" width="176" height="270" rx="14" fill="#ffffff" stroke="#b9b0a3" stroke-width="1.500" stroke-dasharray="6 6"/>
+  <text x="966" y="150" class="k" style="fill:#6d635a">NOT IN A FILEGROUP</text>
+  <text x="966" y="198" class="k" style="fill:#6d635a">LOG FILE</text>
+  <text x="966" y="222" class="m d" font-weight="700">ShopDB_log.ldf</text>
+  <text x="966" y="256" class="c">The transaction log.</text>
+  <text x="966" y="276" class="c">A record of each</text>
+  <text x="966" y="296" class="c">change. It has no</text>
+  <text x="966" y="316" class="c">tables in it.</text>
+  <text x="74" y="432" class="c" font-weight="700">A filegroup is a name for a group of data files.</text>
+  <text x="74" y="456" class="c">A table or an index is created ON a filegroup. Its pages go into the files of that group.</text>
+  <text x="74" y="478" class="c">Each database has the filegroup PRIMARY. The other filegroups are optional.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">Pages are in a data file. A data file is in a filegroup.</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A partitioned table and two indexes. The table has four partitions of data. An aligned nonclustered index on CustomerId has four partitions too, with the same boundaries: each part of the index is for one part of the table. A nonaligned index is one index over all the rows of the table, with no parts.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">An aligned index: the index is cut at the same places as the table</text>
+  <text x="50" y="120" class="t">The table</text>
+  <text x="50" y="142" class="c">The clustered index, on PS_Orders</text>
+  <rect x="420" y="96" width="172" height="74" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="506" y="126" class="k" text-anchor="middle" style="fill:#1d4578">P1 · BEFORE 2024</text>
+  <text x="506" y="150" class="c" text-anchor="middle" style="fill:#1d4578">the rows</text>
+  <rect x="604" y="96" width="172" height="74" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="690" y="126" class="k" text-anchor="middle" style="fill:#1f5c38">P2 · 2024</text>
+  <text x="690" y="150" class="c" text-anchor="middle" style="fill:#1f5c38">the rows</text>
+  <rect x="788" y="96" width="172" height="74" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="874" y="126" class="k" text-anchor="middle" style="fill:#4b2a75">P3 · 2025</text>
+  <text x="874" y="150" class="c" text-anchor="middle" style="fill:#4b2a75">the rows</text>
+  <rect x="972" y="96" width="172" height="74" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1058" y="126" class="k" text-anchor="middle" style="fill:#7a4f10">P4 · 2026 ONWARDS</text>
+  <text x="1058" y="150" class="c" text-anchor="middle" style="fill:#7a4f10">the rows</text>
+  <text x="50" y="250" class="t">An aligned index</text>
+  <text x="50" y="272" class="c">ON (CustomerId), on PS_Orders too</text>
+  <rect x="420" y="226" width="172" height="74" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="506" y="256" class="k" text-anchor="middle" style="fill:#1d4578">P1 · BEFORE 2024</text>
+  <text x="506" y="280" class="c" text-anchor="middle" style="fill:#1d4578">index entries</text>
+  <rect x="604" y="226" width="172" height="74" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="690" y="256" class="k" text-anchor="middle" style="fill:#1f5c38">P2 · 2024</text>
+  <text x="690" y="280" class="c" text-anchor="middle" style="fill:#1f5c38">index entries</text>
+  <rect x="788" y="226" width="172" height="74" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="874" y="256" class="k" text-anchor="middle" style="fill:#4b2a75">P3 · 2025</text>
+  <text x="874" y="280" class="c" text-anchor="middle" style="fill:#4b2a75">index entries</text>
+  <rect x="972" y="226" width="172" height="74" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1058" y="256" class="k" text-anchor="middle" style="fill:#7a4f10">P4 · 2026 ONWARDS</text>
+  <text x="1058" y="280" class="c" text-anchor="middle" style="fill:#7a4f10">index entries</text>
+  <path d="M598 84V312" stroke="#231c16" stroke-width="1.500" stroke-dasharray="5 5"/>
+  <path d="M782 84V312" stroke="#231c16" stroke-width="1.500" stroke-dasharray="5 5"/>
+  <path d="M966 84V312" stroke="#231c16" stroke-width="1.500" stroke-dasharray="5 5"/>
+  <path d="M50 334H1150" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="50" y="380" class="t">A nonaligned index</text>
+  <text x="50" y="402" class="c">ON (CustomerId), ON [PRIMARY]</text>
+  <rect x="420" y="356" width="724" height="74" rx="12" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <text x="782" y="386" class="k" text-anchor="middle" style="fill:#6d635a">ONE TREE FOR ALL THE ROWS</text>
+  <text x="782" y="410" class="c" text-anchor="middle">index entries for the four partitions together</text>
+  <text x="50" y="470" class="c">Aligned: when you remove partition 1 of the table, the engine removes partition 1 of the index. No rebuild.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">An index that you create on a partitioned table is aligned by default.</text>
+</svg>

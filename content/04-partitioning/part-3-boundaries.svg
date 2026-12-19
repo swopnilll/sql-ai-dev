@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A line of dates with three boundary values: 1 January 2024, 1 January 2025 and 1 January 2026. The three boundaries make four partitions. Partition 1 is before 2024. Partition 2 starts on 1 January 2024. Partition 3 starts on 1 January 2025. Partition 4 starts on 1 January 2026. Five example orders are placed on the line. The order of 1 January 2024 is on a boundary and goes to partition 2, the partition on the right.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A partition function: three boundaries, four partitions</text>
+  <rect x="96" y="150" width="243" height="96" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="217.5" y="190" class="t" text-anchor="middle" style="fill:#1d4578">Partition 1</text>
+  <text x="217.5" y="216" class="c" text-anchor="middle" style="fill:#1d4578">Before 2024</text>
+  <rect x="351" y="150" width="243" height="96" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="472.5" y="190" class="t" text-anchor="middle" style="fill:#1f5c38">Partition 2</text>
+  <text x="472.5" y="216" class="c" text-anchor="middle" style="fill:#1f5c38">2024</text>
+  <rect x="606" y="150" width="243" height="96" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="727.5" y="190" class="t" text-anchor="middle" style="fill:#4b2a75">Partition 3</text>
+  <text x="727.5" y="216" class="c" text-anchor="middle" style="fill:#4b2a75">2025</text>
+  <rect x="861" y="150" width="243" height="96" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="982.5" y="190" class="t" text-anchor="middle" style="fill:#7a4f10">Partition 4</text>
+  <text x="982.5" y="216" class="c" text-anchor="middle" style="fill:#7a4f10">2026 onwards</text>
+  <path d="M70 290H1130" stroke="#231c16" stroke-width="2.500" marker-end="url(#a)"/>
+  <text x="70" y="124" class="k" style="fill:#6d635a">ORDERDATE →</text>
+  <path d="M345 128V300" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="293" y="100" width="104" height="26" rx="6" fill="#231c16"/>
+  <text x="345" y="118" class="m h" text-anchor="middle">'20240101'</text>
+  <path d="M349 268H385" stroke="#2b7a4b" stroke-width="2.500"/><path d="M391 268l-10 -5v10z" fill="#2b7a4b"/>
+  <path d="M600 128V300" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="548" y="100" width="104" height="26" rx="6" fill="#231c16"/>
+  <text x="600" y="118" class="m h" text-anchor="middle">'20250101'</text>
+  <path d="M604 268H640" stroke="#6b3fa0" stroke-width="2.500"/><path d="M646 268l-10 -5v10z" fill="#6b3fa0"/>
+  <path d="M855 128V300" stroke="#231c16" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="803" y="100" width="104" height="26" rx="6" fill="#231c16"/>
+  <text x="855" y="118" class="m h" text-anchor="middle">'20260101'</text>
+  <path d="M859 268H895" stroke="#b7791f" stroke-width="2.500"/><path d="M901 268l-10 -5v10z" fill="#b7791f"/>
+  <circle cx="250" cy="290" r="6" fill="#2b62a8"/>
+  <path d="M250 296V352" stroke="#2b62a8" stroke-width="1.500"/>
+  <rect x="194" y="352" width="112" height="44" rx="8" fill="#e3eefb" stroke="#2b62a8"/>
+  <text x="250" y="370" class="k" text-anchor="middle" style="fill:#1d4578">ORDER 1 → P1</text>
+  <text x="250" y="388" class="m" font-size="11.5" text-anchor="middle">2023-12-15</text>
+  <circle cx="353" cy="290" r="6" fill="#2b7a4b"/>
+  <path d="M353 296V388" stroke="#2b7a4b" stroke-width="1.500"/>
+  <rect x="297" y="388" width="112" height="44" rx="8" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="353" y="406" class="k" text-anchor="middle" style="fill:#1f5c38">ORDER 2 → P2</text>
+  <text x="353" y="424" class="m" font-size="11.5" text-anchor="middle">2024-01-01</text>
+  <circle cx="460" cy="290" r="6" fill="#2b7a4b"/>
+  <path d="M460 296V352" stroke="#2b7a4b" stroke-width="1.500"/>
+  <rect x="404" y="352" width="112" height="44" rx="8" fill="#e5f4ea" stroke="#2b7a4b"/>
+  <text x="460" y="370" class="k" text-anchor="middle" style="fill:#1f5c38">ORDER 3 → P2</text>
+  <text x="460" y="388" class="m" font-size="11.5" text-anchor="middle">2024-06-15</text>
+  <circle cx="648" cy="290" r="6" fill="#6b3fa0"/>
+  <path d="M648 296V352" stroke="#6b3fa0" stroke-width="1.500"/>
+  <rect x="592" y="352" width="112" height="44" rx="8" fill="#f1e8fb" stroke="#6b3fa0"/>
+  <text x="648" y="370" class="k" text-anchor="middle" style="fill:#4b2a75">ORDER 4 → P3</text>
+  <text x="648" y="388" class="m" font-size="11.5" text-anchor="middle">2025-03-10</text>
+  <circle cx="1040" cy="290" r="6" fill="#b7791f"/>
+  <path d="M1040 296V352" stroke="#b7791f" stroke-width="1.500"/>
+  <rect x="984" y="352" width="112" height="44" rx="8" fill="#fff3d6" stroke="#b7791f"/>
+  <text x="1040" y="370" class="k" text-anchor="middle" style="fill:#7a4f10">ORDER 5 → P4</text>
+  <text x="1040" y="388" class="m" font-size="11.5" text-anchor="middle">2026-11-20</text>
+  <text x="70" y="468" class="c" font-weight="700">RANGE RIGHT: a row with a boundary value goes to the partition on the right.</text>
+  <text x="70" y="490" class="c">Order 2 is on the boundary of 1 January 2024. It is in partition 2.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">3 boundary values make 4 partitions. Always one more.</text>
+</svg>

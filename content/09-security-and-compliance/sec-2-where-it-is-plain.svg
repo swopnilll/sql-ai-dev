@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Where the value is plain text. With TDE and TLS: plain text in the application, ciphertext on the network, plain text in the database engine, ciphertext on the disk, and an administrator sees plain text. With Always Encrypted: plain text in the application only. The network, the database engine, the disk and the administrator have ciphertext.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .g { font-size: 13px; fill: #6d635a; }
+    .t { font-size: 16px; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Where is the value plain text?</text>
+  <text x="340" y="112" class="k" text-anchor="middle" style="fill:#6d635a">APPLICATION</text>
+  <text x="520" y="112" class="k" text-anchor="middle" style="fill:#6d635a">NETWORK</text>
+  <text x="700" y="112" class="k" text-anchor="middle" style="fill:#6d635a">DATABASE ENGINE</text>
+  <text x="880" y="112" class="k" text-anchor="middle" style="fill:#6d635a">DISK</text>
+  <text x="1060" y="112" class="k" text-anchor="middle" style="fill:#6d635a">ADMINISTRATOR SEES</text>
+  <text x="50" y="168" class="q" text-anchor="start">TDE + TLS</text>
+  <text x="50" y="192" class="c" text-anchor="start">The usual protection.</text>
+  <rect x="254" y="130" width="172" height="90" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="340" y="168" class="t" text-anchor="middle">Plain text</text>
+  <text x="340" y="192" class="m" text-anchor="middle" font-size="13">orlando0@adv…</text>
+  <rect x="434" y="130" width="172" height="90" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="520" y="168" class="t" text-anchor="middle">Ciphertext</text>
+  <text x="520" y="192" class="m" text-anchor="middle" font-size="13">0x01A7C3…</text>
+  <rect x="614" y="130" width="172" height="90" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="700" y="168" class="t" text-anchor="middle">Plain text</text>
+  <text x="700" y="192" class="m" text-anchor="middle" font-size="13">orlando0@adv…</text>
+  <rect x="794" y="130" width="172" height="90" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="880" y="168" class="t" text-anchor="middle">Ciphertext</text>
+  <text x="880" y="192" class="m" text-anchor="middle" font-size="13">0x01A7C3…</text>
+  <rect x="974" y="130" width="172" height="90" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="1060" y="168" class="t" text-anchor="middle">Plain text</text>
+  <text x="1060" y="192" class="m" text-anchor="middle" font-size="13">orlando0@adv…</text>
+  <text x="50" y="308" class="q" text-anchor="start">Always Encrypted</text>
+  <text x="50" y="332" class="c" text-anchor="start">For the encrypted column.</text>
+  <rect x="254" y="270" width="172" height="90" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="340" y="308" class="t" text-anchor="middle">Plain text</text>
+  <text x="340" y="332" class="m" text-anchor="middle" font-size="13">orlando0@adv…</text>
+  <rect x="434" y="270" width="172" height="90" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="520" y="308" class="t" text-anchor="middle">Ciphertext</text>
+  <text x="520" y="332" class="m" text-anchor="middle" font-size="13">0x01A7C3…</text>
+  <rect x="614" y="270" width="172" height="90" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="700" y="308" class="t" text-anchor="middle">Ciphertext</text>
+  <text x="700" y="332" class="m" text-anchor="middle" font-size="13">0x01A7C3…</text>
+  <rect x="794" y="270" width="172" height="90" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="880" y="308" class="t" text-anchor="middle">Ciphertext</text>
+  <text x="880" y="332" class="m" text-anchor="middle" font-size="13">0x01A7C3…</text>
+  <rect x="974" y="270" width="172" height="90" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1060" y="308" class="t" text-anchor="middle">Ciphertext</text>
+  <text x="1060" y="332" class="m" text-anchor="middle" font-size="13">0x01A7C3…</text>
+  <path d="M50 245H1150" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="254" y="396" class="g" text-anchor="start">Blue: plain text where it must be. Red: plain text where a person who manages the database can read it. Green: ciphertext.</text>
+  <rect x="50" y="432" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="469" font-size="17" text-anchor="middle" font-weight="700">Always Encrypted: plain text only in the application. The engine has no key.</text>
+</svg>

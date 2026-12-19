@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="sa is a login at the level of the server. dbo is a user at the level of a database. Each database has its own user dbo. When sa comes in to a database, it is the user dbo of that database. This is true for dp-800, Finance and Employees. Nobody has to make a user for sa.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">sa is a login. dbo is a user.</text>
+  <rect x="50" y="90" width="400" height="380" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="250" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">SERVER LEVEL</text>
+  <rect x="110" y="220" width="280" height="120" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="2"/>
+  <text x="250" y="250" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">LOGIN</text>
+  <text x="250" y="284" font-size="24" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">sa</text>
+  <text x="250" y="314" font-size="13" font-weight="400" text-anchor="middle" style="fill:#231c16">member of sysadmin</text>
+  <text x="250" y="420" font-size="13" font-weight="700" text-anchor="middle" style="fill:#7a4f10">One for the server.</text>
+  <rect x="650" y="90" width="500" height="380" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="900" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">DATABASE LEVEL</text>
+  <rect x="680" y="146" width="440" height="80" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="704" y="193" font-size="16" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">dp-800</text>
+  <rect x="940" y="164" width="150" height="44" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="1015" y="184" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">USER</text>
+  <text x="1015" y="200" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">dbo</text>
+  <path d="M396 280L674 186" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="680" y="246" width="440" height="80" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="704" y="293" font-size="16" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">Finance</text>
+  <rect x="940" y="264" width="150" height="44" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="1015" y="284" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">USER</text>
+  <text x="1015" y="300" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">dbo</text>
+  <path d="M396 280L674 286" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="680" y="346" width="440" height="80" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="704" y="393" font-size="16" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">Employees</text>
+  <rect x="940" y="364" width="150" height="44" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="1015" y="384" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">USER</text>
+  <text x="1015" y="400" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">dbo</text>
+  <path d="M396 280L674 386" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="550" y="150" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">comes in as dbo</text>
+  <text x="900" y="452" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1d4578">One in each database.</text>
+  <rect x="50" y="492" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="529" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Nobody makes a user for sa. In each database, it is dbo.</text>
+</svg>

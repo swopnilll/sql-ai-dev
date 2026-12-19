@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" role="img" aria-label="Three cases where a column cannot use Always Encrypted. One: the engine makes the value, for example IDENTITY, a DEFAULT constraint, a computed column or rowversion. Two: the engine reads the value, for example a CHECK constraint, a partitioning column, a full-text index, or types such as xml, geography and vector. Three, for randomized encryption only: the engine compares values, for example an index key column, a UNIQUE or PRIMARY KEY constraint, a FOREIGN KEY or statistics.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .g { font-size: 13px; fill: #6d635a; }
+    .t { font-size: 16px; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="550" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The engine needs the value? Then you cannot encrypt it.</text>
+  <rect x="50" y="90" width="350" height="340" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="225" y="124" class="k" text-anchor="middle" style="fill:#1d4578">THE ENGINE MAKES THE VALUE</text>
+  <text x="225" y="152" class="c" text-anchor="middle">Only the client can encrypt.</text>
+  <rect x="80" y="174" width="290" height="36" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="225" y="197" class="m" text-anchor="middle" font-size="13" font-weight="700">IDENTITY</text>
+  <rect x="80" y="220" width="290" height="36" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="225" y="243" class="m" text-anchor="middle" font-size="13" font-weight="700">DEFAULT constraint</text>
+  <rect x="80" y="266" width="290" height="36" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="225" y="289" class="m" text-anchor="middle" font-size="13" font-weight="700">Computed column</text>
+  <rect x="80" y="312" width="290" height="36" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="225" y="335" class="m" text-anchor="middle" font-size="13" font-weight="700">rowversion</text>
+  <text x="225" y="396" class="g" text-anchor="middle">Not possible with:</text>
+  <text x="225" y="416" class="c" text-anchor="middle" font-weight="700">Deterministic and randomized</text>
+  <rect x="425" y="90" width="350" height="340" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="600" y="124" class="k" text-anchor="middle" style="fill:#4b2a75">THE ENGINE READS THE VALUE</text>
+  <text x="600" y="152" class="c" text-anchor="middle">It has only ciphertext.</text>
+  <rect x="455" y="174" width="290" height="36" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="600" y="197" class="m" text-anchor="middle" font-size="13" font-weight="700">CHECK constraint</text>
+  <rect x="455" y="220" width="290" height="36" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="600" y="243" class="m" text-anchor="middle" font-size="13" font-weight="700">Partitioning column</text>
+  <rect x="455" y="266" width="290" height="36" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="600" y="289" class="m" text-anchor="middle" font-size="13" font-weight="700">Full-text index</text>
+  <rect x="455" y="312" width="290" height="36" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="600" y="335" class="m" text-anchor="middle" font-size="13" font-weight="700">xml, geography, vector …</text>
+  <text x="600" y="396" class="g" text-anchor="middle">Not possible with:</text>
+  <text x="600" y="416" class="c" text-anchor="middle" font-weight="700">Deterministic and randomized</text>
+  <rect x="800" y="90" width="350" height="340" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="975" y="124" class="k" text-anchor="middle" style="fill:#7a4f10">THE ENGINE COMPARES VALUES</text>
+  <text x="975" y="152" class="c" text-anchor="middle">Equal values do not look equal.</text>
+  <rect x="830" y="174" width="290" height="36" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="975" y="197" class="m" text-anchor="middle" font-size="13" font-weight="700">Index key column</text>
+  <rect x="830" y="220" width="290" height="36" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="975" y="243" class="m" text-anchor="middle" font-size="13" font-weight="700">UNIQUE / PRIMARY KEY</text>
+  <rect x="830" y="266" width="290" height="36" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="975" y="289" class="m" text-anchor="middle" font-size="13" font-weight="700">FOREIGN KEY</text>
+  <rect x="830" y="312" width="290" height="36" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="975" y="335" class="m" text-anchor="middle" font-size="13" font-weight="700">Statistics</text>
+  <text x="975" y="396" class="g" text-anchor="middle">Not possible with:</text>
+  <text x="975" y="416" class="c" text-anchor="middle" font-weight="700">Randomized only</text>
+  <rect x="50" y="462" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="499" font-size="17" text-anchor="middle" font-weight="700">Ask: must the engine make, read or compare this value?</text>
+</svg>

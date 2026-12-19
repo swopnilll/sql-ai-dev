@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-label="The Always Encrypted wizard. It asks four things: column selection, with deterministic or randomized for each column; master key configuration, with the Windows certificate store or Azure Key Vault as the place for the column master key; run settings, now or as a PowerShell script; and a summary. It makes four things: the column master key in the key store, the master key metadata in the database with CREATE COLUMN MASTER KEY, the encrypted column encryption key in the database with CREATE COLUMN ENCRYPTION KEY, and the encrypted data in the table.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .g { font-size: 13px; fill: #6d635a; }
+    .t { font-size: 16px; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="590" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">The Always Encrypted wizard: four questions, four results</text>
+  <text x="50" y="96" class="k" text-anchor="start" style="fill:#6d635a">WHAT THE WIZARD ASKS</text>
+  <rect x="50" y="110" width="254" height="150" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <circle cx="80" cy="140" r="15" fill="#2b62a8"/>
+  <text x="80" y="145" class="c" text-anchor="middle" style="fill:#ffffff" font-weight="700">1</text>
+  <text x="104" y="146" class="t" text-anchor="start">Column selection</text>
+  <text x="177" y="186" class="c" text-anchor="middle" font-weight="700">Which columns?</text>
+  <text x="177" y="210" class="c" text-anchor="middle">For each: deterministic</text>
+  <text x="177" y="230" class="c" text-anchor="middle">or randomized.</text>
+  <rect x="332" y="110" width="254" height="150" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <circle cx="362" cy="140" r="15" fill="#2b62a8"/>
+  <text x="362" y="145" class="c" text-anchor="middle" style="fill:#ffffff" font-weight="700">2</text>
+  <text x="386" y="146" class="t" text-anchor="start">Master key</text>
+  <text x="459" y="186" class="c" text-anchor="middle" font-weight="700">Where is the CMK stored?</text>
+  <text x="459" y="210" class="c" text-anchor="middle">Windows certificate store</text>
+  <text x="459" y="230" class="c" text-anchor="middle">or Azure Key Vault.</text>
+  <rect x="614" y="110" width="254" height="150" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <circle cx="644" cy="140" r="15" fill="#2b62a8"/>
+  <text x="644" y="145" class="c" text-anchor="middle" style="fill:#ffffff" font-weight="700">3</text>
+  <text x="668" y="146" class="t" text-anchor="start">Run settings</text>
+  <text x="741" y="186" class="c" text-anchor="middle" font-weight="700">When?</text>
+  <text x="741" y="210" class="c" text-anchor="middle">Now, or as a PowerShell</text>
+  <text x="741" y="230" class="c" text-anchor="middle">script for later.</text>
+  <rect x="896" y="110" width="254" height="150" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <circle cx="926" cy="140" r="15" fill="#2b62a8"/>
+  <text x="926" y="145" class="c" text-anchor="middle" style="fill:#ffffff" font-weight="700">4</text>
+  <text x="950" y="146" class="t" text-anchor="start">Summary</text>
+  <text x="1023" y="186" class="c" text-anchor="middle" font-weight="700">A last check.</text>
+  <text x="1023" y="210" class="c" text-anchor="middle">Then Finish.</text>
+  <text x="1023" y="230" class="c" text-anchor="middle"></text>
+  <path d="M308 185L328 185" stroke="#231c16" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M590 185L610 185" stroke="#231c16" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M872 185L892 185" stroke="#231c16" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <text x="50" y="316" class="k" text-anchor="start" style="fill:#6d635a">WHAT THE WIZARD MAKES</text>
+  <rect x="50" y="330" width="254" height="140" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="177" y="360" class="k" text-anchor="middle" style="fill:#7a4f10">IN THE KEY STORE</text>
+  <text x="177" y="390" class="t" text-anchor="middle">The column master key</text>
+  <text x="177" y="420" class="c" text-anchor="middle">The real key.</text>
+  <text x="177" y="440" class="c" text-anchor="middle"></text>
+  <rect x="332" y="330" width="254" height="140" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="459" y="360" class="k" text-anchor="middle" style="fill:#6d635a">IN THE DATABASE</text>
+  <text x="459" y="390" class="t" text-anchor="middle">CMK metadata</text>
+  <text x="459" y="420" class="m" text-anchor="middle" font-size="13" font-weight="700">CREATE COLUMN</text>
+  <text x="459" y="440" class="m" text-anchor="middle" font-size="13" font-weight="700">MASTER KEY</text>
+  <rect x="614" y="330" width="254" height="140" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="741" y="360" class="k" text-anchor="middle" style="fill:#6d635a">IN THE DATABASE</text>
+  <text x="741" y="390" class="t" text-anchor="middle">The encrypted CEK</text>
+  <text x="741" y="420" class="m" text-anchor="middle" font-size="13" font-weight="700">CREATE COLUMN</text>
+  <text x="741" y="440" class="m" text-anchor="middle" font-size="13" font-weight="700">ENCRYPTION KEY</text>
+  <rect x="896" y="330" width="254" height="140" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1023" y="360" class="k" text-anchor="middle" style="fill:#1f5c38">IN THE TABLE</text>
+  <text x="1023" y="390" class="t" text-anchor="middle">Encrypted data</text>
+  <text x="1023" y="420" class="c" text-anchor="middle">Each row of the selected</text>
+  <text x="1023" y="440" class="c" text-anchor="middle">columns becomes ciphertext.</text>
+  <rect x="50" y="502" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="539" font-size="17" text-anchor="middle" font-weight="700">Right-click the table in SSMS, then select the Always Encrypted wizard.</text>
+</svg>

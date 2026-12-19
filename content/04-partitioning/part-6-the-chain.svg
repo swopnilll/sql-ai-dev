@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The full chain for one row. The partitioning column, OrderDate, gives the value. The partition function, PF_Orders, gives the partition number. The partition scheme, PS_Orders, gives the filegroup. The filegroup, PRIMARY, has the data files. The data file, ShopDB.mdf, has the pages. For order 4 with the date 10 March 2025: partition 3, filegroup PRIMARY, file ShopDB.mdf.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">From a row to a page: the full chain</text>
+  <rect x="50" y="110" width="196" height="190" rx="14" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <circle cx="78" cy="140" r="14" fill="#2b62a8"/><text x="78" y="145" class="n">1</text>
+  <text x="66" y="186" class="k" style="fill:#1d4578">PARTITIONING COLUMN</text>
+  <text x="66" y="218" class="m" font-size="18" font-weight="700" style="fill:#1d4578">OrderDate</text>
+  <text x="66" y="262" class="c" style="fill:#1d4578">Which value decides?</text>
+  <path d="M248 205H270" stroke="#231c16" stroke-width="2.500" marker-end="url(#a)"/>
+  <rect x="50" y="372" width="196" height="64" rx="12" fill="#ffffff" stroke="#2b62a8" stroke-width="1.500"/>
+  <text x="148" y="412" class="m" font-size="15" font-weight="700" text-anchor="middle">2025-03-10</text>
+  <path d="M148 302V366" stroke="#2b62a8" stroke-width="1.500" stroke-dasharray="4 5"/>
+  <path d="M248 404H270" stroke="#231c16" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="276" y="110" width="196" height="190" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <circle cx="304" cy="140" r="14" fill="#2b7a4b"/><text x="304" y="145" class="n">2</text>
+  <text x="292" y="186" class="k" style="fill:#1f5c38">PARTITION FUNCTION</text>
+  <text x="292" y="218" class="m" font-size="18" font-weight="700" style="fill:#1f5c38">PF_Orders</text>
+  <text x="292" y="262" class="c" style="fill:#1f5c38">Which partition?</text>
+  <path d="M474 205H496" stroke="#231c16" stroke-width="2.500" marker-end="url(#a)"/>
+  <rect x="276" y="372" width="196" height="64" rx="12" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="374" y="412" class="m" font-size="15" font-weight="700" text-anchor="middle">partition 3</text>
+  <path d="M374 302V366" stroke="#2b7a4b" stroke-width="1.500" stroke-dasharray="4 5"/>
+  <path d="M474 404H496" stroke="#231c16" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="502" y="110" width="196" height="190" rx="14" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <circle cx="530" cy="140" r="14" fill="#6b3fa0"/><text x="530" y="145" class="n">3</text>
+  <text x="518" y="186" class="k" style="fill:#4b2a75">PARTITION SCHEME</text>
+  <text x="518" y="218" class="m" font-size="18" font-weight="700" style="fill:#4b2a75">PS_Orders</text>
+  <text x="518" y="262" class="c" style="fill:#4b2a75">Which filegroup?</text>
+  <path d="M700 205H722" stroke="#231c16" stroke-width="2.500" marker-end="url(#a)"/>
+  <rect x="502" y="372" width="196" height="64" rx="12" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.500"/>
+  <text x="600" y="412" class="m" font-size="15" font-weight="700" text-anchor="middle">PRIMARY</text>
+  <path d="M600 302V366" stroke="#6b3fa0" stroke-width="1.500" stroke-dasharray="4 5"/>
+  <path d="M700 404H722" stroke="#231c16" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="728" y="110" width="196" height="190" rx="14" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <circle cx="756" cy="140" r="14" fill="#b7791f"/><text x="756" y="145" class="n">4</text>
+  <text x="744" y="186" class="k" style="fill:#7a4f10">FILEGROUP</text>
+  <text x="744" y="218" class="m" font-size="18" font-weight="700" style="fill:#7a4f10">PRIMARY</text>
+  <text x="744" y="262" class="c" style="fill:#7a4f10">Which data files?</text>
+  <path d="M926 205H948" stroke="#231c16" stroke-width="2.500" marker-end="url(#a)"/>
+  <rect x="728" y="372" width="196" height="64" rx="12" fill="#ffffff" stroke="#b7791f" stroke-width="1.500"/>
+  <text x="826" y="412" class="m" font-size="15" font-weight="700" text-anchor="middle">ShopDB.mdf</text>
+  <path d="M826 302V366" stroke="#b7791f" stroke-width="1.500" stroke-dasharray="4 5"/>
+  <path d="M926 404H948" stroke="#231c16" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="954" y="110" width="196" height="190" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <circle cx="982" cy="140" r="14" fill="#c0283a"/><text x="982" y="145" class="n">5</text>
+  <text x="970" y="186" class="k" style="fill:#8f1c2a">DATA FILE</text>
+  <text x="970" y="218" class="m" font-size="18" font-weight="700" style="fill:#8f1c2a">ShopDB.mdf</text>
+  <text x="970" y="262" class="c" style="fill:#8f1c2a">Where are the pages?</text>
+  <rect x="954" y="372" width="196" height="64" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="1052" y="412" class="m" font-size="15" font-weight="700" text-anchor="middle">8 KB pages</text>
+  <path d="M1052 302V366" stroke="#c0283a" stroke-width="1.500" stroke-dasharray="4 5"/>
+  <text x="50" y="352" class="k" style="fill:#6d635a">FOR ORDER 4</text>
+  <text x="50" y="468" class="c">You write the first three. The filegroup and the file are there already.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">Function: how do I divide the rows? Scheme: where do I put each part?</text>
+</svg>

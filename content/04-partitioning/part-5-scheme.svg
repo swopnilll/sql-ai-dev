@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A partition scheme maps each partition to a filegroup. Left: ALL TO PRIMARY. The four partitions all go to the filegroup PRIMARY. Right: TO PRIMARY, FG_2024, FG_2025, FG_2026. Partition 1 goes to PRIMARY, partition 2 to FG_2024, partition 3 to FG_2025 and partition 4 to FG_2026. The partition function is the same for the two schemes.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A partition scheme: which filegroup gets which partition</text>
+  <rect x="50" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">ALL IN ONE FILEGROUP</text>
+  <text x="74" y="136" class="m" font-size="14" font-weight="700">ALL TO ([PRIMARY])</text>
+  <text x="74" y="176" class="k" style="fill:#6d635a">THE PARTITIONS, FROM THE FUNCTION</text>
+
+  <rect x="74" y="188" width="114" height="52" rx="10" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="131" y="210" class="k" text-anchor="middle" style="fill:#1d4578">PARTITION 1</text>
+  <text x="131" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#1d4578">Before 2024</text>
+  <path d="M131 242L140 360" stroke="#2b62a8" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="200" y="188" width="114" height="52" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="257" y="210" class="k" text-anchor="middle" style="fill:#1f5c38">PARTITION 2</text>
+  <text x="257" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#1f5c38">2024</text>
+  <path d="M257 242L260 360" stroke="#2b7a4b" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="326" y="188" width="114" height="52" rx="10" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="383" y="210" class="k" text-anchor="middle" style="fill:#4b2a75">PARTITION 3</text>
+  <text x="383" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#4b2a75">2025</text>
+  <path d="M383 242L380 360" stroke="#6b3fa0" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="452" y="188" width="114" height="52" rx="10" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="509" y="210" class="k" text-anchor="middle" style="fill:#7a4f10">PARTITION 4</text>
+  <text x="509" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#7a4f10">2026 onwards</text>
+  <path d="M509 242L500 360" stroke="#b7791f" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="74" y="364" width="492" height="56" rx="10" fill="#ffffff" stroke="#231c16" stroke-width="2"/>
+  <text x="320" y="398" class="m" font-size="16" font-weight="700" text-anchor="middle">PRIMARY</text>
+  <text x="74" y="452" class="c">The rows are in 4 partitions, in the same files.</text>
+  <text x="74" y="474" class="c" font-weight="700">The only choice in Azure SQL Database.</text>
+  <rect x="610" y="76" width="540" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="634" y="108" class="k" style="fill:#6d635a">ONE FILEGROUP FOR EACH PARTITION</text>
+  <text x="634" y="136" class="m" font-size="14" font-weight="700">TO ([PRIMARY], FG_2024, FG_2025, FG_2026)</text>
+  <text x="634" y="176" class="k" style="fill:#6d635a">THE PARTITIONS, FROM THE FUNCTION</text>
+
+  <rect x="634" y="188" width="114" height="52" rx="10" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="691" y="210" class="k" text-anchor="middle" style="fill:#1d4578">PARTITION 1</text>
+  <text x="691" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#1d4578">Before 2024</text>
+  <path d="M691 242L691 360" stroke="#2b62a8" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="760" y="188" width="114" height="52" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="817" y="210" class="k" text-anchor="middle" style="fill:#1f5c38">PARTITION 2</text>
+  <text x="817" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#1f5c38">2024</text>
+  <path d="M817 242L817 360" stroke="#2b7a4b" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="886" y="188" width="114" height="52" rx="10" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="943" y="210" class="k" text-anchor="middle" style="fill:#4b2a75">PARTITION 3</text>
+  <text x="943" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#4b2a75">2025</text>
+  <path d="M943 242L943 360" stroke="#6b3fa0" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="1012" y="188" width="114" height="52" rx="10" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1069" y="210" class="k" text-anchor="middle" style="fill:#7a4f10">PARTITION 4</text>
+  <text x="1069" y="229" class="c" text-anchor="middle" font-size="11.5" style="fill:#7a4f10">2026 onwards</text>
+  <path d="M1069 242L1069 360" stroke="#b7791f" stroke-width="2.200" marker-end="url(#a)"/>
+  <rect x="634" y="364" width="114" height="56" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="2"/>
+  <text x="691" y="398" class="m d" font-weight="700" text-anchor="middle">PRIMARY</text>
+  <rect x="760" y="364" width="114" height="56" rx="10" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="817" y="398" class="m d" font-weight="700" text-anchor="middle">FG_2024</text>
+  <rect x="886" y="364" width="114" height="56" rx="10" fill="#ffffff" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="943" y="398" class="m d" font-weight="700" text-anchor="middle">FG_2025</text>
+  <rect x="1012" y="364" width="114" height="56" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="2"/>
+  <text x="1069" y="398" class="m d" font-weight="700" text-anchor="middle">FG_2026</text>
+  <text x="634" y="452" class="c">Each partition is in different files, possibly on different disks.</text>
+  <text x="634" y="474" class="c" font-weight="700">The list is in the order of the partitions: 1, 2, 3, 4.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">The function says which partition. The scheme says where that partition is stored.</text>
+</svg>

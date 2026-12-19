@@ -1,0 +1,5 @@
+{
+  "title": "Database objects",
+  "blurb": "Tables, data types, columnstore indexes, constraints, sequences, JSON columns, and the specialized tables: in-memory, temporal, external, ledger and graph.",
+  "icon": "table"
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" role="img" aria-label="Two levels of access. Level 1, the Azure resource: a role in Access control (IAM), such as Owner, Contributor or Reader. It can see, configure or delete the server. It cannot read a row of a table. Level 2, inside the database: a user, made with T-SQL, for example CREATE USER FROM EXTERNAL PROVIDER. It can connect and run queries. It cannot change or delete the Azure resource. The two are not the same.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .g { font-size: 13px; fill: #6d635a; }
+    .t { font-size: 16px; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="530" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two levels of access</text>
+  <rect x="50" y="90" width="500" height="320" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="300" y="124" class="k" text-anchor="middle" style="fill:#7a4f10">LEVEL 1: THE AZURE RESOURCE</text>
+  <text x="300" y="158" class="q" text-anchor="middle">A role, in Access control (IAM)</text>
+  <rect x="90" y="180" width="420" height="50" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="300" y="210" class="m" text-anchor="middle" font-size="13.5" font-weight="700">Owner / Contributor / Reader</text>
+  <rect x="90.0" y="262" width="100" height="26" rx="13.0" fill="#2b7a4b"/>
+  <text x="140" y="280.0" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Can</text>
+  <text x="210" y="280" class="c" text-anchor="start" font-weight="700">See, configure or delete the server</text>
+  <rect x="90.0" y="312" width="100" height="26" rx="13.0" fill="#c0283a"/>
+  <text x="140" y="330.0" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Cannot</text>
+  <text x="210" y="330" class="c" text-anchor="start" font-weight="700">Read a row of a table</text>
+  <text x="300" y="384" class="g" text-anchor="middle">For the management of the resource.</text>
+  <rect x="650" y="90" width="500" height="320" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="900" y="124" class="k" text-anchor="middle" style="fill:#1d4578">LEVEL 2: INSIDE THE DATABASE</text>
+  <text x="900" y="158" class="q" text-anchor="middle">A user, made with T-SQL</text>
+  <rect x="690" y="180" width="420" height="50" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="900" y="210" class="m" text-anchor="middle" font-size="13.5" font-weight="700">CREATE USER … FROM EXTERNAL PROVIDER</text>
+  <rect x="690.0" y="262" width="100" height="26" rx="13.0" fill="#2b7a4b"/>
+  <text x="740" y="280.0" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Can</text>
+  <text x="810" y="280" class="c" text-anchor="start" font-weight="700">Connect and run queries</text>
+  <rect x="690.0" y="312" width="100" height="26" rx="13.0" fill="#c0283a"/>
+  <text x="740" y="330.0" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Cannot</text>
+  <text x="810" y="330" class="c" text-anchor="start" font-weight="700">Change or delete the Azure resource</text>
+  <text x="900" y="384" class="g" text-anchor="middle">For the data.</text>
+  <text x="600" y="262" text-anchor="middle" style="font-size:44px;font-weight:700">≠</text>
+  <rect x="50" y="442" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="479" font-size="17" text-anchor="middle" font-weight="700">A role on the resource does not open the database. Make a user in the database.</text>
+</svg>

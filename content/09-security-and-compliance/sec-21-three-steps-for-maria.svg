@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-label="Three steps to let Maria read the database dp-800 and nothing more. Step 1, in master: CREATE LOGIN MariaLogin with a password. She can prove who she is. Step 2, in dp-800: CREATE USER Maria FOR LOGIN MariaLogin. She can come in to dp-800. Step 3, in dp-800: ALTER ROLE db_datareader ADD MEMBER Maria. She can read the tables. The result: SELECT in dp-800 is permitted. INSERT, UPDATE and DELETE are not. The databases Finance and Employees are closed to her.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="650" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Three steps for Maria</text>
+  <rect x="50" y="90" width="350" height="230" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="225" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">STEP 1: IN master</text>
+  <text x="225" y="154" font-size="18" font-weight="700" text-anchor="middle" style="fill:#231c16">A login</text>
+  <rect x="75" y="176" width="300" height="62" rx="10" fill="#1e1a17" stroke="#1e1a17" stroke-width="1.5"/>
+  <text x="91" y="203" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#efe7dd">CREATE LOGIN MariaLogin</text>
+  <text x="91" y="225" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#f5b97a">WITH PASSWORD = '…';</text>
+  <text x="225" y="290" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a4f10">→ She can prove who she is</text>
+  <path d="M402 205L423 205" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="425" y="90" width="350" height="230" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="600" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">STEP 2: IN dp-800</text>
+  <text x="600" y="154" font-size="18" font-weight="700" text-anchor="middle" style="fill:#231c16">A user</text>
+  <rect x="450" y="176" width="300" height="62" rx="10" fill="#1e1a17" stroke="#1e1a17" stroke-width="1.5"/>
+  <text x="466" y="203" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#efe7dd">CREATE USER Maria</text>
+  <text x="466" y="225" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#f5b97a">FOR LOGIN MariaLogin;</text>
+  <text x="600" y="290" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1d4578">→ She can come in to dp-800</text>
+  <path d="M777 205L798 205" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="800" y="90" width="350" height="230" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="975" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#4a2a73">STEP 3: IN dp-800</text>
+  <text x="975" y="154" font-size="18" font-weight="700" text-anchor="middle" style="fill:#231c16">A permission</text>
+  <rect x="825" y="176" width="300" height="62" rx="10" fill="#1e1a17" stroke="#1e1a17" stroke-width="1.5"/>
+  <text x="841" y="203" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#efe7dd">ALTER ROLE db_datareader</text>
+  <text x="841" y="225" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#f5b97a">ADD MEMBER Maria;</text>
+  <text x="975" y="290" font-size="15" font-weight="700" text-anchor="middle" style="fill:#4a2a73">→ She can read the tables</text>
+  <text x="600" y="364" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">AFTER THE THREE STEPS, MARIA CAN:</text>
+  <rect x="50" y="384" width="212" height="84" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="156" y="418" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">SELECT in dp-800</text>
+  <text x="156" y="446" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1d5534">Yes</text>
+  <rect x="272" y="384" width="212" height="84" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="378" y="418" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">INSERT, UPDATE, DELETE</text>
+  <text x="378" y="446" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8a1c29">No</text>
+  <rect x="494" y="384" width="212" height="84" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="600" y="418" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">DROP TABLE</text>
+  <text x="600" y="446" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8a1c29">No</text>
+  <rect x="716" y="384" width="212" height="84" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="822" y="418" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">Open Finance</text>
+  <text x="822" y="446" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8a1c29">No</text>
+  <rect x="938" y="384" width="212" height="84" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="1044" y="418" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">Open Employees</text>
+  <text x="1044" y="446" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8a1c29">No</text>
+  <text x="600" y="510" font-size="14" font-weight="400" text-anchor="middle" style="fill:#6d635a">Each step gives only one thing. Miss a step, and the next ones are of no use.</text>
+  <rect x="50" y="562" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="599" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Login: the server.  User: one database.  Permission: what she can do there.</text>
+</svg>

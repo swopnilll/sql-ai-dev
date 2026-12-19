@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two ways to make a database user. For a Microsoft Entra identity: CREATE USER, the name in square brackets, FROM EXTERNAL PROVIDER. There is no password in the statement, the name can be a person, a group or a managed identity, and you must be connected with a Microsoft Entra identity to run it. For SQL authentication: CREATE LOGIN with a password in the master database, then CREATE USER FOR LOGIN with a default schema in the user database.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Two statements that make a user</text>
+  <rect x="50" y="90" width="540" height="400" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="320" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">A MICROSOFT ENTRA IDENTITY</text>
+  <text x="320" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">One statement, in the database</text>
+  <rect x="75" y="176" width="490" height="74" rx="10" fill="#1e1a17" stroke="#1e1a17" stroke-width="1.5"/>
+  <text x="95" y="206" font-size="14.5" font-weight="700" text-anchor="start" class="m" style="fill:#efe7dd">CREATE USER [maria@contoso.com]</text>
+  <text x="95" y="232" font-size="14.5" font-weight="700" text-anchor="start" class="m" style="fill:#f5b97a">FROM EXTERNAL PROVIDER;</text>
+  <text x="80" y="284" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d4578">[ ]</text>
+  <text x="300" y="284" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">Necessary: the name has @ and .</text>
+  <text x="80" y="324" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d4578">FROM EXTERNAL PROVIDER</text>
+  <text x="300" y="324" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">The identity is in Microsoft Entra ID.</text>
+  <text x="80" y="364" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d4578">No password</text>
+  <text x="300" y="364" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">The database keeps none.</text>
+  <text x="80" y="404" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d4578">The name</text>
+  <text x="300" y="404" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">A person, a group or a managed identity.</text>
+  <text x="80" y="444" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d4578">Who runs it</text>
+  <text x="300" y="444" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">A Microsoft Entra connection.</text>
+  <rect x="610" y="90" width="540" height="400" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="880" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">SQL AUTHENTICATION</text>
+  <text x="880" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Two statements, in two databases</text>
+  <text x="640" y="186" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#6d635a">1. IN master</text>
+  <rect x="635" y="196" width="490" height="46" rx="10" fill="#1e1a17" stroke="#1e1a17" stroke-width="1.5"/>
+  <text x="655" y="225" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#efe7dd">CREATE LOGIN MariaLogin WITH PASSWORD = '…';</text>
+  <path d="M880 246L880 268" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="640" y="286" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#6d635a">2. IN THE USER DATABASE</text>
+  <rect x="635" y="296" width="490" height="70" rx="10" fill="#1e1a17" stroke="#1e1a17" stroke-width="1.5"/>
+  <text x="655" y="324" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#efe7dd">CREATE USER Maria FOR LOGIN MariaLogin</text>
+  <text x="655" y="350" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#f5b97a">WITH DEFAULT_SCHEMA = SalesLT;</text>
+  <text x="640" y="400" font-size="13" font-weight="700" text-anchor="start" style="fill:#7a4f10">The password</text>
+  <text x="790" y="400" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">In master, with the login. As a hash.</text>
+  <text x="640" y="434" font-size="13" font-weight="700" text-anchor="start" style="fill:#7a4f10">DEFAULT_SCHEMA</text>
+  <text x="790" y="434" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">FROM Customer means SalesLT.Customer.</text>
+  <text x="640" y="468" font-size="13" font-weight="700" text-anchor="start" style="fill:#7a4f10">In SSMS</text>
+  <text x="790" y="468" font-size="13" font-weight="400" text-anchor="start" style="fill:#231c16">Security &gt; New &gt; User &gt; SQL user with login.</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="549" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">After the two of them: the user can connect. It has no permission on a table yet.</text>
+</svg>

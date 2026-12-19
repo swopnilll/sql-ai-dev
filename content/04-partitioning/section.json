@@ -1,0 +1,5 @@
+{
+  "title": "Partitioning",
+  "blurb": "One table, stored in parts. Files and filegroups, what a partition is, the partition function that divides the rows, the partition scheme that says where each part goes, and partitioned tables and indexes.",
+  "icon": "branch"
+}

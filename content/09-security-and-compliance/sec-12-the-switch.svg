@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="One server, three settings. With no Microsoft Entra admin, only SQL authentication works. With a Microsoft Entra admin set, the two methods work. With the checkbox Support only Microsoft Entra authentication selected, SQL authentication is disabled and only Microsoft Entra authentication works.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">One server, three settings</text>
+  <rect x="50" y="90" width="350" height="360" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="225" y="124" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">NO ENTRA ADMIN</text>
+  <text x="225" y="154" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Only the SQL door</text>
+  <rect x="80" y="186" width="290" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="100" y="218" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">SQL authentication</text>
+  <text x="100" y="241" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d5534">Open</text>
+  <path d="M331 224L337 231L350 216" stroke="#2b7a4b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="286" width="290" height="76" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="100" y="318" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">Microsoft Entra authentication</text>
+  <text x="100" y="341" font-size="13" font-weight="700" text-anchor="start" style="fill:#8a1c29">Closed</text>
+  <path d="M331 315L349 333M349 315L331 333" stroke="#c0283a" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="225" y="418" font-size="13" font-weight="400" text-anchor="middle" style="fill:#6d635a">The start, if you set no admin.</text>
+  <rect x="425" y="90" width="350" height="360" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="124" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">ENTRA ADMIN IS SET</text>
+  <text x="600" y="154" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">The two doors</text>
+  <rect x="455" y="186" width="290" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="475" y="218" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">SQL authentication</text>
+  <text x="475" y="241" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d5534">Open</text>
+  <path d="M706 224L712 231L725 216" stroke="#2b7a4b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="455" y="286" width="290" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="475" y="318" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">Microsoft Entra authentication</text>
+  <text x="475" y="341" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d5534">Open</text>
+  <path d="M706 324L712 331L725 316" stroke="#2b7a4b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="418" font-size="13" font-weight="400" text-anchor="middle" style="fill:#6d635a">The admin can be a user or a group.</text>
+  <rect x="800" y="90" width="350" height="360" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="975" y="124" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">ENTRA-ONLY IS SELECTED</text>
+  <text x="975" y="154" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Only the Entra door</text>
+  <rect x="830" y="186" width="290" height="76" rx="10" fill="#fdeaec" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="850" y="218" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">SQL authentication</text>
+  <text x="850" y="241" font-size="13" font-weight="700" text-anchor="start" style="fill:#8a1c29">Closed</text>
+  <path d="M1081 215L1099 233M1099 215L1081 233" stroke="#c0283a" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="830" y="286" width="290" height="76" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="850" y="318" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">Microsoft Entra authentication</text>
+  <text x="850" y="341" font-size="13" font-weight="700" text-anchor="start" style="fill:#1d5534">Open</text>
+  <path d="M1081 324L1087 331L1100 316" stroke="#2b7a4b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="975" y="418" font-size="13" font-weight="400" text-anchor="middle" style="fill:#6d635a">Name + password no longer connects.</text>
+  <rect x="50" y="472" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="509" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Entra-only does not add a method. It removes SQL authentication.</text>
+</svg>

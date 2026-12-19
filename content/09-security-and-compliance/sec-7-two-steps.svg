@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" role="img" aria-label="Two steps at the door of a database. Step 1, authentication: who are you? You prove your identity with a password, a token or a prompt on your phone, like a card that you show at the door of a building. The result: the server knows who you are. Step 2, authorization: what can you do? The server checks your permissions, like a card that opens some rooms and not all. The result: permitted, or permission denied.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .g { font-size: 13px; fill: #6d635a; }
+    .t { font-size: 16px; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="510" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Two steps at the door</text>
+  <rect x="50" y="90" width="500" height="300" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="300" y="124" class="k" text-anchor="middle" style="fill:#1d4578">1. AUTHENTICATION</text>
+  <text x="300" y="162" class="q" text-anchor="middle" font-size="24">Who are you?</text>
+  <text x="300" y="198" class="c" text-anchor="middle">You prove your identity:</text>
+  <text x="300" y="218" class="c" text-anchor="middle">a password, a token, a prompt on your phone.</text>
+  <rect x="90" y="244" width="420" height="50" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="300" y="274" class="c" text-anchor="middle" font-weight="700">At the door: you show your card.</text>
+  <rect x="130.0" y="326" width="340" height="32" rx="16.0" fill="#2b62a8"/>
+  <text x="300" y="347.0" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">The server knows who you are</text>
+  <rect x="650" y="90" width="500" height="300" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="900" y="124" class="k" text-anchor="middle" style="fill:#4b2a75">2. AUTHORIZATION</text>
+  <text x="900" y="162" class="q" text-anchor="middle" font-size="24">What can you do?</text>
+  <text x="900" y="198" class="c" text-anchor="middle">The server checks your permissions:</text>
+  <text x="900" y="218" class="c" text-anchor="middle">SELECT on a table, EXECUTE on a procedure.</text>
+  <rect x="690" y="244" width="420" height="50" rx="10" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="900" y="274" class="c" text-anchor="middle" font-weight="700">Inside: the card opens some rooms, not all.</text>
+  <rect x="730.0" y="326" width="340" height="32" rx="16.0" fill="#6b3fa0"/>
+  <text x="900" y="347.0" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Permitted, or permission denied</text>
+  <path d="M556 240L644 240" stroke="#231c16" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <text x="600" y="228" class="c" text-anchor="middle">then</text>
+  <rect x="50" y="422" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="459" font-size="17" text-anchor="middle" font-weight="700">Authentication: identity. Authorization: rights. In that order.</text>
+</svg>

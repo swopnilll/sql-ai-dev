@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The three steps for Maria in Azure SQL Database need two connections. Connection 1 is to the database master: CREATE LOGIN MariaLogin WITH PASSWORD. The statement USE dp-800 gives an error, because a connection is for one database. Connection 2 is a new connection to the database dp-800: CREATE USER Maria FOR LOGIN MariaLogin, then ALTER ROLE db_datareader ADD MEMBER Maria.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Maria in Azure SQL Database: the same three steps, two connections</text>
+  <rect x="50" y="90" width="490" height="300" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="295" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">CONNECTION 1</text>
+  <text x="295" y="152" font-size="17" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">Database=master</text>
+  <rect x="75" y="180" width="440" height="84" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="206" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#7a4f10">STEP 1</text>
+  <text x="92" y="232" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">CREATE LOGIN MariaLogin</text>
+  <text x="92" y="252" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">  WITH PASSWORD = 'Blue-Sky-7';</text>
+  <text x="295" y="312" font-size="14" font-weight="700" text-anchor="middle" style="fill:#7a4f10">The login is made in master.</text>
+  <text x="295" y="338" font-size="13" text-anchor="middle" style="fill:#231c16">This is the only place where it can be made.</text>
+  <rect x="660" y="90" width="490" height="300" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="905" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">CONNECTION 2</text>
+  <text x="905" y="152" font-size="17" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">Database=dp-800</text>
+  <rect x="685" y="180" width="440" height="84" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="702" y="206" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#1d4578">STEP 2</text>
+  <text x="702" y="232" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">CREATE USER Maria</text>
+  <text x="702" y="252" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">  FOR LOGIN MariaLogin;</text>
+  <rect x="685" y="278" width="440" height="84" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="702" y="304" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#1d4578">STEP 3</text>
+  <text x="702" y="330" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">ALTER ROLE db_datareader</text>
+  <text x="702" y="350" font-size="13" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">  ADD MEMBER Maria;</text>
+  <path d="M546 240L654 240" stroke="#c0283a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#ar)"/>
+  <path d="M591 231L609 249M609 231L591 249" stroke="#c0283a" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="600" y="212" font-size="13" font-weight="700" text-anchor="middle" class="m" style="fill:#8a1c29">USE dp-800;</text>
+  <text x="600" y="278" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a1c29">An error</text>
+  <rect x="280" y="420" width="640" height="40" rx="20" fill="#2b7a4b"/>
+  <text x="600" y="445" font-size="14" font-weight="700" text-anchor="middle" style="fill:#ffffff">Close connection 1. Open a new connection to dp-800.</text>
+  <rect x="50" y="500" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="537" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">In Azure SQL Database a connection is for one database.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="One email address in three places. At rest, on the disk, it is ciphertext, encrypted by TDE. In transit, on the network, it is ciphertext, encrypted by TLS. In use, in the memory of the database engine, it is plain text and it is not encrypted.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .c { font-size: 13px; }
+    .g { font-size: 13px; fill: #6d635a; }
+    .t { font-size: 16px; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One email address, three places</text>
+  <rect x="50" y="90" width="350" height="300" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="225" y="122" class="k" text-anchor="middle" style="fill:#1d4578">AT REST</text>
+  <text x="225" y="156" class="q" text-anchor="middle">On the disk</text>
+  <text x="225" y="184" class="c" text-anchor="middle">Data files and backups.</text>
+  <rect x="75" y="212" width="300" height="56" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="225" y="246" class="m" text-anchor="middle" font-size="14" font-weight="700">0x8F2A61D4…</text>
+  <text x="225" y="300" class="g" text-anchor="middle">What a reader finds there</text>
+  <rect x="125.0" y="326" width="200" height="32" rx="16" fill="#2b7a4b"/>
+  <text x="225" y="347" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Encrypted by TDE</text>
+  <rect x="425" y="90" width="350" height="300" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="600" y="122" class="k" text-anchor="middle" style="fill:#4b2a75">IN TRANSIT</text>
+  <text x="600" y="156" class="q" text-anchor="middle">On the network</text>
+  <text x="600" y="184" class="c" text-anchor="middle">Between the application and the database.</text>
+  <rect x="450" y="212" width="300" height="56" rx="10" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="600" y="246" class="m" text-anchor="middle" font-size="14" font-weight="700">0x51C9B07E…</text>
+  <text x="600" y="300" class="g" text-anchor="middle">What a reader finds there</text>
+  <rect x="500.0" y="326" width="200" height="32" rx="16" fill="#2b7a4b"/>
+  <text x="600" y="347" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Encrypted by TLS</text>
+  <rect x="800" y="90" width="350" height="300" rx="12" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="975" y="122" class="k" text-anchor="middle" style="fill:#8f1c2a">IN USE</text>
+  <text x="975" y="156" class="q" text-anchor="middle">In the memory of the engine</text>
+  <text x="975" y="184" class="c" text-anchor="middle">When a query reads the row.</text>
+  <rect x="825" y="212" width="300" height="56" rx="10" fill="#ffffff" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="975" y="246" class="m" text-anchor="middle" font-size="14" font-weight="700">orlando0@adventure-works.com</text>
+  <text x="975" y="300" class="g" text-anchor="middle">What a reader finds there</text>
+  <rect x="875.0" y="326" width="200" height="32" rx="16" fill="#c0283a"/>
+  <text x="975" y="347" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Not encrypted</text>
+  <rect x="50" y="432" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="469" font-size="17" text-anchor="middle" font-weight="700">TDE and TLS stop people outside. Inside the engine, the value is plain text.</text>
+</svg>

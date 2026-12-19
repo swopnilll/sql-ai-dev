@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="The database dp-800 is copied from server A to server B. Maria has a login and a user. Her user goes with the database, but her login stays in master of server A, so on server B the login fails. Ana is a contained database user. Her user and her password go with the database, so on server B she connects.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">dp-800 goes to a different server. Who can still connect?</text>
+
+  <text x="250" y="96" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">SERVER A</text>
+  <text x="870" y="96" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">SERVER B: A COPY OR A GEO-REPLICA</text>
+
+  <!-- Row 1: Maria -->
+  <rect x="50" y="110" width="400" height="190" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="75" y="140" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Maria: a login and a user</text>
+  <rect x="75" y="156" width="350" height="54" rx="8" fill="#fff3d6" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="92" y="188" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#7a4f10">master</text>
+  <text x="408" y="188" font-size="13" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">login MariaLogin + hash</text>
+  <rect x="75" y="222" width="350" height="54" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="92" y="254" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#1d4578">dp-800</text>
+  <text x="408" y="254" font-size="13" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">user Maria</text>
+  <path d="M429 249L586 249" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="520" y="236" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#231c16">dp-800 only</text>
+  <rect x="590" y="110" width="560" height="190" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <rect x="615" y="156" width="290" height="54" rx="8" fill="#ffffff" stroke="#c0283a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="632" y="188" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#8a1c29">master</text>
+  <text x="888" y="188" font-size="13" font-weight="700" text-anchor="end" style="fill:#8a1c29">no MariaLogin</text>
+  <rect x="615" y="222" width="290" height="54" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="632" y="254" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#1d4578">dp-800</text>
+  <text x="888" y="254" font-size="13" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">user Maria</text>
+  <rect x="930" y="176" width="195" height="80" rx="12" fill="#fde8ea" stroke="#c0283a" stroke-width="2"/>
+  <text x="1027" y="210" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Login failed</text>
+  <text x="1027" y="234" font-size="12.5" text-anchor="middle" style="fill:#8a1c29">The login stayed on A</text>
+
+  <!-- Row 2: Ana -->
+  <rect x="50" y="320" width="400" height="190" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="75" y="350" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Ana: a contained database user</text>
+  <rect x="75" y="366" width="350" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="92" y="398" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">master</text>
+  <text x="408" y="398" font-size="13" text-anchor="end" style="fill:#6d635a">nothing for Ana</text>
+  <rect x="75" y="432" width="350" height="54" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="92" y="464" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#1d4578">dp-800</text>
+  <text x="408" y="464" font-size="13" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">user Ana + hash</text>
+  <path d="M429 459L586 459" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="520" y="446" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#231c16">dp-800 only</text>
+  <rect x="590" y="320" width="560" height="190" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <rect x="615" y="366" width="290" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="632" y="398" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">master</text>
+  <text x="888" y="398" font-size="13" text-anchor="end" style="fill:#6d635a">not necessary</text>
+  <rect x="615" y="432" width="290" height="54" rx="8" fill="#e3eefb" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="632" y="464" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#1d4578">dp-800</text>
+  <text x="888" y="464" font-size="13" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">user Ana + hash</text>
+  <rect x="930" y="386" width="195" height="80" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1027" y="420" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d5534">Ana connects</text>
+  <text x="1027" y="444" font-size="12.5" text-anchor="middle" style="fill:#1d5534">All of her came with it</text>
+
+  <rect x="50" y="550" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="587" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A login does not go with the database. A contained database user does.</text>
+</svg>

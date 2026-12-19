@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Left: the Orders table with no partitioning. All 40 million rows are in one partition. Right: the same Orders table, partitioned by OrderDate into four partitions of 10 million rows each: before 2024, 2024, 2025, and 2026 onwards. It is still one table, and the queries are the same.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .q { font-size: 17px; font-weight: 700; }
+    .d { font-size: 13px; }
+    .c { font-size: 13px; }
+    .t { font-size: 16px; font-weight: 700; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One table, four partitions</text>
+  <rect x="50" y="76" width="420" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="74" y="108" class="k" style="fill:#6d635a">NO PARTITIONING</text>
+  <text x="74" y="136" class="m" font-size="16" font-weight="700">dbo.Orders</text>
+  <rect x="74" y="156" width="372" height="230" rx="12" fill="#ffffff" stroke="#231c16" stroke-width="1.500"/>
+  <text x="260" y="264" class="m" font-size="26" font-weight="700" text-anchor="middle">40,000,000 rows</text>
+  <text x="260" y="292" class="c" text-anchor="middle">One partition with all the rows</text>
+  <text x="74" y="430" class="c">Each table has one partition at minimum.</text>
+  <text x="74" y="454" class="c">You saw it: one tree, one set of pages.</text>
+  <rect x="490" y="76" width="660" height="420" rx="18" fill="#f6f2ec" stroke="#231c16" stroke-width="2"/>
+  <text x="514" y="108" class="k" style="fill:#6d635a">PARTITIONED BY ORDERDATE</text>
+  <text x="514" y="136" class="m" font-size="16" font-weight="700">dbo.Orders</text>
+  <rect x="514" y="156" width="147" height="230" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="587" y="190" class="k" text-anchor="middle" style="fill:#1d4578">PARTITION 1</text>
+  <text x="587" y="216" class="c" text-anchor="middle" style="fill:#1d4578">Before 2024</text>
+  <text x="587" y="290" class="m" font-size="22" font-weight="700" text-anchor="middle" style="fill:#1d4578">10M</text>
+  <text x="587" y="314" class="c" text-anchor="middle" style="fill:#1d4578">rows</text>
+  <rect x="669" y="156" width="147" height="230" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="742" y="190" class="k" text-anchor="middle" style="fill:#1f5c38">PARTITION 2</text>
+  <text x="742" y="216" class="c" text-anchor="middle" style="fill:#1f5c38">2024</text>
+  <text x="742" y="290" class="m" font-size="22" font-weight="700" text-anchor="middle" style="fill:#1f5c38">10M</text>
+  <text x="742" y="314" class="c" text-anchor="middle" style="fill:#1f5c38">rows</text>
+  <rect x="824" y="156" width="147" height="230" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="897" y="190" class="k" text-anchor="middle" style="fill:#4b2a75">PARTITION 3</text>
+  <text x="897" y="216" class="c" text-anchor="middle" style="fill:#4b2a75">2025</text>
+  <text x="897" y="290" class="m" font-size="22" font-weight="700" text-anchor="middle" style="fill:#4b2a75">10M</text>
+  <text x="897" y="314" class="c" text-anchor="middle" style="fill:#4b2a75">rows</text>
+  <rect x="979" y="156" width="147" height="230" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1052" y="190" class="k" text-anchor="middle" style="fill:#7a4f10">PARTITION 4</text>
+  <text x="1052" y="216" class="c" text-anchor="middle" style="fill:#7a4f10">2026 onwards</text>
+  <text x="1052" y="290" class="m" font-size="22" font-weight="700" text-anchor="middle" style="fill:#7a4f10">10M</text>
+  <text x="1052" y="314" class="c" text-anchor="middle" style="fill:#7a4f10">rows</text>
+  <text x="514" y="430" class="c" font-weight="700">Still one table. Not four tables.</text>
+  <text x="514" y="454" class="c">The application runs the same SQL: SELECT … FROM dbo.Orders</text>
+  <rect x="50" y="512" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="549" font-size="17" text-anchor="middle" font-weight="700">A partition is a part of one table, with its own pages. The engine decides which part a row goes to.</text>
+</svg>

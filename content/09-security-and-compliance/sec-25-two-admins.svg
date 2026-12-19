@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The two administrators of a logical server. The server admin uses SQL authentication: a name and a password that you give when you make the server. The name cannot change, the password can be reset in the Azure portal. The Microsoft Entra admin uses Microsoft Entra authentication: a person or a group in Microsoft Entra ID that you set on the server, with no password in the server. The two come in to each database as the user dbo. There is no sa and no sysadmin.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">No sa. A logical server has these two administrators</text>
+  <rect x="50" y="90" width="540" height="290" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="320" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">SERVER ADMIN</text>
+  <text x="320" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">SQL authentication</text>
+  <rect x="75" y="176" width="490" height="52" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="320" y="207" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A login in master, with a name and a password</text>
+  <rect x="75" y="240" width="490" height="52" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="320" y="271" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">You give the name when you make the server</text>
+  <rect x="75" y="304" width="490" height="52" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="320" y="335" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The name cannot change. The password can.</text>
+  <rect x="610" y="90" width="540" height="290" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="880" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">MICROSOFT ENTRA ADMIN</text>
+  <text x="880" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Microsoft Entra authentication</text>
+  <rect x="635" y="176" width="490" height="52" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="880" y="207" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A person or a group in Microsoft Entra ID</text>
+  <rect x="635" y="240" width="490" height="52" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="880" y="271" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">You set it on the server: Settings &gt; Microsoft Entra ID</text>
+  <rect x="635" y="304" width="490" height="52" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="880" y="335" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">No password in the server</text>
+  <path d="M320 384L520 446" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M880 384L680 446" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="330" y="452" width="540" height="40" rx="20" fill="#2b7a4b"/>
+  <text x="600" y="477" font-size="14" font-weight="700" text-anchor="middle" style="fill:#ffffff">In each database, the two come in as the user dbo</text>
+  <rect x="50" y="520" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="557" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">The server admin is the sa of Azure SQL Database, with a name that you select.</text>
+</svg>
