@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The order to make and to remove row-level security. To make it: first drop an indexed view that reads the table, if there is one. Then step 1, CREATE FUNCTION. Then step 2, CREATE SECURITY POLICY. To remove it: step 1, DROP SECURITY POLICY. Step 2, DROP FUNCTION. If you drop the function first, there is an error, because the policy uses the function. To stop the policy and keep it, use ALTER SECURITY POLICY WITH STATE = OFF.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">The order to make it, and the order to remove it</text>
+
+  <text x="50" y="104" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#1d5534">MAKE</text>
+  <rect x="50" y="120" width="320" height="120" rx="14" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="210" y="152" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">ONLY IF THERE IS ONE</text>
+  <text x="210" y="184" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">DROP VIEW</text>
+  <text x="210" y="214" font-size="13" text-anchor="middle" style="fill:#231c16">An indexed view that reads the table</text>
+  <path d="M374 180L426 180" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="440" y="120" width="320" height="120" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="600" y="152" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">STEP 1</text>
+  <text x="600" y="184" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">CREATE FUNCTION</text>
+  <text x="600" y="214" font-size="13" text-anchor="middle" style="fill:#231c16">The rule: 1 or no row</text>
+  <path d="M764 180L816 180" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="830" y="120" width="320" height="120" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="990" y="152" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">STEP 2</text>
+  <text x="990" y="184" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">CREATE SECURITY POLICY</text>
+  <text x="990" y="214" font-size="13" text-anchor="middle" style="fill:#231c16">Puts the function on the table</text>
+
+  <text x="50" y="304" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#8a1c29">REMOVE</text>
+  <rect x="50" y="320" width="320" height="120" rx="14" fill="#fde8ea" stroke="#c0283a" stroke-width="2"/>
+  <text x="210" y="352" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#8a1c29">STEP 1</text>
+  <text x="210" y="384" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">DROP SECURITY POLICY</text>
+  <text x="210" y="414" font-size="13" text-anchor="middle" style="fill:#231c16">The policy uses the function</text>
+  <path d="M374 380L426 380" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="440" y="320" width="320" height="120" rx="14" fill="#fde8ea" stroke="#c0283a" stroke-width="2"/>
+  <text x="600" y="352" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#8a1c29">STEP 2</text>
+  <text x="600" y="384" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">DROP FUNCTION</text>
+  <text x="600" y="414" font-size="13" text-anchor="middle" style="fill:#231c16">Now nothing uses it</text>
+  <rect x="830" y="320" width="320" height="120" rx="14" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="990" y="352" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">OR ONLY STOP IT</text>
+  <text x="990" y="384" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">WITH (STATE = OFF)</text>
+  <text x="990" y="414" font-size="13" text-anchor="middle" style="fill:#231c16">The policy stays. All rows are back</text>
+
+  <rect x="50" y="490" width="1100" height="80" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="525" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">DROP FUNCTION first gives an error: the policy still uses the function.</text>
+  <text x="600" y="551" font-size="14" text-anchor="middle" style="fill:#231c16">Remove in the opposite order to make.</text>
+</svg>
