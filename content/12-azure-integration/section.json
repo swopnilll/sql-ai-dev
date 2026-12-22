@@ -1,5 +1,5 @@
 {
-  "title": "Azure integration",
-  "blurb": "Data API builder for REST, GraphQL and MCP, Azure Monitor, and the ways to react to data changes: CES, CDC, Change Tracking, Azure Functions and Logic Apps.",
+  "title": "Data API Builder & Azure integration",
+  "blurb": "Expose selected Azure SQL objects through secure REST, GraphQL and MCP interfaces with Data API Builder. Later: Azure Monitor and ways to react to data changes.",
   "icon": "network"
 }
