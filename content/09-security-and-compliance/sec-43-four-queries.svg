@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="Four queries of Maria, with three permissions in place: her role has GRANT SELECT on the schema SalesLT, she has DENY SELECT on the table SalesLT.Address, and she has GRANT SELECT on the columns AddressID and City. SELECT star from SalesLT.Customer works, because of the role. SELECT star from SalesLT.Address is refused, because the DENY of the user is stronger than the GRANT of the role. SELECT AddressID, City from SalesLT.Address works, because of the column-level GRANT, the exception. SELECT star from dbo.ErrorLog is refused, because there is no permission on the schema dbo.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Three permissions, four queries of Maria</text>
+
+  <rect x="50" y="80" width="350" height="56" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="225" y="103" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">HER ROLE</text>
+  <text x="225" y="124" font-size="12.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">GRANT SELECT, schema SalesLT</text>
+  <rect x="425" y="80" width="350" height="56" rx="10" fill="#fde8ea" stroke="#c0283a" stroke-width="2"/>
+  <text x="600" y="103" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#8a1c29">MARIA</text>
+  <text x="600" y="124" font-size="12.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">DENY SELECT, table Address</text>
+  <rect x="800" y="80" width="350" height="56" rx="10" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="975" y="103" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">MARIA</text>
+  <text x="975" y="124" font-size="12.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">GRANT SELECT (AddressID, City)</text>
+
+  <rect x="50" y="160" width="1100" height="80" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="207" font-size="14" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">SELECT * FROM SalesLT.Customer;</text>
+  <text x="560" y="207" font-size="13" text-anchor="start" style="fill:#231c16">The GRANT of the role, on the schema</text>
+  <rect x="980" y="180" width="145" height="40" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1052" y="205" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d5534">Works</text>
+
+  <rect x="50" y="252" width="1100" height="80" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="299" font-size="14" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">SELECT * FROM SalesLT.Address;</text>
+  <text x="560" y="299" font-size="13" text-anchor="start" style="fill:#231c16">Her DENY is stronger than the GRANT of the role</text>
+  <rect x="980" y="272" width="145" height="40" rx="8" fill="#fde8ea" stroke="#c0283a" stroke-width="2"/>
+  <text x="1052" y="297" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Refused</text>
+
+  <rect x="50" y="344" width="1100" height="80" rx="12" fill="#ffffff" stroke="#b7791f" stroke-width="2"/>
+  <text x="75" y="381" font-size="14" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">SELECT AddressID, City</text>
+  <text x="75" y="403" font-size="14" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">FROM SalesLT.Address;</text>
+  <text x="560" y="391" font-size="13" font-weight="700" text-anchor="start" style="fill:#7a4f10">The exception: the GRANT on the columns</text>
+  <rect x="980" y="364" width="145" height="40" rx="8" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1052" y="389" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d5534">Works</text>
+
+  <rect x="50" y="436" width="1100" height="80" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="483" font-size="14" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">SELECT * FROM dbo.ErrorLog;</text>
+  <text x="560" y="483" font-size="13" text-anchor="start" style="fill:#231c16">Nothing for the schema dbo</text>
+  <rect x="980" y="456" width="145" height="40" rx="8" fill="#fde8ea" stroke="#c0283a" stroke-width="2"/>
+  <text x="1052" y="481" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Refused</text>
+
+  <rect x="50" y="540" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="577" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">For each query: is there a GRANT? Is there a DENY? Is it the column exception?</text>
+</svg>

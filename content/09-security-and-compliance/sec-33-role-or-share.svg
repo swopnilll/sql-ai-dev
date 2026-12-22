@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="Two ways to give Maria access to a SQL database in Fabric. Way 1, a workspace role: it is for all the items of the workspace, the smallest role, Viewer, reads all the data, and Maria finds the database in Workspaces. Way 2, share the database: it is for one item only, the default is to connect and read no data, you can add more permissions, and Maria finds the database in the OneLake catalog.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Two ways to let Maria in</text>
+
+  <rect x="50" y="90" width="540" height="420" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="320" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">WAY 1</text>
+  <text x="320" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A workspace role</text>
+  <text x="320" y="176" font-size="13" text-anchor="middle" style="fill:#231c16">Workspace &gt; Manage access &gt; Add people or groups</text>
+  <rect x="75" y="198" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="233" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">It is for</text>
+  <text x="250" y="233" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">All the items of the workspace</text>
+  <rect x="75" y="270" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="305" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">The smallest</text>
+  <text x="250" y="305" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Viewer: reads all the data</text>
+  <rect x="75" y="342" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="377" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">Maria finds it in</text>
+  <text x="250" y="377" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Workspaces</text>
+  <rect x="75" y="414" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="449" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">Who can do it</text>
+  <text x="250" y="449" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">An Admin or a Member</text>
+
+  <rect x="610" y="90" width="540" height="420" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="880" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">WAY 2</text>
+  <text x="880" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Share the database</text>
+  <text x="880" y="176" font-size="13" text-anchor="middle" style="fill:#231c16">The database &gt; ... &gt; Share</text>
+  <rect x="635" y="198" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="652" y="233" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">It is for</text>
+  <text x="810" y="233" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">This one item only</text>
+  <rect x="635" y="270" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="652" y="305" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">The smallest</text>
+  <text x="810" y="305" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Connect only. No data.</text>
+  <rect x="635" y="342" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="652" y="377" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">Maria finds it in</text>
+  <text x="810" y="377" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">The OneLake catalog</text>
+  <rect x="635" y="414" width="490" height="60" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="652" y="449" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">Who can do it</text>
+  <text x="810" y="449" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">An Admin or a Member</text>
+
+  <rect x="50" y="540" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="577" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A role is for the full workspace. A share is for one database, and can give less.</text>
+</svg>

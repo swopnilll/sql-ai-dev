@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A mask does not stop a guess. The column Country is masked with default. A query with no WHERE shows XXXX for each row. A query with WHERE Country = 'United States' gives only the rows of the United States. The column still shows XXXX, but the reader now knows the country of each of those rows. The WHERE uses the real value.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .c { font-size: 13.5px; font-weight: 700; }
+    .h { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; fill: #6d635a; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">A mask does not stop a guess. WHERE uses the real value.</text>
+
+  <rect x="50" y="90" width="520" height="400" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="75" y="124" font-size="13.5" font-weight="700" class="m">SELECT Name, Country</text>
+  <text x="75" y="146" font-size="13.5" font-weight="700" class="m">FROM Customers;</text>
+  <text x="95" y="192" class="h">NAME</text><text x="330" y="192" class="h">COUNTRY (MASKED)</text>
+  <rect x="75" y="204" width="470" height="48" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="95" y="233" class="c">Orlando</text><text x="330" y="233" class="m c" style="fill:#7a4f10">XXXX</text>
+  <rect x="75" y="260" width="470" height="48" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="95" y="289" class="c">Keith</text><text x="330" y="289" class="m c" style="fill:#7a4f10">XXXX</text>
+  <rect x="75" y="316" width="470" height="48" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="95" y="345" class="c">Donna</text><text x="330" y="345" class="m c" style="fill:#7a4f10">XXXX</text>
+  <rect x="75" y="372" width="470" height="48" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="95" y="401" class="c">Janet</text><text x="330" y="401" class="m c" style="fill:#7a4f10">XXXX</text>
+  <text x="310" y="460" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">The reader knows no country.</text>
+
+  <rect x="630" y="90" width="520" height="400" rx="16" fill="#fde8ea" stroke="#c0283a" stroke-width="2"/>
+  <text x="655" y="124" font-size="13.5" font-weight="700" class="m">SELECT Name, Country FROM Customers</text>
+  <text x="655" y="146" font-size="13.5" font-weight="700" class="m" style="fill:#8a1c29">WHERE Country = 'United States';</text>
+  <text x="675" y="192" class="h">NAME</text><text x="910" y="192" class="h">COUNTRY (MASKED)</text>
+  <rect x="655" y="204" width="470" height="48" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="675" y="233" class="c">Orlando</text><text x="910" y="233" class="m c" style="fill:#7a4f10">XXXX</text>
+  <rect x="655" y="260" width="470" height="48" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="675" y="289" class="c">Donna</text><text x="910" y="289" class="m c" style="fill:#7a4f10">XXXX</text>
+  <rect x="655" y="316" width="470" height="104" rx="8" fill="#ffffff" stroke="#c0283a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="890" y="362" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Keith and Janet are not in the result.</text>
+  <text x="890" y="386" font-size="13" text-anchor="middle" style="fill:#8a1c29">The filter used the real country.</text>
+  <text x="890" y="460" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Orlando and Donna: United States.</text>
+
+  <rect x="50" y="520" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="557" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A mask changes what is shown. It does not change what a query can find.</text>
+</svg>

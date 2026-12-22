@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Manage SQL security in a SQL database in Fabric: Security, then Manage SQL security. Step 1, make a role with the name SalesLTRole. Step 2, select a schema, SalesLT, and the permissions: Select is selected, Insert, Update, Delete and Execute are not. Step 3, Manage access, add Maria to the role. It is the same as CREATE ROLE, GRANT SELECT ON SCHEMA and ALTER ROLE ADD MEMBER in T-SQL.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Fabric: Security &gt; Manage SQL security. Roles with no T-SQL.</text>
+
+  <rect x="50" y="90" width="340" height="270" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="220" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">1. NEW ROLE</text>
+  <rect x="75" y="146" width="290" height="50" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="177" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">Name</text>
+  <text x="348" y="177" font-size="14" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">SalesLTRole</text>
+  <text x="220" y="240" font-size="13" text-anchor="middle" style="fill:#231c16">The built-in roles are also</text>
+  <text x="220" y="262" font-size="13" text-anchor="middle" style="fill:#231c16">in the list, for example</text>
+  <text x="220" y="290" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">db_owner</text>
+
+  <path d="M394 225L424 225" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <rect x="430" y="90" width="340" height="270" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="600" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">2. PERMISSIONS ON A SCHEMA</text>
+  <text x="600" y="152" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">SalesLT</text>
+  <rect x="460" y="170" width="24" height="24" rx="5" fill="#2b7a4b"/>
+  <path d="M465 182L470 188L479 176" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="498" y="188" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Select</text>
+  <rect x="460" y="204" width="24" height="24" rx="5" fill="#ffffff" stroke="#6d635a" stroke-width="1.5"/>
+  <text x="498" y="222" font-size="14" text-anchor="start" style="fill:#231c16">Insert</text>
+  <rect x="460" y="238" width="24" height="24" rx="5" fill="#ffffff" stroke="#6d635a" stroke-width="1.5"/>
+  <text x="498" y="256" font-size="14" text-anchor="start" style="fill:#231c16">Update</text>
+  <rect x="460" y="272" width="24" height="24" rx="5" fill="#ffffff" stroke="#6d635a" stroke-width="1.5"/>
+  <text x="498" y="290" font-size="14" text-anchor="start" style="fill:#231c16">Delete</text>
+  <rect x="460" y="306" width="24" height="24" rx="5" fill="#ffffff" stroke="#6d635a" stroke-width="1.5"/>
+  <text x="498" y="324" font-size="14" text-anchor="start" style="fill:#231c16">Execute</text>
+
+  <path d="M774 225L804 225" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <rect x="810" y="90" width="340" height="270" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="980" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">3. MANAGE ACCESS</text>
+  <text x="980" y="152" font-size="13" text-anchor="middle" style="fill:#231c16">Add people to the role</text>
+  <rect x="835" y="176" width="290" height="50" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <circle cx="862" cy="201" r="13" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="1.5"/>
+  <text x="862" y="206" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#4a2a73">M</text>
+  <text x="886" y="206" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Maria</text>
+  <text x="980" y="280" font-size="13" text-anchor="middle" style="fill:#231c16">Maria now reads all the</text>
+  <text x="980" y="302" font-size="13" text-anchor="middle" style="fill:#231c16">tables of SalesLT.</text>
+
+  <rect x="50" y="384" width="1100" height="110" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="414" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#6d635a">THE SAME IN T-SQL</text>
+  <text x="75" y="444" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">CREATE ROLE SalesLTRole;</text>
+  <text x="430" y="444" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">GRANT SELECT ON SCHEMA::SalesLT TO SalesLTRole;</text>
+  <text x="75" y="472" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">ALTER ROLE SalesLTRole ADD MEMBER [maria@contoso.com];</text>
+
+  <rect x="50" y="520" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="557" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A page in Fabric that makes database roles. The result is the same as T-SQL.</text>
+</svg>

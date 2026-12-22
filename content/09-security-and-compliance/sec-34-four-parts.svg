@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="The four parts of a permission statement: GRANT SELECT ON OBJECT::SalesLT.Customer TO SalesUser. Part 1, the action: GRANT, DENY or REVOKE. Part 2, the permission: what can be done, for example SELECT. Part 3, the securable: on which thing, an object or a schema. Part 4, the principal: for whom, a user or a role.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">One statement, four parts</text>
+
+  <rect x="50" y="100" width="170" height="80" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.5"/>
+  <text x="135" y="149" font-size="22" font-weight="700" text-anchor="middle" class="m" style="fill:#1d5534">GRANT</text>
+  <rect x="235" y="100" width="170" height="80" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2.5"/>
+  <text x="320" y="149" font-size="22" font-weight="700" text-anchor="middle" class="m" style="fill:#1d4578">SELECT</text>
+  <rect x="420" y="100" width="470" height="80" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2.5"/>
+  <text x="655" y="149" font-size="22" font-weight="700" text-anchor="middle" class="m" style="fill:#7a4f10">ON OBJECT::SalesLT.Customer</text>
+  <rect x="905" y="100" width="245" height="80" rx="12" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2.5"/>
+  <text x="1027" y="149" font-size="22" font-weight="700" text-anchor="middle" class="m" style="fill:#4a2a73">TO SalesUser</text>
+
+  <path d="M135 184L135 226" stroke="#2b7a4b" stroke-width="2.5"/>
+  <path d="M320 184L320 226" stroke="#2b62a8" stroke-width="2.5"/>
+  <path d="M655 184L655 226" stroke="#b7791f" stroke-width="2.5"/>
+  <path d="M1027 184L1027 226" stroke="#6b3fa0" stroke-width="2.5"/>
+
+  <rect x="50" y="230" width="170" height="210" rx="12" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="135" y="260" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">1. THE ACTION</text>
+  <text x="135" y="292" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">What you do</text>
+  <text x="135" y="336" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">GRANT</text>
+  <text x="135" y="362" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">DENY</text>
+  <text x="135" y="388" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">REVOKE</text>
+
+  <rect x="235" y="230" width="170" height="210" rx="12" fill="#ffffff" stroke="#2b62a8" stroke-width="2"/>
+  <text x="320" y="260" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">2. THE PERMISSION</text>
+  <text x="320" y="292" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">To do what</text>
+  <text x="320" y="336" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">SELECT</text>
+  <text x="320" y="362" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">INSERT, UPDATE</text>
+  <text x="320" y="388" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">EXECUTE …</text>
+
+  <rect x="420" y="230" width="470" height="210" rx="12" fill="#ffffff" stroke="#b7791f" stroke-width="2"/>
+  <text x="655" y="260" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">3. THE SECURABLE</text>
+  <text x="655" y="292" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">On which thing</text>
+  <text x="655" y="336" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">ON OBJECT::SalesLT.Customer</text>
+  <text x="655" y="358" font-size="12.5" text-anchor="middle" style="fill:#6d635a">a table, a view, a procedure, a function</text>
+  <text x="655" y="394" font-size="13.5" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">ON SCHEMA::SalesLT</text>
+  <text x="655" y="416" font-size="12.5" text-anchor="middle" style="fill:#6d635a">all the objects of the schema</text>
+
+  <rect x="905" y="230" width="245" height="210" rx="12" fill="#ffffff" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="1027" y="260" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#4a2a73">4. THE PRINCIPAL</text>
+  <text x="1027" y="292" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">For whom</text>
+  <text x="1027" y="336" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A database user</text>
+  <text x="1027" y="362" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A database role</text>
+  <text x="1027" y="388" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">An application role</text>
+
+  <rect x="50" y="472" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="509" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Action, permission, ON a securable, TO a principal.</text>
+</svg>

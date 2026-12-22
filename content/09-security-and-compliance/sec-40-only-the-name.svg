@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A user with a password and a Microsoft Entra user. Gate 2, authentication, is different: SalesUser has a password hash in the database, and maria@contoso.com sends a token from Microsoft Entra ID. Gate 3, authorization, is the same: GRANT, DENY and REVOKE, with the name of the user after TO. The name of a Microsoft Entra user is in square brackets.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">A Microsoft Entra user: a different gate 2, the same gate 3</text>
+
+  <text x="465" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">GATE 2: WHO ARE YOU?</text>
+  <text x="905" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">GATE 3: WHAT CAN YOU DO?</text>
+
+  <rect x="50" y="130" width="1100" height="130" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="75" y="178" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#6d635a">USER WITH A PASSWORD</text>
+  <text x="75" y="210" font-size="16" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">SalesUser</text>
+  <rect x="300" y="152" width="330" height="86" rx="10" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="465" y="190" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">A name and a password</text>
+  <text x="465" y="214" font-size="13" text-anchor="middle" style="fill:#231c16">The database checks the hash</text>
+  <rect x="660" y="152" width="465" height="86" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="680" y="190" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">GRANT SELECT ON OBJECT::SalesLT.Address</text>
+  <text x="680" y="214" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#1d5534">  TO SalesUser;</text>
+
+  <rect x="50" y="280" width="1100" height="130" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="75" y="328" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#6d635a">MICROSOFT ENTRA USER</text>
+  <text x="75" y="360" font-size="14" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">maria@contoso.com</text>
+  <rect x="300" y="302" width="330" height="86" rx="10" fill="#f1e8fb" stroke="#6b3fa0" stroke-width="2"/>
+  <text x="465" y="340" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">A token</text>
+  <text x="465" y="364" font-size="13" text-anchor="middle" style="fill:#231c16">Microsoft Entra ID checks who she is</text>
+  <rect x="660" y="302" width="465" height="86" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="680" y="340" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#231c16">GRANT SELECT ON OBJECT::SalesLT.Address</text>
+  <text x="680" y="364" font-size="13.5" font-weight="700" text-anchor="start" class="m" style="fill:#1d5534">  TO [maria@contoso.com];</text>
+
+  <rect x="300" y="424" width="330" height="32" rx="16" fill="#6d635a"/>
+  <text x="465" y="445" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">Different</text>
+  <rect x="660" y="424" width="465" height="32" rx="16" fill="#2b7a4b"/>
+  <text x="892" y="445" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">The same. Only the name after TO changes.</text>
+
+  <rect x="50" y="476" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="513" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">GRANT, DENY and REVOKE do not know how a user signed in.</text>
+</svg>

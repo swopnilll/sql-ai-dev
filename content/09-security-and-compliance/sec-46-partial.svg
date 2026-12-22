@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="The three parts of partial(0, XXX-XXX-, 4). The first number, 0, is how many characters stay at the start. The text in the middle, XXX-XXX-, is shown in place of the hidden part. The last number, 4, is how many characters stay at the end. The phone number 245-555-0173 becomes XXX-XXX-0173.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">partial: start, text in the middle, end</text>
+
+  <text x="262" y="140" font-size="30" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">partial(</text>
+  <rect x="274" y="96" width="70" height="66" rx="10" fill="#e3eefb" stroke="#2b62a8" stroke-width="2.5"/>
+  <text x="309" y="140" font-size="30" font-weight="700" text-anchor="middle" class="m" style="fill:#1d4578">0</text>
+  <text x="362" y="140" font-size="30" font-weight="700" text-anchor="middle" class="m">,</text>
+  <rect x="380" y="96" width="250" height="66" rx="10" fill="#fff3d6" stroke="#b7791f" stroke-width="2.5"/>
+  <text x="505" y="140" font-size="30" font-weight="700" text-anchor="middle" class="m" style="fill:#7a4f10">"XXX-XXX-"</text>
+  <text x="648" y="140" font-size="30" font-weight="700" text-anchor="middle" class="m">,</text>
+  <rect x="666" y="96" width="70" height="66" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.5"/>
+  <text x="701" y="140" font-size="30" font-weight="700" text-anchor="middle" class="m" style="fill:#1d5534">4</text>
+  <text x="748" y="140" font-size="30" font-weight="700" text-anchor="start" class="m">)</text>
+
+  <path d="M309 166L309 208" stroke="#2b62a8" stroke-width="2.5"/>
+  <path d="M505 166L505 208" stroke="#b7791f" stroke-width="2.5"/>
+  <path d="M701 166L701 208" stroke="#2b7a4b" stroke-width="2.5"/>
+  <rect x="150" y="212" width="250" height="76" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="2"/>
+  <text x="275" y="244" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d4578">Characters that stay</text>
+  <text x="275" y="268" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d4578">at the start: none</text>
+  <rect x="415" y="212" width="200" height="76" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="2"/>
+  <text x="515" y="244" font-size="14" font-weight="700" text-anchor="middle" style="fill:#7a4f10">Text for the</text>
+  <text x="515" y="268" font-size="14" font-weight="700" text-anchor="middle" style="fill:#7a4f10">hidden part</text>
+  <rect x="630" y="212" width="250" height="76" rx="10" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="755" y="244" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d5534">Characters that stay</text>
+  <text x="755" y="268" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d5534">at the end: four</text>
+
+  <rect x="150" y="320" width="330" height="80" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="315" y="346" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">REAL</text>
+  <text x="315" y="382" font-size="24" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">245-555-<tspan style="fill:#1d5534">0173</tspan></text>
+  <path d="M486 360L544 360" stroke="#231c16" stroke-width="2.5"/><path d="M536 352L546 360L536 368" stroke="#231c16" stroke-width="2.5" fill="none"/>
+  <rect x="550" y="320" width="330" height="80" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="715" y="346" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">SHOWN</text>
+  <text x="715" y="382" font-size="24" font-weight="700" text-anchor="middle" class="m" style="fill:#7a4f10">XXX-XXX-<tspan style="fill:#1d5534">0173</tspan></text>
+
+  <rect x="910" y="212" width="240" height="188" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1030" y="250" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A credit card:</text>
+  <text x="1030" y="286" font-size="13" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">partial(0,</text>
+  <text x="1030" y="308" font-size="13" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">"XXXX-XXXX-XXXX-",</text>
+  <text x="1030" y="330" font-size="13" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">4)</text>
+  <text x="1030" y="370" font-size="12.5" text-anchor="middle" style="fill:#6d635a">"The last four digits"</text>
+
+  <rect x="50" y="432" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="469" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">partial(how many at the start, text in the middle, how many at the end)</text>
+</svg>

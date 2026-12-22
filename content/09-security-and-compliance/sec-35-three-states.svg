@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A permission has three states. Granted: the user can do it. Nothing: the start, the user cannot do it. Denied: the user cannot do it, and it is blocked. GRANT moves from nothing to granted. DENY moves from nothing to denied. REVOKE moves from granted or from denied back to nothing. REVOKE never gives access.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+    <marker id="k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">A permission has three states</text>
+
+  <rect x="50" y="130" width="290" height="260" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2.5"/>
+  <text x="195" y="166" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">STATE</text>
+  <text x="195" y="212" font-size="26" font-weight="700" text-anchor="middle" style="fill:#1d5534">Granted</text>
+  <path d="M170 262L188 282L224 240" stroke="#2b7a4b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="195" y="332" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Can do it</text>
+  <text x="195" y="358" font-size="13" text-anchor="middle" style="fill:#231c16">A permission was given</text>
+
+  <rect x="455" y="130" width="290" height="260" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2.5"/>
+  <text x="600" y="166" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">STATE: THE START</text>
+  <text x="600" y="212" font-size="26" font-weight="700" text-anchor="middle" style="fill:#231c16">Nothing</text>
+  <path d="M578 262L622 262" stroke="#6d635a" stroke-width="6" stroke-linecap="round"/>
+  <text x="600" y="332" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Cannot do it</text>
+  <text x="600" y="358" font-size="13" text-anchor="middle" style="fill:#231c16">No permission was given</text>
+
+  <rect x="860" y="130" width="290" height="260" rx="16" fill="#fde8ea" stroke="#c0283a" stroke-width="2.5"/>
+  <text x="1005" y="166" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#8a1c29">STATE</text>
+  <text x="1005" y="212" font-size="26" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Denied</text>
+  <path d="M985 242L1025 282M1025 242L985 282" stroke="#c0283a" stroke-width="6" stroke-linecap="round"/>
+  <text x="1005" y="332" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Cannot do it. Blocked.</text>
+  <text x="1005" y="358" font-size="13" text-anchor="middle" style="fill:#231c16">Stronger than a GRANT</text>
+
+  <path d="M451 220L346 220" stroke="#2b7a4b" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <text x="398" y="206" font-size="15" font-weight="700" text-anchor="middle" class="m" style="fill:#1d5534">GRANT</text>
+  <path d="M344 310L449 310" stroke="#231c16" stroke-width="3" fill="none" marker-end="url(#k)"/>
+  <text x="398" y="336" font-size="15" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">REVOKE</text>
+
+  <path d="M749 220L854 220" stroke="#c0283a" stroke-width="3" fill="none" marker-end="url(#r)"/>
+  <text x="802" y="206" font-size="15" font-weight="700" text-anchor="middle" class="m" style="fill:#8a1c29">DENY</text>
+  <path d="M856 310L751 310" stroke="#231c16" stroke-width="3" fill="none" marker-end="url(#k)"/>
+  <text x="802" y="336" font-size="15" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">REVOKE</text>
+
+  <rect x="280" y="414" width="640" height="38" rx="19" fill="#231c16"/>
+  <text x="600" y="438" font-size="14" font-weight="700" text-anchor="middle" style="fill:#ffffff">REVOKE always goes back to the middle</text>
+  <rect x="50" y="472" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="509" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">REVOKE removes a GRANT or a DENY. It never gives access.</text>
+</svg>

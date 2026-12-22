@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Three places for a SQL database. SQL Server on your machine: you manage the machine and the server, the database is in an instance, and you sign in with Windows or SQL authentication. Azure SQL Database: you manage a logical server, the database is in the logical server, and you sign in with SQL or Microsoft Entra authentication. SQL database in Microsoft Fabric: you manage no server, the database is in a workspace, and you sign in with Microsoft Entra authentication only.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Three places for a SQL database. Each one gives you less to manage.</text>
+
+  <rect x="50" y="90" width="350" height="400" rx="16" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="225" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">SQL SERVER</text>
+  <text x="225" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">On your machine</text>
+  <rect x="70" y="176" width="310" height="86" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="225" y="202" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">YOU MANAGE</text>
+  <text x="225" y="236" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">The machine and the server</text>
+  <rect x="70" y="274" width="310" height="86" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="225" y="300" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">THE DATABASE IS IN</text>
+  <text x="225" y="334" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">An instance</text>
+  <rect x="70" y="372" width="310" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="225" y="398" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#6d635a">YOU SIGN IN WITH</text>
+  <text x="225" y="428" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">Windows authentication</text>
+  <text x="225" y="450" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">or SQL authentication</text>
+
+  <rect x="425" y="90" width="350" height="400" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="600" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">AZURE SQL DATABASE</text>
+  <text x="600" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">In Azure</text>
+  <rect x="445" y="176" width="310" height="86" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="202" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">YOU MANAGE</text>
+  <text x="600" y="236" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">A logical server</text>
+  <rect x="445" y="274" width="310" height="86" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="300" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">THE DATABASE IS IN</text>
+  <text x="600" y="334" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">The logical server</text>
+  <rect x="445" y="372" width="310" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="398" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">YOU SIGN IN WITH</text>
+  <text x="600" y="428" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">SQL authentication</text>
+  <text x="600" y="450" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">or Microsoft Entra authentication</text>
+
+  <rect x="800" y="90" width="350" height="400" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="975" y="122" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">SQL DATABASE IN FABRIC</text>
+  <text x="975" y="152" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">In Microsoft Fabric</text>
+  <rect x="820" y="176" width="310" height="86" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="975" y="202" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">YOU MANAGE</text>
+  <text x="975" y="236" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">No server</text>
+  <rect x="820" y="274" width="310" height="86" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="975" y="300" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">THE DATABASE IS IN</text>
+  <text x="975" y="334" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">A workspace</text>
+  <rect x="820" y="372" width="310" height="96" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="975" y="398" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">YOU SIGN IN WITH</text>
+  <text x="975" y="428" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">Microsoft Entra authentication</text>
+  <text x="975" y="450" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1d5534">only</text>
+
+  <rect x="50" y="520" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="557" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">The same SQL engine in all three. In Fabric there is no name and password for SQL.</text>
+</svg>

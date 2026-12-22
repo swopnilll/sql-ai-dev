@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The exception. The table SalesLT.Address has a DENY for SELECT on the full table. Two of its columns, AddressID and City, have a GRANT for SELECT. The columns AddressLine1, StateProvince and PostalCode are stopped by the DENY. The two columns with the GRANT can still be read: a table-level DENY does not take precedence over a column-level GRANT.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">The exception: a DENY on the table, a GRANT on two columns</text>
+
+  <rect x="50" y="90" width="1100" height="290" rx="16" fill="#fde8ea" stroke="#c0283a" stroke-width="2.5"/>
+  <text x="80" y="124" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#8a1c29">TABLE  SalesLT.Address</text>
+  <text x="1120" y="124" font-size="14" font-weight="700" text-anchor="end" class="m" style="fill:#8a1c29">DENY SELECT on the full table</text>
+
+  <rect x="80" y="146" width="195" height="204" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="3"/>
+  <text x="177" y="186" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">AddressID</text>
+  <text x="177" y="226" font-size="13" font-weight="700" text-anchor="middle" class="m" style="fill:#1d5534">GRANT SELECT</text>
+  <path d="M158 276L172 292L200 258" stroke="#2b7a4b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="177" y="330" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1d5534">Can be read</text>
+
+  <rect x="291" y="146" width="195" height="204" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="3"/>
+  <text x="388" y="186" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">City</text>
+  <text x="388" y="226" font-size="13" font-weight="700" text-anchor="middle" class="m" style="fill:#1d5534">GRANT SELECT</text>
+  <path d="M369 276L383 292L411 258" stroke="#2b7a4b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="388" y="330" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1d5534">Can be read</text>
+
+  <rect x="502" y="146" width="195" height="204" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="599" y="186" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">AddressLine1</text>
+  <path d="M583 259L615 291M615 259L583 291" stroke="#c0283a" stroke-width="5" stroke-linecap="round"/>
+  <text x="599" y="330" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Denied</text>
+  <rect x="713" y="146" width="195" height="204" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="810" y="186" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">StateProvince</text>
+  <path d="M794 259L826 291M826 259L794 291" stroke="#c0283a" stroke-width="5" stroke-linecap="round"/>
+  <text x="810" y="330" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Denied</text>
+  <rect x="924" y="146" width="196" height="204" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="1.5"/>
+  <text x="1022" y="186" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">PostalCode</text>
+  <path d="M1006 259L1038 291M1038 259L1006 291" stroke="#c0283a" stroke-width="5" stroke-linecap="round"/>
+  <text x="1022" y="330" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a1c29">Denied</text>
+
+  <rect x="50" y="404" width="540" height="88" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="438" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">What you think</text>
+  <text x="75" y="466" font-size="13" text-anchor="start" style="fill:#231c16">A DENY on the table stops all the columns.</text>
+  <rect x="610" y="404" width="540" height="88" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="635" y="438" font-size="14" font-weight="700" text-anchor="start" style="fill:#7a4f10">What the engine does</text>
+  <text x="635" y="466" font-size="13" text-anchor="start" style="fill:#231c16">The GRANT on a column is not stopped. Kept for old applications.</text>
+
+  <rect x="50" y="520" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="557" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A table-level DENY does not take precedence over a column-level GRANT.</text>
+</svg>

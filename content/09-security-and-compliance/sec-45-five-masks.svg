@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="The five masking functions. default: text becomes XXXX, a number becomes 0, a date becomes 1900-01-01. email: orlando0@adventure-works.com becomes oXXX@XXXX.com, the first letter stays. partial: 245-555-0173 becomes XXX-XXX-0173, you select which part stays. random: for numbers only, 1 becomes a random number in a range, different each time. datetime: 2005-08-17 becomes 2000-08-17 when the year is masked, SQL Server 2022 and later.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .f { font-size: 17px; font-weight: 700; fill: #1d4578; }
+    .r { font-size: 13.5px; font-weight: 700; fill: #231c16; }
+    .s { font-size: 13.5px; font-weight: 700; fill: #7a4f10; }
+    .n { font-size: 12.5px; fill: #6d635a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Five masking functions</text>
+  <text x="75" y="92" font-size="11.5" font-weight="700" letter-spacing=".07em" style="fill:#6d635a">FUNCTION</text>
+  <text x="420" y="92" font-size="11.5" font-weight="700" letter-spacing=".07em" style="fill:#6d635a">REAL VALUE</text>
+  <text x="770" y="92" font-size="11.5" font-weight="700" letter-spacing=".07em" style="fill:#6d635a">WHAT IS SHOWN</text>
+
+  <rect x="50" y="104" width="1100" height="110" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="152" class="m f">default()</text>
+  <text x="75" y="178" class="n">The full value is hidden</text>
+  <text x="420" y="138" class="m r">A Bike Store</text><path d="M660 133L740 133" stroke="#231c16" stroke-width="1.5" marker-end="url(#a)"/><text x="770" y="138" class="m s">XXXX</text><text x="900" y="138" class="n">text</text>
+  <text x="420" y="166" class="m r">42</text><path d="M660 161L740 161" stroke="#231c16" stroke-width="1.5" marker-end="url(#a)"/><text x="770" y="166" class="m s">0</text><text x="900" y="166" class="n">a number</text>
+  <text x="420" y="194" class="m r">2005-08-17</text><path d="M660 189L740 189" stroke="#231c16" stroke-width="1.5" marker-end="url(#a)"/><text x="770" y="194" class="m s">1900-01-01</text><text x="900" y="194" class="n">a date</text>
+
+  <rect x="50" y="224" width="1100" height="76" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="258" class="m f">email()</text>
+  <text x="75" y="282" class="n">The first letter stays</text>
+  <text x="420" y="268" class="m" font-size="12.5" font-weight="700">orlando0@adventure-works.com</text><path d="M660 263L740 263" stroke="#231c16" stroke-width="1.5" marker-end="url(#a)"/><text x="770" y="268" class="m s">oXXX@XXXX.com</text>
+
+  <rect x="50" y="310" width="1100" height="76" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="344" class="m f">partial(0,"XXX-XXX-",4)</text>
+  <text x="75" y="368" class="n">You select the part that stays</text>
+  <text x="420" y="354" class="m r">245-555-0173</text><path d="M660 349L740 349" stroke="#231c16" stroke-width="1.5" marker-end="url(#a)"/><text x="770" y="354" class="m s">XXX-XXX-0173</text>
+
+  <rect x="50" y="396" width="1100" height="76" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="430" class="m f">random(1, 10)</text>
+  <text x="75" y="454" class="n">For number columns only</text>
+  <text x="420" y="440" class="m r">1</text><path d="M660 435L740 435" stroke="#231c16" stroke-width="1.5" marker-end="url(#a)"/><text x="770" y="440" class="m s">7</text><text x="900" y="440" class="n">a different number for each query</text>
+
+  <rect x="50" y="482" width="1100" height="76" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="75" y="516" class="m f">datetime("Y")</text>
+  <text x="75" y="540" class="n">One part of a date. SQL Server 2022 and later</text>
+  <text x="420" y="526" class="m r">2005-08-17</text><path d="M660 521L740 521" stroke="#231c16" stroke-width="1.5" marker-end="url(#a)"/><text x="770" y="526" class="m s">2000-08-17</text><text x="900" y="526" class="n">only the year is masked</text>
+
+  <rect x="50" y="572" width="1100" height="50" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="603" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">default, email, partial, random, datetime.</text>
+</svg>

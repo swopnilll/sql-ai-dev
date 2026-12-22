@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two people run the same query on SalesLT.Customer. You, the owner, see the real values: A Bike Store, orlando0@adventure-works.com, 245-555-0173. SalesReader sees masked values: XXXX, oXXX@XXXX.com, XXX-XXX-0173. The data in the table is the same. The mask is put on the result.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">One table, one query, two results</text>
+
+  <rect x="200" y="84" width="800" height="56" rx="12" fill="#f6f2ec" stroke="#d5cec2" stroke-width="2"/>
+  <text x="600" y="118" font-size="14" font-weight="700" text-anchor="middle" class="m" style="fill:#231c16">SELECT CompanyName, EmailAddress, Phone FROM SalesLT.Customer;</text>
+  <path d="M420 144L330 186" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M780 144L870 186" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect x="50" y="194" width="520" height="296" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="310" y="226" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d5534">YOU, THE OWNER</text>
+  <text x="310" y="254" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">The real values</text>
+  <rect x="75" y="276" width="470" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="308" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">CompanyName</text>
+  <text x="528" y="308" font-size="14" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">A Bike Store</text>
+  <rect x="75" y="342" width="470" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="374" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">EmailAddress</text>
+  <text x="528" y="374" font-size="13" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">orlando0@adventure-works.com</text>
+  <rect x="75" y="408" width="470" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="92" y="440" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">Phone</text>
+  <text x="528" y="440" font-size="14" font-weight="700" text-anchor="end" class="m" style="fill:#231c16">245-555-0173</text>
+
+  <rect x="630" y="194" width="520" height="296" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="890" y="226" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">SalesReader</text>
+  <text x="890" y="254" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">The masked values</text>
+  <rect x="655" y="276" width="470" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="672" y="308" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">CompanyName</text>
+  <text x="1108" y="308" font-size="14" font-weight="700" text-anchor="end" class="m" style="fill:#7a4f10">XXXX</text>
+  <rect x="655" y="342" width="470" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="672" y="374" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">EmailAddress</text>
+  <text x="1108" y="374" font-size="14" font-weight="700" text-anchor="end" class="m" style="fill:#7a4f10">oXXX@XXXX.com</text>
+  <rect x="655" y="408" width="470" height="54" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="672" y="440" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#6d635a">Phone</text>
+  <text x="1108" y="440" font-size="14" font-weight="700" text-anchor="end" class="m" style="fill:#7a4f10">XXX-XXX-0173</text>
+
+  <rect x="50" y="520" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="557" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">The data in the table does not change. The mask is put on the result.</text>
+</svg>
