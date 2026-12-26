@@ -238,7 +238,51 @@ def model_chunk_pipeline():
     d.write('content/13-models-and-embeddings/model-9-chunk-pipeline.svg')
 
 
+def model_chatbot_flow():
+    d = Diagram(1200, 680, 'One question, six steps: "I am looking for gym shoes"', (
+        'The flow of one question in a shopping chat bot. Step 1: the customer writes I am looking for gym shoes in the ordering app. '
+        'Step 2: the app calls a stored procedure in the SQL database. '
+        'Step 3: the procedure sends the question to the embedding model in the Foundry resource and gets a vector. '
+        'Step 4: the procedure does a vector search in the table ProductChunks, joined to the table Products with filters such as in stock, and keeps the five nearest products. '
+        'Step 5: the procedure sends the question and those five products to the chat model, which writes an answer from them. '
+        'Step 6: the answer goes back to the customer.'))
+    d.node(90, 210, 'users', 'Customer', '"I am looking for\ngym shoes"')
+    d.node(262, 210, 'app-service', 'Ordering app', 'web or phone')
+    d.group('server', 380, 80, 420, 330, 'SQL database', icon='sql-database')
+    d.chip(590, 166, 'dbo.FindProducts\nstored procedure', w=200, tone='ok')
+    d.chip(488, 326, 'dbo.ProductChunks\nchunk · vector', w=186)
+    d.chip(692, 326, 'dbo.Products\nprice · stock · size', w=196)
+    d.group('ai', 880, 80, 280, 330, 'Foundry resource', icon='foundry')
+    d.node(1020, 160, 'azure-openai', 'embedding model', 'text → vector')
+    d.node(1020, 312, 'azure-openai', 'chat model', 'text → answer')
+
+    d.edge([(126, 210), (226, 210)], both=True)
+    d.edge([(298, 210), (345, 210), (345, 166), (486, 166)], both=True)
+    d.edge([(694, 156), (984, 156)], both=True)
+    d.edge([(560, 195), (500, 296)])
+    d.edge([(620, 195), (680, 296)])
+    d.edge([(694, 178), (840, 178), (840, 312), (984, 312)], both=True)
+
+    d.badge(158, 210, 1)
+    d.badge(196, 210, 6)
+    d.badge(345, 188, 2)
+    d.badge(900, 156, 3)
+    d.badge(590, 246, 4)
+    d.badge(840, 250, 5)
+
+    d.steps(56, 446, [
+        ('The question.', 'Free text, in the words of the customer.'),
+        ('The app calls the database.', 'One stored procedure does the work. The app has no model key.'),
+        ('Embed the question.', 'The SAME embedding model that made the vectors of the products.'),
+        ('Search.', 'Nearest vectors + normal filters (in stock, size, price). Keep the top 5.'),
+        ('Generate.', 'The chat model gets the question AND the 5 products, and answers only from them.'),
+        ('The answer.', 'Real products, real prices, from the database of today.'),
+    ], 1088)
+    d.write('content/13-models-and-embeddings/model-11-chatbot-flow.svg')
+
+
 if __name__ == '__main__':
+    model_chatbot_flow()
     model_access_chain()
     model_objects_chain()
     model_chunk_pipeline()

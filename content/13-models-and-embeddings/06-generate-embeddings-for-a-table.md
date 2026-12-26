@@ -176,6 +176,8 @@ the subject of the next section.
 >   `@start + 19`.
 > - Key, credential and model: made **one time**, used by each call.
 
+Next: [Case study: a shopping chat bot](/learn/models-and-embeddings/case-study-shopping-chat-bot).
+
 ## Key takeaways
 
 - The function is the same for one text and for a column.
