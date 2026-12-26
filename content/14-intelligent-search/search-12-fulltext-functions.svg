@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="The four full-text functions in a grid, and an animation of how a table function is used. The rows of the grid are what the function matches, the columns are where it is written. CONTAINS matches precise words, phrases, prefixes, word forms and near, and is a condition in WHERE that is true or false. CONTAINSTABLE matches the same, and is a table in FROM that gives the columns KEY and RANK. FREETEXT matches the meaning of the words in a loose way, with word forms and synonyms, and is a condition in WHERE. FREETEXTTABLE matches the same, and is a table in FROM with KEY and RANK. In the animation, CONTAINSTABLE on the table Reviews for the word sound with a limit of 3 gives three rows of KEY and RANK: 7 with rank 412, 42 with rank 380, and 3 with rank 96. A join on the id of the table and the KEY gives the full rows, sorted by RANK from high to low. RANK is from 0 to 1000, and higher is better.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .p1 { animation: p1 7s infinite linear; } .p2 { animation: p2 7s infinite linear; }
+    .r { animation: r 7s infinite; }
+    @keyframes p1 { 0% { transform: translateX(0); opacity: 1; } 22% { transform: translateX(66px); opacity: 1; } 23%, 100% { transform: translateX(66px); opacity: 0; } }
+    @keyframes p2 { 0%, 35% { transform: translateX(0); opacity: 0; } 36% { opacity: 1; } 58% { transform: translateX(66px); opacity: 1; } 59%, 100% { transform: translateX(66px); opacity: 0; } }
+    @keyframes r { 0%, 58% { opacity: .15; } 62%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .p1, .p2 { display: none; } }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#545b64"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">Four functions: what they match × where you write them</text>
+
+  <g font-size="12" font-weight="700" letter-spacing=".06em" text-anchor="middle" style="fill:#5f6b7a">
+    <text x="520" y="82">A CONDITION · IN WHERE · TRUE OR FALSE</text>
+    <text x="930" y="82">A TABLE · IN FROM · GIVES [KEY] AND [RANK]</text>
+  </g>
+
+  <rect x="40" y="96" width="260" height="84" rx="6" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.6"/>
+  <text x="58" y="130" font-size="14.500" font-weight="700" style="fill:#0f6cbd">PRECISE</text>
+  <text x="58" y="152" font-size="12.500" style="fill:#232f3e">word, phrase, prefix, forms, near</text>
+  <rect x="320" y="96" width="400" height="84" rx="6" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.6"/>
+  <text x="520" y="134" class="m" font-size="18" font-weight="700" text-anchor="middle" style="fill:#0f6cbd">CONTAINS</text>
+  <text x="520" y="160" class="m" font-size="12" text-anchor="middle" style="fill:#232f3e">WHERE CONTAINS(review, 'sound')</text>
+  <rect x="740" y="96" width="420" height="84" rx="6" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.6"/>
+  <text x="950" y="134" class="m" font-size="18" font-weight="700" text-anchor="middle" style="fill:#0f6cbd">CONTAINSTABLE</text>
+  <text x="950" y="160" class="m" font-size="12" text-anchor="middle" style="fill:#232f3e">FROM CONTAINSTABLE(t, review, 'sound', 3)</text>
+
+  <rect x="40" y="192" width="260" height="84" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.6"/>
+  <text x="58" y="226" font-size="14.500" font-weight="700" style="fill:#7a4f10">LOOSE: THE MEANING</text>
+  <text x="58" y="248" font-size="12.500" style="fill:#232f3e">word forms + synonyms, automatic</text>
+  <rect x="320" y="192" width="400" height="84" rx="6" fill="#ffffff" stroke="#d9860a" stroke-width="1.6"/>
+  <text x="520" y="230" class="m" font-size="18" font-weight="700" text-anchor="middle" style="fill:#7a4f10">FREETEXT</text>
+  <text x="520" y="256" class="m" font-size="12" text-anchor="middle" style="fill:#232f3e">WHERE FREETEXT(review, 'price too high')</text>
+  <rect x="740" y="192" width="420" height="84" rx="6" fill="#ffffff" stroke="#d9860a" stroke-width="1.6"/>
+  <text x="950" y="230" class="m" font-size="18" font-weight="700" text-anchor="middle" style="fill:#7a4f10">FREETEXTTABLE</text>
+  <text x="950" y="256" class="m" font-size="12" text-anchor="middle" style="fill:#232f3e">FROM FREETEXTTABLE(t, review, 'price too high', 4)</text>
+
+  <rect x="40" y="300" width="1120" height="316" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="62" y="332" font-size="15" font-weight="700" style="fill:#232f3e">A table function gives only two columns. Join it to get the row.</text>
+
+  <rect x="62" y="352" width="250" height="150" rx="6" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.6"/>
+  <text x="187" y="380" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#0f6cbd">CONTAINSTABLE(</text>
+  <text x="187" y="402" class="m" font-size="12.500" text-anchor="middle" style="fill:#232f3e">dbo.Reviews,</text>
+  <text x="187" y="422" class="m" font-size="12.500" text-anchor="middle" style="fill:#232f3e">review,</text>
+  <text x="187" y="442" class="m" font-size="12.500" text-anchor="middle" style="fill:#232f3e">'sound',</text>
+  <text x="187" y="462" class="m" font-size="12.500" text-anchor="middle" style="fill:#232f3e">3) AS ct</text>
+  <text x="187" y="488" font-size="11.500" text-anchor="middle" style="fill:#5f6b7a">3 = a maximum of 3 rows</text>
+
+  <path d="M318 426H380" stroke="#545b64" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <circle class="p1" cx="318" cy="426" r="7" fill="#e8590c" stroke="#ffffff" stroke-width="2"/>
+
+  <rect x="388" y="352" width="210" height="150" rx="6" fill="#ffffff" stroke="#232f3e" stroke-width="1.4"/>
+  <g class="m" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="440" y="380" style="fill:#5f6b7a">[KEY]</text><text x="540" y="380" style="fill:#5f6b7a">[RANK]</text>
+    <path d="M400 390H586" stroke="#d5dbdb" stroke-width="1.2"/>
+    <text x="440" y="416" style="fill:#232f3e">7</text><text x="540" y="416" style="fill:#232f3e">412</text>
+    <text x="440" y="444" style="fill:#232f3e">42</text><text x="540" y="444" style="fill:#232f3e">380</text>
+    <text x="440" y="472" style="fill:#232f3e">3</text><text x="540" y="472" style="fill:#232f3e">96</text>
+  </g>
+  <text x="493" y="494" font-size="11.500" text-anchor="middle" style="fill:#5f6b7a">no text of the review</text>
+
+  <path d="M604 426H666" stroke="#545b64" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <circle class="p2" cx="604" cy="426" r="7" fill="#e8590c" stroke="#ffffff" stroke-width="2"/>
+  <text x="635" y="410" class="m" font-size="11.500" font-weight="700" text-anchor="middle" style="fill:#232f3e">JOIN</text>
+
+  <g class="r">
+    <rect x="674" y="352" width="464" height="150" rx="6" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.6"/>
+    <g font-size="13">
+      <text x="692" y="380" class="m" font-weight="700" style="fill:#5f6b7a">id</text><text x="740" y="380" class="m" font-weight="700" style="fill:#5f6b7a">review</text><text x="1076" y="380" class="m" font-weight="700" style="fill:#5f6b7a">RANK</text>
+      <path d="M686 390H1126" stroke="#c9dcc0" stroke-width="1.2"/>
+      <text x="692" y="416" class="m" font-weight="700" style="fill:#232f3e">7</text><text x="740" y="416" style="fill:#232f3e">The sound is clear and loud…</text><text x="1076" y="416" class="m" font-weight="700" style="fill:#232f3e">412</text>
+      <text x="692" y="444" class="m" font-weight="700" style="fill:#232f3e">42</text><text x="740" y="444" style="fill:#232f3e">Good sound for the price…</text><text x="1076" y="444" class="m" font-weight="700" style="fill:#232f3e">380</text>
+      <text x="692" y="472" class="m" font-weight="700" style="fill:#232f3e">3</text><text x="740" y="472" style="fill:#232f3e">…screen is good, sound is weak…</text><text x="1076" y="472" class="m" font-weight="700" style="fill:#232f3e">96</text>
+    </g>
+    <text x="906" y="494" font-size="11.500" text-anchor="middle" style="fill:#35600a">ON r.id = ct.[KEY] · ORDER BY ct.[RANK] DESC</text>
+  </g>
+
+  <text x="62" y="540" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">[KEY]</tspan><tspan dx="10">The value of the KEY INDEX column of the row, for the join.</tspan></text>
+  <text x="62" y="570" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">[RANK]</tspan><tspan dx="10">How good the match is, from 0 to 1000. </tspan><tspan font-weight="700">HIGHER is better</tspan><tspan> (the opposite of a vector distance).</tspan></text>
+  <text x="62" y="598" font-size="13" style="fill:#5f6b7a">Use the table functions when you need a rank, a top N, or the base for a hybrid search.</text>
+</svg>

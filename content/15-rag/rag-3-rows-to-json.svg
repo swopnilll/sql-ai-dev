@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="An animation of FOR JSON PATH. On the left, three rows of a query result with the columns id, product_name and category. Row 1: 88, Contoso Book 14, Notebooks. Row 2: 12, Fabrikam Air, and the category is NULL. Row 3: 47, Northwind Pro, Notebooks. On the right, the JSON text. It starts with a square bracket. Each row becomes one object in curly brackets, with each column name as a key. Row 2 has no category key, because by default a NULL value is left out. It ends with a square bracket. Below, three options. WITHOUT_ARRAY_WRAPPER removes the square brackets at the start and the end. INCLUDE_NULL_VALUES keeps a NULL column as category null. ROOT with the name reviews puts the array in an object with the key reviews.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .s1 { animation: s1 9s infinite; } .s2 { animation: s2 9s infinite; } .s3 { animation: s3 9s infinite; } .s4 { animation: s4 9s infinite; }
+    @keyframes s1 { 0%, 10% { opacity: 0; } 12%, 100% { opacity: 1; } }
+    @keyframes s2 { 0%, 30% { opacity: 0; } 32%, 100% { opacity: 1; } }
+    @keyframes s3 { 0%, 50% { opacity: 0; } 52%, 100% { opacity: 1; } }
+    @keyframes s4 { 0%, 68% { opacity: 0; } 70%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#545b64"/></marker>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">FOR JSON PATH: each row becomes one object</text>
+
+  <rect x="40" y="66" width="440" height="270" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="58" y="96" font-size="14.500" font-weight="700" style="fill:#232f3e">The rows of the query</text>
+  <g class="m" font-size="12.500" font-weight="700" style="fill:#5f6b7a">
+    <text x="72" y="128">id</text><text x="130" y="128">product_name</text><text x="330" y="128">category</text>
+  </g>
+  <g class="m" font-size="13.500">
+    <rect x="56" y="140" width="408" height="46" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+    <rect class="s1" x="56" y="140" width="408" height="46" rx="5" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="2.4"/>
+    <text x="72" y="168" font-weight="700" style="fill:#232f3e">88</text><text x="130" y="168" style="fill:#232f3e">Contoso Book 14</text><text x="330" y="168" style="fill:#232f3e">Notebooks</text>
+    <rect x="56" y="196" width="408" height="46" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+    <rect class="s2" x="56" y="196" width="408" height="46" rx="5" fill="#fff8e6" stroke="#d9860a" stroke-width="2.4"/>
+    <text x="72" y="224" font-weight="700" style="fill:#232f3e">12</text><text x="130" y="224" style="fill:#232f3e">Fabrikam Air</text><text x="330" y="224" font-weight="700" style="fill:#b3392b">NULL</text>
+    <rect x="56" y="252" width="408" height="46" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+    <rect class="s3" x="56" y="252" width="408" height="46" rx="5" fill="#eef7e9" stroke="#4f8a10" stroke-width="2.4"/>
+    <text x="72" y="280" font-weight="700" style="fill:#232f3e">47</text><text x="130" y="280" style="fill:#232f3e">Northwind Pro</text><text x="330" y="280" style="fill:#232f3e">Notebooks</text>
+  </g>
+  <text x="58" y="322" font-size="12.500" style="fill:#5f6b7a">Add <tspan class="m" font-weight="700" style="fill:#232f3e">FOR JSON PATH</tspan> at the end of the SELECT.</text>
+
+  <path d="M488 200H536" stroke="#545b64" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect x="544" y="66" width="616" height="270" rx="6" fill="#232f3e"/>
+  <text x="562" y="96" font-size="14.500" font-weight="700" style="fill:#ffffff">The result: one JSON text</text>
+  <g class="m" font-size="12.500">
+    <text x="562" y="130" font-weight="700" style="fill:#ffd479">[</text>
+    <text class="s1" x="578" y="168" style="fill:#9ecbff">{"id":88,"product_name":"Contoso Book 14","category":"Notebooks"},</text>
+    <text class="s2" x="578" y="224" style="fill:#ffd479">{"id":12,"product_name":"Fabrikam Air"},</text>
+    <text class="s3" x="578" y="280" style="fill:#b5e8a0">{"id":47,"product_name":"Northwind Pro","category":"Notebooks"}</text>
+    <text x="562" y="312" font-weight="700" style="fill:#ffd479">]</text>
+  </g>
+  <text class="s2" x="900" y="224" font-size="12" font-weight="700" style="fill:#ff9d8a">← NULL: the key is left out</text>
+
+  <g class="s4">
+    <rect x="40" y="356" width="360" height="240" rx="6" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.6"/>
+    <text x="58" y="386" class="m" font-size="13.500" font-weight="700" style="fill:#0f6cbd">, WITHOUT_ARRAY_WRAPPER</text>
+    <text x="58" y="412" font-size="13" style="fill:#232f3e">Removes the <tspan class="m" font-weight="700">[ ]</tspan> at the start and the end.</text>
+    <rect x="58" y="428" width="324" height="84" rx="5" fill="#f4f6f8"/>
+    <text x="70" y="456" class="m" font-size="12" style="fill:#232f3e">{"id":88,…},</text>
+    <text x="70" y="476" class="m" font-size="12" style="fill:#232f3e">{"id":12,…},</text>
+    <text x="70" y="496" class="m" font-size="12" style="fill:#232f3e">{"id":47,…}</text>
+    <text x="58" y="540" font-size="12.500" style="fill:#5f6b7a">Use: one row that must be one object,</text>
+    <text x="58" y="560" font-size="12.500" style="fill:#5f6b7a">not an array with one object.</text>
+
+    <rect x="420" y="356" width="360" height="240" rx="6" fill="#ffffff" stroke="#d9860a" stroke-width="1.6"/>
+    <text x="438" y="386" class="m" font-size="13.500" font-weight="700" style="fill:#7a4f10">, INCLUDE_NULL_VALUES</text>
+    <text x="438" y="412" font-size="13" style="fill:#232f3e">Keeps a column that is NULL.</text>
+    <rect x="438" y="428" width="324" height="84" rx="5" fill="#f4f6f8"/>
+    <text x="450" y="456" class="m" font-size="12" style="fill:#232f3e">{"id":12,</text>
+    <text x="450" y="476" class="m" font-size="12" style="fill:#232f3e"> "product_name":"Fabrikam Air",</text>
+    <text x="450" y="496" class="m" font-size="12" font-weight="700" style="fill:#b3450a"> "category":null}</text>
+    <text x="438" y="540" font-size="12.500" style="fill:#5f6b7a">Use: each object must have the same</text>
+    <text x="438" y="560" font-size="12.500" style="fill:#5f6b7a">keys.</text>
+
+    <rect x="800" y="356" width="360" height="240" rx="6" fill="#ffffff" stroke="#4f8a10" stroke-width="1.6"/>
+    <text x="818" y="386" class="m" font-size="13.500" font-weight="700" style="fill:#35600a">, ROOT('reviews')</text>
+    <text x="818" y="412" font-size="13" style="fill:#232f3e">Puts the array in an object with a name.</text>
+    <rect x="818" y="428" width="324" height="84" rx="5" fill="#f4f6f8"/>
+    <text x="830" y="456" class="m" font-size="12" font-weight="700" style="fill:#35600a">{"reviews":[</text>
+    <text x="830" y="476" class="m" font-size="12" style="fill:#232f3e">   {"id":88,…}, {"id":12,…}, …</text>
+    <text x="830" y="496" class="m" font-size="12" font-weight="700" style="fill:#35600a">]}</text>
+    <text x="818" y="540" font-size="12.500" style="fill:#5f6b7a">Use: the receiver wants a named</text>
+    <text x="818" y="560" font-size="12.500" style="fill:#5f6b7a">top-level key.</text>
+  </g>
+</svg>

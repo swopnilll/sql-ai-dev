@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="The four settings of CHANGE_TRACKING for a full-text index, as what happens after a row changes. An animated dot shows the path for each setting. AUTO, the default: the change is tracked and goes in to the index automatically. MANUAL: the change is tracked but waits, until you run ALTER FULLTEXT INDEX ON the table START UPDATE POPULATION. OFF: the change is not tracked, the index was filled one time when it was made, and you run START FULL POPULATION or START INCREMENTAL POPULATION to update it. OFF, NO POPULATION: the change is not tracked and the index is empty when it is made, so searches find nothing until you populate it.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .d1 { animation: d1 6s infinite linear; } .d2 { animation: d2 6s infinite linear; }
+    @keyframes d1 { 0% { transform: translateX(0); opacity: 1; } 45%, 100% { transform: translateX(640px); opacity: 1; } }
+    @keyframes d2 { 0% { transform: translateX(0); } 25%, 100% { transform: translateX(300px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#545b64"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">CHANGE_TRACKING: a row changes. What does the index do?</text>
+
+  <g font-size="11.500" font-weight="700" letter-spacing=".07em" style="fill:#5f6b7a">
+    <text x="62" y="84">SETTING</text><text x="330" y="84">A ROW CHANGES</text><text x="640" y="84">WAITS?</text><text x="970" y="84">THE INDEX</text>
+  </g>
+
+  <!-- AUTO -->
+  <rect x="40" y="96" width="1120" height="96" rx="6" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.6"/>
+  <text x="62" y="134" class="m" font-size="16" font-weight="700" style="fill:#35600a">AUTO</text>
+  <text x="62" y="158" font-size="12.500" font-weight="700" style="fill:#35600a">the default</text>
+  <rect x="318" y="122" width="150" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+  <text x="393" y="149" font-size="13" text-anchor="middle" style="fill:#232f3e">tracked</text>
+  <path d="M472 144H956" stroke="#545b64" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="714" y="134" font-size="13" text-anchor="middle" style="fill:#232f3e">no: it goes in automatically</text>
+  <rect x="962" y="122" width="176" height="44" rx="5" fill="#4f8a10"/>
+  <text x="1050" y="149" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">up to date</text>
+  <circle class="d1" cx="318" cy="144" r="7" fill="#e8590c" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- MANUAL -->
+  <rect x="40" y="202" width="1120" height="96" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.6"/>
+  <text x="62" y="250" class="m" font-size="16" font-weight="700" style="fill:#7a4f10">MANUAL</text>
+  <rect x="318" y="228" width="150" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+  <text x="393" y="255" font-size="13" text-anchor="middle" style="fill:#232f3e">tracked</text>
+  <path d="M472 250H612" stroke="#545b64" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <rect x="618" y="228" width="200" height="44" rx="5" fill="#ffffff" stroke="#d9860a" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="718" y="255" font-size="13" font-weight="700" text-anchor="middle" style="fill:#7a4f10">yes: until you run</text>
+  <path d="M822 250H956" stroke="#545b64" stroke-width="1.8" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+  <text x="889" y="240" class="m" font-size="11" font-weight="700" text-anchor="middle" style="fill:#232f3e">START UPDATE</text>
+  <text x="889" y="268" class="m" font-size="11" font-weight="700" text-anchor="middle" style="fill:#232f3e">POPULATION</text>
+  <rect x="962" y="228" width="176" height="44" rx="5" fill="#d9860a"/>
+  <text x="1050" y="255" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">old, until the update</text>
+  <circle class="d2" cx="318" cy="250" r="7" fill="#e8590c" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- OFF -->
+  <rect x="40" y="308" width="1120" height="96" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.6"/>
+  <text x="62" y="356" class="m" font-size="16" font-weight="700" style="fill:#232f3e">OFF</text>
+  <rect x="318" y="334" width="150" height="44" rx="5" fill="#ffffff" stroke="#b3392b" stroke-width="1.4"/>
+  <text x="393" y="361" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">NOT tracked</text>
+  <text x="714" y="350" font-size="13" text-anchor="middle" style="fill:#232f3e">Filled one time, at CREATE. After that, you run:</text>
+  <text x="714" y="372" class="m" font-size="12" font-weight="700" text-anchor="middle" style="fill:#232f3e">START FULL POPULATION / START INCREMENTAL POPULATION</text>
+  <rect x="962" y="334" width="176" height="44" rx="5" fill="#7d8998"/>
+  <text x="1050" y="361" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">as it was at CREATE</text>
+
+  <!-- OFF, NO POPULATION -->
+  <rect x="40" y="414" width="1120" height="96" rx="6" fill="#fde8e4" stroke="#b3392b" stroke-width="1.6"/>
+  <text x="62" y="454" class="m" font-size="16" font-weight="700" style="fill:#8a2a1f">OFF,</text>
+  <text x="62" y="476" class="m" font-size="16" font-weight="700" style="fill:#8a2a1f">NO POPULATION</text>
+  <rect x="318" y="440" width="150" height="44" rx="5" fill="#ffffff" stroke="#b3392b" stroke-width="1.4"/>
+  <text x="393" y="467" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">NOT tracked</text>
+  <text x="714" y="456" font-size="13" text-anchor="middle" style="fill:#232f3e">Not filled at CREATE. A search finds nothing,</text>
+  <text x="714" y="478" font-size="13" text-anchor="middle" style="fill:#232f3e">until you start a population.</text>
+  <rect x="962" y="440" width="176" height="44" rx="5" fill="#b3392b"/>
+  <text x="1050" y="467" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">EMPTY</text>
+</svg>

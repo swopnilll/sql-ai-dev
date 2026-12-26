@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="A comparison of two ways to make a model answer from your data, with an animation of what happens when a new row arrives. RAG: the model is not changed, the data is sent in the prompt of each question. To set it up needs queries and a prompt, with no training. A new row is used by the next question, immediately. The cost is a little more for each question because the prompt is longer. Fine-tuning: the model is trained again on your data, so the data is inside the model. To set it up needs hours of training and hundreds of dollars. A new row is not known to the model until you train it again. Use RAG when the data changes, when the answer must come from current rows, and when you must show the source. Fine-tuning is for a change of style or behaviour, not for facts that change.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .go { animation: go 6s infinite linear; } .stop { animation: stop 6s infinite linear; }
+    .ok { animation: ok 6s infinite; } .no { animation: no 6s infinite; }
+    @keyframes go { 0% { transform: translateX(0); } 40%, 100% { transform: translateX(300px); } }
+    @keyframes stop { 0% { transform: translateX(0); } 20%, 100% { transform: translateX(130px); } }
+    @keyframes ok { 0%, 40% { opacity: .2; } 45%, 100% { opacity: 1; } }
+    @keyframes no { 0%, 20% { opacity: .2; } 25%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">Your data in the answer: RAG or fine-tuning</text>
+
+  <rect x="40" y="66" width="550" height="370" rx="6" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.8"/>
+  <text x="62" y="100" font-size="18" font-weight="700" style="fill:#35600a">RAG</text>
+  <text x="62" y="124" font-size="13.500" style="fill:#232f3e">The model is not changed. The data goes in the prompt.</text>
+  <text x="62" y="164" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Set-up:</tspan> queries and a prompt. No training</text>
+  <text x="62" y="192" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Time to start:</tspan> immediately</text>
+  <text x="62" y="220" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Cost:</tspan> a longer prompt for each question</text>
+  <text x="62" y="264" font-size="12" font-weight="700" letter-spacing=".07em" style="fill:#5f6b7a">A NEW ROW ARRIVES IN THE DATABASE</text>
+  <rect x="62" y="278" width="120" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+  <text x="122" y="305" font-size="13" text-anchor="middle" style="fill:#232f3e">new row</text>
+  <path d="M186 300H484" stroke="#545b64" stroke-width="1.8" fill="none"/>
+  <circle class="go" cx="186" cy="300" r="7" fill="#e8590c" stroke="#ffffff" stroke-width="2"/>
+  <g class="ok"><rect x="424" y="278" width="144" height="44" rx="5" fill="#4f8a10"/>
+  <text x="496" y="305" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">in the next answer</text></g>
+  <text x="62" y="362" font-size="13.500" font-weight="700" style="fill:#35600a">Use: data that changes. Answers from current rows.</text>
+  <text x="62" y="388" font-size="13.500" style="fill:#232f3e">You can show which rows the answer came from.</text>
+  <text x="62" y="414" font-size="13.500" style="fill:#232f3e">Your data is not trained in to the model.</text>
+
+  <rect x="610" y="66" width="550" height="370" rx="6" fill="#fde8e4" stroke="#b3392b" stroke-width="1.8"/>
+  <text x="632" y="100" font-size="18" font-weight="700" style="fill:#8a2a1f">Fine-tuning</text>
+  <text x="632" y="124" font-size="13.500" style="fill:#232f3e">The model is trained again. The data is inside the model.</text>
+  <text x="632" y="164" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Set-up:</tspan> prepare training data, train a custom model</text>
+  <text x="632" y="192" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Time to start:</tspan> hours</text>
+  <text x="632" y="220" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Cost:</tspan> hundreds of dollars for each training</text>
+  <text x="632" y="264" font-size="12" font-weight="700" letter-spacing=".07em" style="fill:#5f6b7a">A NEW ROW ARRIVES IN THE DATABASE</text>
+  <rect x="632" y="278" width="120" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+  <text x="692" y="305" font-size="13" text-anchor="middle" style="fill:#232f3e">new row</text>
+  <path d="M756 300H890" stroke="#545b64" stroke-width="1.8" fill="none"/>
+  <circle class="stop" cx="756" cy="300" r="7" fill="#e8590c" stroke="#ffffff" stroke-width="2"/>
+  <g class="no"><rect x="894" y="278" width="244" height="44" rx="5" fill="#b3392b"/>
+  <text x="1016" y="305" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">not known, until you train again</text></g>
+  <text x="632" y="362" font-size="13.500" font-weight="700" style="fill:#8a2a1f">Use: a change of style or behaviour of the model.</text>
+  <text x="632" y="388" font-size="13.500" style="fill:#232f3e">Not for facts that change each day.</text>
+  <text x="632" y="414" font-size="13.500" style="fill:#232f3e">The model can still invent a fact.</text>
+
+  <rect x="40" y="456" width="1120" height="60" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="600" y="492" font-size="14.500" font-weight="700" text-anchor="middle" style="fill:#232f3e">"Answers from the latest data, with no training" in a question = RAG.</text>
+</svg>

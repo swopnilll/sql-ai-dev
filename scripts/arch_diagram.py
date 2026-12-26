@@ -491,7 +491,530 @@ def search_enn_ann():
     print('wrote search-8-enn-ann.svg', len(path) - 1, 'hops', len(seen), 'measured of', n)
 
 
+def search_three_searches():
+    # Animation: the same question in three types of search.
+    rows = ['Gym shoes, black, size 42', 'Indoor training sneaker', 'Cleaner for gym shoes',
+            'Running shoe X-200', 'Yoga mat', 'Coffee machine']
+    cols = [
+        ('Full-text search', 'the WORDS', '#0f6cbd', '#f1f7fd', {0: 'has "gym shoes"', 2: 'has "gym shoes"'}, 40),
+        ('Vector search', 'the MEANING', '#8c4fff', '#f7f3ff', {0: 'near', 1: 'near', 3: 'near'}, 420),
+        ('Hybrid search', 'the two, as one list', '#4f8a10', '#eef7e9', {0: 'in the two lists', 1: 'meaning', 2: 'words', 3: 'meaning'}, 800),
+    ]
+    T, css, body, k = 12, [], [], 0
+    for ci, (title, sub, stroke, fill, found, x) in enumerate(cols):
+        body.append(f'<rect x="{x}" y="118" width="360" height="356" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
+                    f'<text x="{x + 20}" y="150" font-size="17" font-weight="700" fill="{stroke}">{title}</text>'
+                    f'<text x="{x + 340}" y="150" font-size="12.5" font-weight="700" text-anchor="end" fill="#5f6b7a">looks at {sub}</text>')
+        for ri, name in enumerate(rows):
+            y = 168 + ri * 49
+            body.append(f'<rect x="{x + 14}" y="{y}" width="332" height="42" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>')
+            if ri in found:
+                at = 6 + ci * 26 + list(found).index(ri) * 5
+                css.append(f'.f{k}{{animation:f{k} {T}s infinite}}@keyframes f{k}{{0%,{at}%{{opacity:0}}{at + 1}%,100%{{opacity:1}}}}')
+                body.append(f'<g class="f{k}"><rect x="{x + 14}" y="{y}" width="332" height="42" rx="5" fill="#ffffff" stroke="{stroke}" stroke-width="2.4"/>'
+                            f'<text x="{x + 334}" y="{y + 26}" font-size="11.5" font-weight="700" text-anchor="end" fill="{stroke}">{found[ri]}</text></g>')
+                k += 1
+                body.append(f'<text x="{x + 28}" y="{y + 26}" font-size="13.5" font-weight="700" fill="#232f3e">{name}</text>')
+            else:
+                body.append(f'<text x="{x + 28}" y="{y + 26}" font-size="13.5" fill="#9aa5b1">{name}</text>')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="An animation of one question, gym shoes, in three types of search on the same six products. Full-text search looks at the words. It finds Gym shoes black size 42 and Cleaner for gym shoes, because the two have the words gym shoes. It does not find Indoor training sneaker. Vector search looks at the meaning. It finds Gym shoes black size 42, Indoor training sneaker and Running shoe X-200. It does not find the cleaner. Hybrid search does the two and joins them in one list: Gym shoes black size 42 is first because it is in the two lists, then the sneaker, the cleaner and the running shoe. For a product code such as GS-4420, full-text search finds the exact code and vector search does not.">
+<style>text{{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}}.m{{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}}{"".join(css)}@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}</style>
+<rect width="1200" height="580" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#232f3e">One question, three types of search</text>
+<rect x="470" y="62" width="260" height="40" rx="20" fill="#e8590c"/>
+<text x="600" y="88" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">the question: "gym shoes"</text>
+{"".join(body)}
+<rect x="40" y="494" width="1120" height="62" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+<text x="600" y="520" font-size="14" font-weight="700" text-anchor="middle" fill="#232f3e">A different question: the product code "GS-4420"</text>
+<text x="600" y="543" font-size="13" text-anchor="middle" fill="#5f6b7a">Full-text search finds the exact code. Vector search does not: a code has no meaning to compare.</text>
+</svg>
+'''
+    (ROOT / 'content/14-intelligent-search/search-9-three-searches.svg').write_text(svg)
+    print('wrote search-9-three-searches.svg')
+
+
+def search_fulltext_parts():
+    d = Diagram(1200, 600, 'Full-text search: a catalog, an index, and a key', (
+        'An animated picture of the parts of full-text search inside a SQL database. '
+        'Step 1: a full-text catalog is the container. Step 2: a full-text index is in the catalog. It is made on the text column review of the table Reviews, and there is one full-text index for each table. '
+        'Step 3: a word breaker and a stemmer for the language of the column divide the text in to words, and the index stores for each word the rows that have it, for example keyboard in rows 1, 7 and 42. '
+        'Step 4: the key index, the unique single-column index PK_Reviews, tells the full-text index which row each word comes from. Change tracking keeps the index up to date when the rows change.'))
+    d.group('server', 40, 66, 1120, 330, 'SQL database', icon='sql-database')
+    d.chip(170, 200, 'dbo.Reviews\nreview (text)', w=190)
+    d.chip(440, 200, 'word breaker\n+ stemmer', w=170, tone='warn')
+    d.group('box', 640, 112, 490, 250, 'Full-text catalog', 'the container', icon=None)
+    d.chip(885, 212, 'FULL-TEXT INDEX\nkeyboard → 1, 7, 42\nslow → 1, 19', w=250, tone='ok')
+    d.chip(170, 330, 'PK_Reviews\nthe KEY INDEX', w=190)
+    flow = [
+        [(266, 200), (353, 200)],
+        [(526, 200), (758, 200)],
+        [(266, 330), (885, 330), (885, 248)],
+    ]
+    for pts in flow:
+        d.edge(pts)
+    d.edge_label(440, 252, 'LANGUAGE 1033')
+    d.edge_label(520, 316, 'which row?')
+    d.badge(1104, 136, 1)
+    d.badge(885, 166, 2)
+    d.badge(440, 162, 3)
+    d.badge(360, 330, 4)
+    d.packets(flow, slot=1.6)
+    d.steps(56, 430, [
+        ('CREATE FULLTEXT CATALOG', 'The container for full-text indexes. AS DEFAULT makes it the default catalog.'),
+        ('CREATE FULLTEXT INDEX ON table (columns)', 'A maximum of ONE full-text index for each table.'),
+        ('LANGUAGE', 'Selects the word breaker (word borders) and the stemmer (swim, swims, swam).'),
+        ('KEY INDEX', 'A unique, single-column, NOT NULL index. Usually the primary key. Integer is best.'),
+    ], 1088)
+    d.write('content/14-intelligent-search/search-10-fulltext-parts.svg')
+
+
+def search_rrf():
+    # Animation: two ranked lists become one list with reciprocal rank fusion.
+    col = {59: ('#4f8a10', '#eef7e9'), 60: ('#0f6cbd', '#f1f7fd'), 12: ('#d9860a', '#fff8e6'), 31: ('#8c4fff', '#f7f3ff')}
+    left = [(1, 12), (3, 59), (11, 60)]
+    mid = [(1, 60), (2, 31), (3, 59)]
+    res = [(59, '1/63 + 1/63', '0.0317'), (60, '1/71 + 1/61', '0.0305'), (12, '1/61 + 0', '0.0164'), (31, '0 + 1/62', '0.0161')]
+    T, css, b = 12, [], []
+    for i in range(4):
+        at = 8 + i * 20
+        css.append(f'.s{i}{{animation:s{i} {T}s infinite}}@keyframes s{i}{{0%,{at}%{{opacity:0}}{at + 1}%,100%{{opacity:1}}}}')
+    step = {rid: i for i, (rid, _, _) in enumerate(res)}
+
+    def lst(x, title, sub, rows):
+        b.append(f'<rect x="{x}" y="66" width="310" height="330" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>'
+                 f'<text x="{x + 18}" y="96" font-size="15.5" font-weight="700" fill="#232f3e">{title}</text>'
+                 f'<text x="{x + 18}" y="116" font-size="12" fill="#5f6b7a">{sub}</text>'
+                 f'<text x="{x + 30}" y="142" font-size="11" font-weight="700" letter-spacing=".07em" fill="#5f6b7a">RANK</text>'
+                 f'<text x="{x + 120}" y="142" font-size="11" font-weight="700" letter-spacing=".07em" fill="#5f6b7a">ROW</text>')
+        for k, (rank, rid) in enumerate(rows):
+            y = 152 + k * 56
+            st, fl = col[rid]
+            b.append(f'<rect x="{x + 14}" y="{y}" width="282" height="46" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>'
+                     f'<rect class="s{step[rid]}" x="{x + 14}" y="{y}" width="282" height="46" rx="5" fill="{fl}" stroke="{st}" stroke-width="2.4"/>'
+                     f'<text x="{x + 44}" y="{y + 29}" class="m" font-size="15" font-weight="700" text-anchor="middle" fill="#232f3e">{rank}</text>'
+                     f'<text x="{x + 120}" y="{y + 29}" class="m" font-size="15" font-weight="700" fill="#232f3e">id {rid}</text>')
+        b.append(f'<text x="{x + 155}" y="356" font-size="12.5" text-anchor="middle" fill="#5f6b7a">… the top 15 rows</text>')
+
+    lst(40, 'Full-text search', 'FREETEXTTABLE · rank by [RANK] DESC', left)
+    lst(370, 'Vector search', 'VECTOR_SEARCH · rank by distance', mid)
+    b.append('<text x="705" y="236" font-size="30" font-weight="700" text-anchor="middle" fill="#545b64">→</text>'
+             '<rect x="730" y="66" width="430" height="330" rx="6" fill="#ffffff" stroke="#232f3e" stroke-width="1.8"/>'
+             '<text x="748" y="96" font-size="15.5" font-weight="700" fill="#232f3e">Fused: one list</text>'
+             '<text x="748" y="116" font-size="12" fill="#5f6b7a">FULL OUTER JOIN on id · ORDER BY score DESC</text>'
+             '<text x="760" y="142" font-size="11" font-weight="700" letter-spacing=".07em" fill="#5f6b7a">ROW</text>'
+             '<text x="850" y="142" font-size="11" font-weight="700" letter-spacing=".07em" fill="#5f6b7a">FULL-TEXT + VECTOR</text>'
+             '<text x="1080" y="142" font-size="11" font-weight="700" letter-spacing=".07em" fill="#5f6b7a">SCORE</text>')
+    for k, (rid, calc, score) in enumerate(res):
+        y = 152 + k * 56
+        st, fl = col[rid]
+        b.append(f'<g class="s{k}"><rect x="744" y="{y}" width="402" height="46" rx="5" fill="{fl}" stroke="{st}" stroke-width="2.4"/>'
+                 f'<text x="760" y="{y + 29}" class="m" font-size="15" font-weight="700" fill="#232f3e">id {rid}</text>'
+                 f'<text x="850" y="{y + 29}" class="m" font-size="14" fill="#232f3e">{calc}</text>'
+                 f'<text x="1080" y="{y + 29}" class="m" font-size="15" font-weight="700" fill="#232f3e">{score}</text></g>')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="An animation of reciprocal rank fusion. The full-text search gives a ranked list: id 12 is rank 1, id 59 is rank 3, id 60 is rank 11. The vector search gives a second ranked list: id 60 is rank 1, id 31 is rank 2, id 59 is rank 3. For each row, each list gives 1 divided by 60 plus the rank, and the two are added. id 59: 1 over 63 plus 1 over 63 is 0.0317. id 60: 1 over 71 plus 1 over 61 is 0.0305. id 12 is only in the full-text list: 1 over 61 plus 0 is 0.0164. id 31 is only in the vector list: 0 plus 1 over 62 is 0.0161. The fused list is sorted by the score from high to low. A row that is in the two lists wins over a row that is first in only one list.">
+<style>text{{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}}.m{{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}}{"".join(css)}@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}</style>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#232f3e">Reciprocal rank fusion: two ranked lists become one</text>
+{"".join(b)}
+<rect x="40" y="416" width="1120" height="120" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.6"/>
+<text x="62" y="450" font-size="15" fill="#232f3e"><tspan font-weight="700">score</tspan> = <tspan class="m" font-weight="700">1 / (60 + rank in full-text)</tspan> + <tspan class="m" font-weight="700">1 / (60 + rank in vector)</tspan></text>
+<text x="62" y="482" font-size="13.5" fill="#232f3e"><tspan font-weight="700">60</tspan> is the usual constant. <tspan font-weight="700">Not in a list</tspan> = 0 from that list (COALESCE). <tspan font-weight="700">Higher score = better.</tspan></text>
+<text x="62" y="512" font-size="13.5" fill="#232f3e">It uses only the RANKS, not the full-text RANK value or the vector distance. Those two have different scales and cannot be added.</text>
+</svg>
+'''
+    (ROOT / 'content/14-intelligent-search/search-13-rrf.svg').write_text(svg)
+    print('wrote search-13-rrf.svg')
+
+
+def rag_flow():
+    d = Diagram(1200, 600, 'RAG: retrieve, augment, generate', (
+        'An animated picture of retrieval-augmented generation. A user asks: a good laptop for work? '
+        'Step 1, retrieve: a stored procedure in the SQL database searches the table Reviews and gets the rows that are relevant to the question. '
+        'Step 2, augment: it builds a prompt that has instructions, those rows as context, and the question. '
+        'Step 3, generate: it sends the prompt to a chat model in the Foundry resource, and the model writes an answer from the rows. '
+        'Step 4, convert: the response is JSON, and the procedure takes the answer text from it and returns it to the user.'))
+    d.node(90, 210, 'users', 'User', '"a good laptop\nfor work?"')
+    d.group('server', 200, 80, 600, 320, 'SQL database', 'one stored procedure', icon='sql-database')
+    d.chip(340, 170, 'RETRIEVE\nsearch the rows', w=190, tone='ok')
+    d.chip(640, 170, 'AUGMENT\nbuild the prompt', w=190, tone='warn')
+    d.chip(340, 320, 'dbo.Reviews\ntext + vectors', w=190)
+    d.chip(640, 320, 'CONVERT\nJSON → answer text', w=200)
+    d.group('ai', 880, 80, 280, 320, 'Foundry resource', icon='foundry')
+    d.node(1020, 170, 'azure-openai', 'chat model', 'GENERATE')
+    flow = [
+        [(126, 210), (160, 210), (160, 170), (243, 170)],
+        [(340, 197), (340, 293)],
+        [(437, 170), (543, 170)],
+        [(737, 162), (986, 162)],
+        [(986, 184), (850, 184), (850, 320), (742, 320)],
+        [(640, 347), (640, 380), (90, 380), (90, 306)],
+    ]
+    for pts in flow:
+        d.edge(pts)
+    d.badge(340, 132, 1)
+    d.badge(640, 132, 2)
+    d.badge(850, 250, 3)
+    d.badge(640, 282, 4)
+    d.packets(flow, slot=1.2)
+    d.steps(56, 436, [
+        ('Retrieve.', 'Search YOUR data for the rows that are relevant to the question (vector, full-text or hybrid).'),
+        ('Augment.', 'Build a prompt: instructions + the rows as context + the question.'),
+        ('Generate.', 'A CHAT model writes the answer from the rows. An embedding model cannot.'),
+        ('Convert.', 'The response is JSON. Take the answer text from it.'),
+    ], 1088)
+    d.write('content/15-rag/rag-1-flow.svg')
+
+
+def rag_invoke():
+    d = Diagram(1200, 600, 'sp_invoke_external_rest_endpoint: send the prompt, get the response', (
+        'An animated picture of the call to the chat model. Inside the SQL database: step 1, the payload, a JSON text with the messages, goes to the stored procedure sp_invoke_external_rest_endpoint. '
+        'Step 2, the database scoped credential says how to sign in, and its name must be the start of the URL. '
+        'Step 3, the procedure sends a POST request to the URL of the chat model deployment in the Foundry resource, which ends with chat/completions. '
+        'Step 4, the model sends its answer back, and the procedure puts it in the output parameter response as JSON, with the HTTP status and the result.'))
+    d.group('server', 40, 80, 760, 320, 'SQL database', icon='sql-database')
+    d.chip(200, 170, '@payload\nmessages: system + user', w=230)
+    d.chip(520, 170, 'sp_invoke_external_\nrest_endpoint', w=230, tone='ok')
+    d.chip(520, 320, 'DATABASE SCOPED\nCREDENTIAL', w=190)
+    d.chip(200, 320, '@response\nJSON', w=150, tone='warn')
+    d.group('ai', 880, 80, 280, 320, 'Foundry resource', icon='foundry')
+    d.node(1020, 170, 'azure-openai', 'chat model deployment', '…/chat/completions')
+    flow = [
+        [(316, 170), (403, 170)],
+        [(520, 293), (520, 198)],
+        [(637, 160), (986, 160)],
+        [(986, 182), (638, 182)],
+        [(450, 197), (450, 250), (200, 250), (200, 293)],
+    ]
+    for pts in flow:
+        d.edge(pts)
+    d.edge_label(810, 144, '@method = POST')
+    d.badge(200, 132, 1)
+    d.badge(640, 320, 2)
+    d.badge(720, 160, 3)
+    d.badge(104, 320, 4)
+    d.packets(flow, slot=1.3)
+    d.steps(56, 436, [
+        ('@payload', 'The body of the request, as JSON: the messages for the model.'),
+        ('@credential', 'The database scoped credential. Its name must be the START of @url.'),
+        ('@url and @method', 'The URL of the chat deployment, and POST to send a prompt.'),
+        ('@response OUTPUT', 'A JSON text: the HTTP status, the headers, and the result of the model.'),
+    ], 1088)
+    d.write('content/15-rag/rag-4-invoke.svg')
+
+
+def change_cdc_flow():
+    d = Diagram(1200, 630, 'Change data capture: from a changed row to a new embedding', (
+        'An animated picture of change data capture inside a SQL database, used to keep embeddings up to date. '
+        'Step 1: a row of the table Products changes with a normal INSERT, UPDATE or DELETE, and the change is written in the transaction log. '
+        'Step 2: the CDC capture process reads the transaction log after the commit, so it is asynchronous. '
+        'Step 3: it writes each change in the change table cdc.dbo_Products_CT, with the operation and the column values. '
+        'Step 4: a job reads the changes between two log sequence numbers with the function cdc.fn_cdc_get_all_changes_dbo_Products. '
+        'Step 5: for each product with a changed description, the job sets the embedding to NULL, and the procedure that fills empty embeddings makes it again.'))
+    d.group('server', 40, 80, 1120, 320, 'SQL database', 'CDC is enabled for the database and for the table', icon='sql-database')
+    d.chip(180, 170, 'dbo.Products\nthe description changes', w=230)
+    d.chip(460, 170, 'transaction\nlog', w=140)
+    d.chip(700, 170, 'CDC capture\nreads the log', w=170, tone='warn')
+    d.chip(1000, 170, 'cdc.dbo_Products_CT\nthe change table', w=230, tone='ok')
+    d.chip(1000, 320, 'fn_cdc_get_all_changes_\ndbo_Products', w=250)
+    d.chip(600, 320, 'a job\nSET embedding = NULL', w=220)
+    d.chip(200, 320, 'procedure that fills\nempty embeddings', w=230)
+    flow = [
+        [(296, 170), (388, 170)],
+        [(531, 170), (613, 170)],
+        [(786, 170), (883, 170)],
+        [(1000, 197), (1000, 293)],
+        [(874, 320), (712, 320)],
+        [(489, 320), (317, 320)],
+        [(190, 293), (190, 198)],
+    ]
+    for pts in flow:
+        d.edge(pts)
+    d.badge(180, 132, 1)
+    d.badge(700, 132, 2)
+    d.badge(1000, 132, 3)
+    d.badge(790, 320, 4)
+    d.badge(400, 320, 5)
+    d.packets(flow, slot=1.1)
+    d.steps(56, 436, [
+        ('A row changes.', 'A normal INSERT, UPDATE or DELETE. The application does nothing special.'),
+        ('CDC reads the transaction log.', 'After the commit: it is asynchronous, with a small delay.'),
+        ('The change table.', 'One for each tracked table: the operation, and the values of the columns.'),
+        ('Read the changes.', 'With the CDC function, between two log sequence numbers (LSN).'),
+        ('React.', 'The text changed, so the embedding is stale: set it to NULL and make it again.'),
+    ], 1088)
+    d.write('content/12-azure-integration/chg-1-cdc-flow.svg')
+
+
+def change_cdc_operations():
+    T = 12
+    css = ''.join(f'.s{i}{{animation:s{i} {T}s infinite}}@keyframes s{i}{{0%,{8 + i * 26}%{{opacity:0}}{9 + i * 26}%,100%{{opacity:1}}}}' for i in range(3))
+    stm = [('INSERT', "product 9, 'Trail Shoe'", '#4f8a10', '#eef7e9'),
+           ('UPDATE', "Name = 'Trail Shoe GTX'", '#0f6cbd', '#f1f7fd'),
+           ('DELETE', 'product 9', '#b3392b', '#fde8e4')]
+    rows = [(0, '2', 'insert', '9', 'Trail Shoe'), (1, '3', 'update: OLD values', '9', 'Trail Shoe'),
+            (1, '4', 'update: NEW values', '9', 'Trail Shoe GTX'), (2, '1', 'delete', '9', 'Trail Shoe GTX')]
+    b = []
+    for i, (kw, rest, st, fl) in enumerate(stm):
+        y = 132 + i * 84
+        b.append(f'<g class="s{i}"><rect x="56" y="{y}" width="330" height="64" rx="6" fill="{fl}" stroke="{st}" stroke-width="2"/>'
+                 f'<text x="74" y="{y + 28}" class="m" font-size="15" font-weight="700" fill="{st}">{kw}</text>'
+                 f'<text x="74" y="{y + 50}" class="m" font-size="12.5" fill="#232f3e">{rest}</text></g>')
+    for k, (step, op, meaning, pid, name) in enumerate(rows):
+        y = 150 + k * 56
+        st, fl = stm[step][2], stm[step][3]
+        b.append(f'<g class="s{step}"><rect x="470" y="{y}" width="670" height="46" rx="5" fill="{fl}" stroke="{st}" stroke-width="2"/>'
+                 f'<text x="520" y="{y + 30}" class="m" font-size="17" font-weight="700" text-anchor="middle" fill="#232f3e">{op}</text>'
+                 f'<text x="590" y="{y + 29}" font-size="13.5" font-weight="700" fill="{st}">{meaning}</text>'
+                 f'<text x="830" y="{y + 29}" class="m" font-size="14" fill="#232f3e">{pid}</text>'
+                 f'<text x="910" y="{y + 29}" class="m" font-size="14" fill="#232f3e">{name}</text></g>')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="An animation of three statements and the rows that change data capture writes in the change table. An INSERT of product 9 with the name Trail Shoe gives one row with operation 2, insert. An UPDATE of the name to Trail Shoe GTX gives two rows: operation 3 with the old values, and operation 4 with the new values. A DELETE of product 9 gives one row with operation 1, delete, with the values that the row had. The column for the operation is named __$operation. An update that changes the primary key is stored as a delete, operation 1, and an insert, operation 2.">
+<style>text{{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}}.m{{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}}{css}@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}</style>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#232f3e">What CDC writes in the change table</text>
+<rect x="40" y="66" width="362" height="340" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+<text x="58" y="96" font-size="14.5" font-weight="700" fill="#232f3e">A statement on <tspan class="m">dbo.Products</tspan></text>
+<text x="424" y="246" font-size="28" font-weight="700" fill="#545b64">→</text>
+<rect x="454" y="66" width="706" height="340" rx="6" fill="#ffffff" stroke="#232f3e" stroke-width="1.6"/>
+<text x="472" y="96" font-size="14.5" font-weight="700" fill="#232f3e">Rows in <tspan class="m">cdc.dbo_Products_CT</tspan></text>
+<g font-size="11" font-weight="700" letter-spacing=".06em" fill="#5f6b7a">
+<text x="520" y="130" class="m" text-anchor="middle">__$operation</text><text x="590" y="130">MEANING</text><text x="830" y="130">ProductID</text><text x="910" y="130">Name</text></g>
+{"".join(b)}
+<rect x="40" y="426" width="1120" height="110" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.6"/>
+<text x="62" y="458" font-size="14.5" fill="#232f3e"><tspan class="m" font-weight="700">1</tspan> = delete   <tspan class="m" font-weight="700" dx="14">2</tspan> = insert   <tspan class="m" font-weight="700" dx="14">3</tspan> = update, old values   <tspan class="m" font-weight="700" dx="14">4</tspan> = update, new values</text>
+<text x="62" y="488" font-size="13.5" fill="#232f3e">Insert: <tspan font-weight="700">1 row</tspan>. Delete: <tspan font-weight="700">1 row</tspan>. Update: <tspan font-weight="700">2 rows</tspan> (old and new).</text>
+<text x="62" y="516" font-size="13.5" fill="#232f3e">An update that changes the <tspan font-weight="700">primary key</tspan> is stored as a delete (1) + an insert (2).</text>
+</svg>
+'''
+    (ROOT / 'content/12-azure-integration/chg-2-cdc-operations.svg').write_text(svg)
+    print('wrote chg-2-cdc-operations.svg')
+
+
+def change_ct_flow():
+    d = Diagram(1200, 630, 'Change tracking: which keys changed since my last version?', (
+        'An animated picture of change tracking inside a SQL database. '
+        'Step 1: a row of the table Products changes. '
+        'Step 2: change tracking records the primary key of the row and a version number, in the same transaction, so it is synchronous. It does not store the values. '
+        'Step 3: a job asks CHANGETABLE with CHANGES for the table and the last version that it processed, and gets the keys that changed after that version. '
+        'Step 4: the job joins those keys to the table Products to get the current values, and sets the embedding of those rows to NULL. '
+        'Step 5: the job saves CHANGE_TRACKING_CURRENT_VERSION as the start for the next run.'))
+    d.group('server', 40, 80, 1120, 320, 'SQL database', 'change tracking is on for the database and for the table', icon='sql-database')
+    d.chip(180, 170, 'dbo.Products\na row changes', w=210)
+    d.chip(470, 170, 'change tracking\nkey + version', w=190, tone='ok')
+    d.chip(800, 170, 'CHANGETABLE(CHANGES\ndbo.Products, @last)', w=250)
+    d.chip(800, 320, 'JOIN dbo.Products\nfor the current values', w=250)
+    d.chip(470, 320, 'SET embedding = NULL', w=220)
+    d.chip(180, 320, 'save the\nCURRENT_VERSION', w=190, tone='warn')
+    flow = [
+        [(286, 170), (373, 170)],
+        [(566, 170), (673, 170)],
+        [(800, 197), (800, 293)],
+        [(674, 320), (582, 320)],
+        [(359, 320), (277, 320)],
+    ]
+    for pts in flow:
+        d.edge(pts)
+    d.badge(180, 132, 1)
+    d.badge(470, 132, 2)
+    d.badge(800, 132, 3)
+    d.badge(950, 320, 4)
+    d.badge(180, 282, 5)
+    d.packets(flow, slot=1.3)
+    d.steps(56, 436, [
+        ('A row changes.', 'A normal INSERT, UPDATE or DELETE.'),
+        ('Change tracking records it.', 'Only the PRIMARY KEY and a version number. In the same transaction: synchronous.'),
+        ('Ask for the changes.', 'CHANGETABLE(CHANGES table, last version) gives the keys that changed after that version.'),
+        ('Get the values.', 'Change tracking has no values. Join the keys to the table for the current row.'),
+        ('Save the version.', 'CHANGE_TRACKING_CURRENT_VERSION() is the start of the next run. Type: bigint.'),
+    ], 1088)
+    d.write('content/12-azure-integration/chg-3-ct-flow.svg')
+
+
+def change_cdc_vs_ct():
+    T = 12
+    ats = [8, 34, 60]
+    css = ''.join(f'.s{i}{{animation:s{i} {T}s infinite}}@keyframes s{i}{{0%,{a}%{{opacity:0}}{a + 1}%,100%{{opacity:1}}}}' for i, a in enumerate(ats))
+    css += (f'.v0{{opacity:0;animation:v0 {T}s infinite}}@keyframes v0{{0%,{ats[0]}%{{opacity:0}}{ats[0] + 1}%,{ats[1]}%{{opacity:1}}{ats[1] + 1}%,100%{{opacity:0}}}}'
+            f'.v1{{opacity:0;animation:v1 {T}s infinite}}@keyframes v1{{0%,{ats[1]}%{{opacity:0}}{ats[1] + 1}%,{ats[2]}%{{opacity:1}}{ats[2] + 1}%,100%{{opacity:0}}}}'
+            f'.v2{{animation:s2 {T}s infinite}}')
+    stm = [('INSERT product 9', '#4f8a10', '#eef7e9'), ("UPDATE Name = '… GTX'", '#0f6cbd', '#f1f7fd'), ("UPDATE Name = '… GTX 2'", '#8c4fff', '#f7f3ff')]
+    cdc = [(0, '2', 'Trail Shoe'), (1, '3', 'Trail Shoe'), (1, '4', 'Trail Shoe GTX'), (2, '3', 'Trail Shoe GTX'), (2, '4', 'Trail Shoe GTX 2')]
+    b = []
+    for i, (txt, st, fl) in enumerate(stm):
+        x = 40 + i * 380
+        b.append(f'<g class="s{i}"><rect x="{x}" y="66" width="360" height="42" rx="21" fill="{fl}" stroke="{st}" stroke-width="2"/>'
+                 f'<text x="{x + 180}" y="92" class="m" font-size="13.5" font-weight="700" text-anchor="middle" fill="{st}">{i + 1}. {txt}</text></g>')
+    for k, (step, op, name) in enumerate(cdc):
+        y = 204 + k * 42
+        st, fl = stm[step][1], stm[step][2]
+        b.append(f'<g class="s{step}"><rect x="58" y="{y}" width="494" height="36" rx="5" fill="{fl}" stroke="{st}" stroke-width="1.8"/>'
+                 f'<text x="110" y="{y + 24}" class="m" font-size="15" font-weight="700" text-anchor="middle" fill="#232f3e">{op}</text>'
+                 f'<text x="200" y="{y + 24}" class="m" font-size="13.5" fill="#232f3e">9</text>'
+                 f'<text x="290" y="{y + 24}" class="m" font-size="13.5" fill="#232f3e">{name}</text></g>')
+    vers = ''.join(f'<text class="v{i}" x="1010" y="228" class2="m" font-family="ui-monospace,Menlo,monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#232f3e">{i + 1}</text>' for i in range(3))
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="An animation that compares change data capture and change tracking for the same three statements on one row: an insert of product 9, an update of its name, and a second update of its name. Change data capture, on the left, stores each change with the values: one row for the insert, two rows for the first update with the old and the new name, and two rows for the second update. Five rows in total, the full history. Change tracking, on the right, keeps one row for the key 9. The operation stays I for insert, because for a reader that starts at version 0 the net result is a new row. Only the version number changes, from 1 to 2 to 3. It has no names and no history. Change data capture gives what changed, with the old and new values. Change tracking gives only which rows changed, and it is lighter.">
+<style>text{{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}}.m{{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}}{css}@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}</style>
+<rect width="1200" height="600" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#232f3e">The same three changes, in CDC and in change tracking</text>
+{"".join(b[:3])}
+<rect x="40" y="126" width="530" height="340" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+<text x="58" y="156" font-size="16" font-weight="700" fill="#232f3e">Change data capture (CDC)</text>
+<g font-size="11" font-weight="700" letter-spacing=".06em" fill="#5f6b7a"><text x="110" y="190" text-anchor="middle">OPERATION</text><text x="200" y="190">KEY</text><text x="290" y="190">NAME (THE VALUES)</text></g>
+{"".join(b[3:])}
+<text x="58" y="444" font-size="13.5" font-weight="700" fill="#232f3e">5 rows: each step, with the old and the new values.</text>
+<rect x="630" y="126" width="530" height="340" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+<text x="648" y="156" font-size="16" font-weight="700" fill="#232f3e">Change tracking (CT)</text>
+<g font-size="11" font-weight="700" letter-spacing=".06em" fill="#5f6b7a"><text x="700" y="190" text-anchor="middle">KEY</text><text x="850" y="190" text-anchor="middle">OPERATION</text><text x="1010" y="190" text-anchor="middle">VERSION</text></g>
+<g class="s0"><rect x="648" y="204" width="494" height="36" rx="5" fill="#fff8e6" stroke="#d9860a" stroke-width="1.8"/>
+<text x="700" y="228" class="m" font-size="15" font-weight="700" text-anchor="middle" fill="#232f3e">9</text>
+<text x="850" y="228" class="m" font-size="15" font-weight="700" text-anchor="middle" fill="#232f3e">I</text></g>
+{vers}
+<text x="648" y="276" font-size="13" fill="#5f6b7a">Only the version moves: 1 → 2 → 3. Insert + updates = still "I":</text>
+<text x="648" y="296" font-size="13" fill="#5f6b7a">for a reader that starts at version 0, the net result is a new row.</text>
+<text x="648" y="444" font-size="13.5" font-weight="700" fill="#232f3e">1 row: the key changed. No values, no history.</text>
+<rect x="40" y="486" width="1120" height="90" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.6"/>
+<text x="62" y="518" font-size="14.5" fill="#232f3e"><tspan font-weight="700">CDC:</tspan> WHAT changed, with the old and new data. Reads the log (asynchronous). Heavier.</text>
+<text x="62" y="550" font-size="14.5" fill="#232f3e"><tspan font-weight="700">Change tracking:</tspan> only WHICH rows changed. In the transaction (synchronous). Lightweight.</text>
+</svg>
+'''
+    svg = svg.replace(' class2="m"', '')
+    (ROOT / 'content/12-azure-integration/chg-4-cdc-vs-ct.svg').write_text(svg)
+    print('wrote chg-4-cdc-vs-ct.svg')
+
+
+def change_ces_flow():
+    d = Diagram(1200, 620, 'Change event streaming: the database pushes each change out', (
+        'An animated picture of change event streaming. Inside the SQL database, which uses the full recovery model, a row of the table Products changes. '
+        'Step 1: the table is in an event stream group, and each insert, update and delete becomes an event in the CloudEvents format, as JSON or Avro. '
+        'Step 2: the database pushes the event to an event hub in an Azure Event Hubs namespace, in near real time. '
+        'Step 3: the event hub, a high throughput streaming service outside the database, keeps the stream. '
+        'Step 4: many consumers read the same stream with no load on the database: a function app that makes the embedding again, real-time analytics, and other systems that synchronize or audit.'))
+    d.group('server', 40, 80, 430, 340, 'SQL database', 'full recovery model', icon='sql-database')
+    d.chip(255, 170, 'dbo.Products\nINSERT · UPDATE · DELETE', w=250)
+    d.chip(255, 330, 'event stream group\nCloudEvents: JSON / Avro', w=260, tone='ok')
+    d.group('outside', 530, 80, 230, 340, 'Event Hubs namespace')
+    d.node(645, 220, 'event-hubs', 'Event hub', 'a stream of events')
+    d.group('outside', 820, 80, 340, 340, 'Consumers', 'many can read')
+    d.node(990, 150, 'function-app', 'Function app', 'makes the embedding again', size=44)
+    d.node(990, 250, 'monitor', 'Real-time analytics', size=44)
+    d.node(990, 340, 'logic-app', 'Other systems', 'synchronize · audit', size=44)
+    flow = [
+        [(255, 197), (255, 303)],
+        [(386, 330), (500, 330), (500, 220), (611, 220)],
+        [(679, 208), (800, 208), (800, 150), (962, 150)],
+        [(679, 222), (840, 222), (840, 250), (962, 250)],
+        [(679, 236), (800, 236), (800, 340), (962, 340)],
+    ]
+    for pts in flow:
+        d.edge(pts)
+    d.badge(255, 250, 1)
+    d.badge(500, 275, 2)
+    d.badge(645, 172, 3)
+    d.badge(900, 150, 4)
+    d.packets(flow, slot=1.2)
+    d.steps(56, 456, [
+        ('A change becomes an event.', 'With the schema, the old values and the new values. Not DDL, and not changes from before it was enabled.'),
+        ('Push.', 'The database sends it to Azure Event Hubs, in near real time. No job reads a table.'),
+        ('The event hub.', 'A high throughput streaming service, outside the database.'),
+        ('Consumers.', 'Many readers use the same stream. They put no load on the database (decoupled).'),
+    ], 1088)
+    d.write('content/12-azure-integration/chg-5-ces-flow.svg')
+
+
+def change_functions_logic():
+    d = Diagram(1200, 620, 'React outside the database: a function or a logic app', (
+        'An animated picture of two Azure services that run an action when a table changes. '
+        'Lane 1: the table Products has change tracking enabled. An Azure Function with a SQL trigger binding uses change tracking to see the changes, and runs your code. '
+        'The code can do any action, for example call a model and make an embedding. It is written in C sharp, Java, JavaScript, PowerShell or Python. '
+        'Lane 2: the table Products has a rowversion column. A logic app with the SQL Server connector polls the table on an interval, '
+        'sees a modified row because the rowversion value changed, and runs actions that you configure in a designer with no code, for example run a stored procedure or send an email.'))
+    d.group('server', 40, 80, 400, 340, 'SQL database', icon='sql-database')
+    d.chip(240, 170, 'dbo.Products\n+ CHANGE TRACKING', w=240, tone='ok')
+    d.chip(240, 330, 'dbo.Products\n+ a rowversion column', w=250, tone='warn')
+    d.group('outside', 500, 80, 660, 340, 'Azure', 'outside the database')
+    d.node(640, 160, 'function-app', 'Azure Function', 'SQL trigger binding\nYOUR CODE', size=52)
+    d.chip(990, 170, 'any action in code\nfor example: an embedding', w=270)
+    d.node(640, 316, 'logic-app', 'Logic app', 'polls on an interval\nNO CODE', size=52)
+    d.chip(990, 330, 'actions in a designer\nstored procedure · email', w=270)
+    flow = [
+        [(361, 164), (608, 164)],
+        [(672, 164), (853, 164)],
+        [(366, 324), (608, 324)],
+        [(672, 324), (853, 324)],
+    ]
+    for pts in flow:
+        d.edge(pts)
+    d.badge(480, 164, 1)
+    d.badge(770, 164, 2)
+    d.badge(480, 324, 3)
+    d.badge(770, 324, 4)
+    d.packets(flow, slot=1.4)
+    d.steps(56, 456, [
+        ('The SQL trigger binding.', 'It uses CHANGE TRACKING to see the changes. Enable it for the table. CDC is not necessary.'),
+        ('Your code runs.', 'C#, Java, JavaScript, PowerShell or Python. The widest range of actions, but you must write code.'),
+        ('The SQL Server connector.', '"When an item is modified" needs a ROWVERSION column. It polls: not immediate.'),
+        ('Actions with no code.', 'A graphical designer. Power Automate has the same functions.'),
+    ], 1088)
+    d.write('content/12-azure-integration/chg-7-functions-logic-apps.svg')
+
+
+def change_trigger_loop():
+    d = Diagram(1200, 660, 'A table trigger: empty the embedding when the text changes', (
+        'An animated picture of an AFTER UPDATE trigger that keeps embeddings up to date, and of the test that stops an endless loop. '
+        'Step 1: the application updates the column review of a row. Step 2: the AFTER UPDATE trigger of the table runs, after the statement. '
+        'Step 3: the trigger tests IF UPDATE(review). The answer is yes. Step 4: it sets the embedding to NULL for the ids in the table inserted. '
+        'Step 5: it runs the procedure that fills empty embeddings, which is a second UPDATE of the same table, so the trigger runs again. '
+        'Step 6: this time the column review was not updated, so IF UPDATE(review) is false and the trigger does nothing. The loop stops.'))
+    d.group('server', 40, 80, 1120, 320, 'SQL database', 'table dbo.Reviews', icon='sql-database')
+    d.chip(180, 170, 'UPDATE review\nthe application', w=200)
+    d.chip(460, 170, 'AFTER UPDATE\ntrigger', w=170, tone='ok')
+    d.chip(720, 170, 'IF UPDATE(review)', w=190, tone='warn')
+    d.chip(990, 170, 'STOP\nnothing to do', w=160)
+    d.chip(720, 330, 'embedding = NULL\nids in "inserted"', w=220)
+    d.chip(460, 330, 'EXEC UpdateReview\nEmbeddings', w=220)
+    e = {
+        'ab': [(281, 170), (373, 170)],
+        'bc': [(546, 170), (623, 170)],
+        'cd': [(720, 188), (720, 303)],
+        'de': [(609, 330), (572, 330)],
+        'eb': [(460, 303), (460, 198)],
+        'cf': [(816, 170), (908, 170)],
+    }
+    for pts in e.values():
+        d.edge(pts)
+    d.edge_label(734, 250, 'yes', anchor='start')
+    d.edge_label(862, 154, 'no')
+    d.edge_label(300, 256, 'an UPDATE too: the trigger runs again')
+    d.badge(180, 132, 1)
+    d.badge(460, 132, 2)
+    d.badge(720, 132, 3)
+    d.badge(852, 330, 4)
+    d.badge(328, 330, 5)
+    d.badge(990, 132, 6)
+    d.packets([e['ab'], e['bc'], e['cd'], e['de'], e['eb'], e['bc'], e['cf']], slot=1.1)
+    d.steps(56, 436, [
+        ('The application changes the text.', 'A normal UPDATE of the column review.'),
+        ('AFTER UPDATE.', 'The trigger adds an action AFTER the statement. INSTEAD OF would replace the statement.'),
+        ('IF UPDATE(review).', 'True only when the statement had the column review in its SET.'),
+        ('The table "inserted".', 'It has the new version of the changed rows. Use it to find their ids.'),
+        ('Fill the embeddings.', 'The procedure updates the vector column. That UPDATE fires the trigger a second time.'),
+        ('No loop.', 'The second time, review is not updated. The test is false, and the trigger stops.'),
+    ], 1088)
+    d.write('content/12-azure-integration/chg-8-trigger-loop.svg')
+
+
 if __name__ == '__main__':
+    change_functions_logic()
+    change_trigger_loop()
+    change_ces_flow()
+    change_ct_flow()
+    change_cdc_vs_ct()
+    change_cdc_flow()
+    change_cdc_operations()
+    rag_invoke()
+    rag_flow()
+    search_rrf()
+    search_fulltext_parts()
+    search_three_searches()
     search_enn_ann()
     search_store_loop()
     search_rowcount_run()

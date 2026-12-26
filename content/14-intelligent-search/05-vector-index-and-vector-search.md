@@ -283,6 +283,8 @@ The ordering app uses the two types of search, each in its place:
 >   `METRIC`**.
 > - **`TOP (n) WITH APPROXIMATE`**. No `DESC`. Not in a **view**.
 
+Next: [Full-text, vector or hybrid search](/learn/intelligent-search/full-text-vector-or-hybrid).
+
 ## Key takeaways
 
 - Exact measures all rows. Approximate walks an index.
