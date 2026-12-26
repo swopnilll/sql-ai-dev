@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="What to examine when you select an external model, as a need and the property that answers it. The input has images or audio, not only text: modalities, a model with more than one input type is multimodal. The text is long: context window, the maximum number of input tokens. The answer is long: maximum output tokens. The budget is small: price for each one million tokens, with separate prices for input, cached input and output. The data must become vectors: the embeddings endpoint, so an embedding model. The application must read the answer as data: structured outputs, an answer in JSON. The data is in many languages: a multilingual model. The data is newer than the model: the knowledge cutoff date.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Select a model: the need, then the property to examine</text>
+
+  <text x="290" y="90" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">THE NEED</text>
+  <text x="850" y="90" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">THE PROPERTY</text>
+
+  <g font-size="13.5">
+    <rect x="50" y="102" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="132" text-anchor="start" style="fill:#231c16">The input has images or audio, not only text</text>
+    <rect x="550" y="102" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="132" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">Modalities.</tspan> More than one input type = multimodal</text>
+
+    <rect x="50" y="160" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="190" text-anchor="start" style="fill:#231c16">The text that you send is long</text>
+    <rect x="550" y="160" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="190" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">Context window.</tspan> The maximum number of input tokens</text>
+
+    <rect x="50" y="218" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="248" text-anchor="start" style="fill:#231c16">The answer must be long</text>
+    <rect x="550" y="218" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="248" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">Maximum output tokens</tspan></text>
+
+    <rect x="50" y="276" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="306" text-anchor="start" style="fill:#231c16">The cost must be low</text>
+    <rect x="550" y="276" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="306" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">Price per 1 million tokens:</tspan> input, cached input, output</text>
+
+    <rect x="50" y="334" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="364" text-anchor="start" style="fill:#231c16">The text must become a vector</text>
+    <rect x="550" y="334" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="364" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">Endpoint: embeddings.</tspan> An embedding model</text>
+
+    <rect x="50" y="392" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="422" text-anchor="start" style="fill:#231c16">The application must read the answer as data</text>
+    <rect x="550" y="392" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="422" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">Structured outputs.</tspan> The answer is JSON with a fixed form</text>
+
+    <rect x="50" y="450" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="480" text-anchor="start" style="fill:#231c16">The data is in many languages</text>
+    <rect x="550" y="450" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="480" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">A multilingual model</tspan></text>
+
+    <rect x="50" y="508" width="480" height="50" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+    <text x="70" y="538" text-anchor="start" style="fill:#231c16">The facts are newer than the model</text>
+    <rect x="550" y="508" width="600" height="50" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+    <text x="570" y="538" text-anchor="start" style="fill:#231c16"><tspan font-weight="700" style="fill:#1c5433">Knowledge cutoff date.</tspan> Give the model your data</text>
+  </g>
+</svg>

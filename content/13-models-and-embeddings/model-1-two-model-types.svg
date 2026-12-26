@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Two types of external model. A chat model, for example a GPT model, uses the chat completions endpoint. Text goes in, and new text comes out. Use it to answer a question or to write a summary. An embedding model, for example text-embedding-3-small, text-embedding-3-large or text-embedding-ada-002, uses the embeddings endpoint. Text goes in, and a vector comes out: a list of numbers that holds the meaning of the text. Use it for search by meaning. A chat model cannot make the vector for a vector column, and an embedding model cannot write an answer.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Two types of model: one writes text, one makes numbers</text>
+
+  <rect x="50" y="80" width="1100" height="180" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="76" y="112" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#1d4578">CHAT MODEL · ENDPOINT: CHAT COMPLETIONS</text>
+  <rect x="76" y="130" width="300" height="70" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="226" y="160" font-size="13.5" text-anchor="middle" style="fill:#231c16">"Which bike is good</text>
+  <text x="226" y="180" font-size="13.5" text-anchor="middle" style="fill:#231c16">for a wet road?"</text>
+  <path d="M386 165H452" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="462" y="130" width="230" height="70" rx="10" fill="#2b62a8"/>
+  <text x="577" y="161" font-size="15" font-weight="700" text-anchor="middle" style="fill:#ffffff">GPT model</text>
+  <text x="577" y="182" font-size="12.5" text-anchor="middle" style="fill:#ffffff">text in → text out</text>
+  <path d="M702 165H768" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="778" y="130" width="346" height="70" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="951" y="160" font-size="13.5" text-anchor="middle" style="fill:#231c16">"The Road-150 has disc brakes,</text>
+  <text x="951" y="180" font-size="13.5" text-anchor="middle" style="fill:#231c16">so it stops well in rain."</text>
+  <text x="76" y="236" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#1d4578">Use it to answer a question, to write a summary, to give JSON.</text>
+
+  <rect x="50" y="278" width="1100" height="180" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="76" y="310" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#1c5433">EMBEDDING MODEL · ENDPOINT: EMBEDDINGS</text>
+  <rect x="76" y="328" width="300" height="70" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="226" y="358" font-size="13.5" text-anchor="middle" style="fill:#231c16">"Road bike with</text>
+  <text x="226" y="378" font-size="13.5" text-anchor="middle" style="fill:#231c16">disc brakes"</text>
+  <path d="M386 363H452" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="462" y="328" width="230" height="70" rx="10" fill="#2b7a4b"/>
+  <text x="577" y="359" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">text-embedding-3-small</text>
+  <text x="577" y="380" font-size="12.5" text-anchor="middle" style="fill:#ffffff">text in → vector out</text>
+  <path d="M702 363H768" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="778" y="328" width="346" height="70" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="951" y="358" class="m" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">[0.012, -0.384, 0.091, …]</text>
+  <text x="951" y="380" font-size="12.5" text-anchor="middle" style="fill:#5a5048">1536 numbers = the meaning of the text</text>
+  <text x="76" y="434" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#1c5433">Use it for search by meaning. The vector goes in a vector column.</text>
+
+  <rect x="50" y="478" width="1100" height="58" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="600" y="513" font-size="14.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A chat model cannot make the vector. An embedding model cannot write the answer.</text>
+</svg>
