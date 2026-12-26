@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="An animation of a search with VECTOR_DISTANCE. On the left, a map of meaning with the question gym shoes in the centre and five products around it. The function measures the distance from the question to each product, one after the other: indoor training sneaker 0.21, running shoe 0.34, gym bag 0.48, yoga mat 0.61, coffee machine 0.89. On the right, the query sorts by the distance from low to high and keeps the top 3: indoor training sneaker, running shoe and gym bag. A lower distance means a nearer meaning. The distance from a vector to itself is 0.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .s1 { animation: s1 10s infinite; } .s2 { animation: s2 10s infinite; } .s3 { animation: s3 10s infinite; }
+    .s4 { animation: s4 10s infinite; } .s5 { animation: s5 10s infinite; } .s6 { animation: s6 10s infinite; }
+    @keyframes s1 { 0%, 7% { opacity: 0; } 8%, 100% { opacity: 1; } }
+    @keyframes s2 { 0%, 17% { opacity: 0; } 18%, 100% { opacity: 1; } }
+    @keyframes s3 { 0%, 27% { opacity: 0; } 28%, 100% { opacity: 1; } }
+    @keyframes s4 { 0%, 37% { opacity: 0; } 38%, 100% { opacity: 1; } }
+    @keyframes s5 { 0%, 47% { opacity: 0; } 48%, 100% { opacity: 1; } }
+    @keyframes s6 { 0%, 60% { opacity: 0; } 61%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">VECTOR_DISTANCE: measure each row, then sort</text>
+
+  <rect x="40" y="66" width="590" height="470" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="62" y="96" font-size="13" style="fill:#5f6b7a">A map of meaning. Near = similar meaning.</text>
+
+  <g stroke="#e8590c" stroke-width="2" stroke-dasharray="5 4">
+    <line class="s1" x1="300" y1="320" x2="372" y2="262"/>
+    <line class="s2" x1="300" y1="320" x2="212" y2="228"/>
+    <line class="s3" x1="300" y1="320" x2="436" y2="398"/>
+    <line class="s4" x1="300" y1="320" x2="150" y2="452"/>
+    <line class="s5" x1="300" y1="320" x2="540" y2="140"/>
+  </g>
+  <g class="m" font-size="13" font-weight="700" style="fill:#b3450a">
+    <text class="s1" x="318" y="282">0.21</text>
+    <text class="s2" x="262" y="262">0.34</text>
+    <text class="s3" x="350" y="374">0.48</text>
+    <text class="s4" x="232" y="398">0.61</text>
+    <text class="s5" x="404" y="224">0.89</text>
+  </g>
+
+  <circle cx="300" cy="320" r="11" fill="#e8590c" stroke="#ffffff" stroke-width="2"/>
+  <text x="300" y="350" font-size="14" font-weight="700" text-anchor="middle" style="fill:#b3450a">"gym shoes"</text>
+  <text x="300" y="367" font-size="12" text-anchor="middle" style="fill:#5f6b7a">the question</text>
+
+  <g font-size="13" font-weight="700">
+    <circle cx="372" cy="262" r="8" fill="#0f6cbd"/><text x="386" y="258" style="fill:#232f3e">indoor training sneaker</text>
+    <circle cx="212" cy="228" r="8" fill="#0f6cbd"/><text x="200" y="212" text-anchor="middle" style="fill:#232f3e">running shoe</text>
+    <circle cx="436" cy="398" r="8" fill="#0f6cbd"/><text x="450" y="403" style="fill:#232f3e">gym bag</text>
+    <circle cx="150" cy="452" r="8" fill="#0f6cbd"/><text x="150" y="480" text-anchor="middle" style="fill:#232f3e">yoga mat</text>
+    <circle cx="540" cy="140" r="8" fill="#0f6cbd"/><text x="540" y="124" text-anchor="middle" style="fill:#232f3e">coffee machine</text>
+  </g>
+
+  <rect x="660" y="66" width="500" height="470" rx="6" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.6"/>
+  <text x="682" y="98" font-size="15" font-weight="700" style="fill:#0f6cbd">ORDER BY distance, TOP (3)</text>
+  <g font-size="11.500" font-weight="700" letter-spacing=".07em" style="fill:#5f6b7a">
+    <text x="682" y="130">PRODUCT</text><text x="1040" y="130">DISTANCE</text>
+  </g>
+  <g font-size="14">
+    <g class="s1"><rect x="676" y="142" width="468" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+      <text x="692" y="169" style="fill:#232f3e">indoor training sneaker</text><text x="1040" y="169" class="m" font-weight="700" style="fill:#232f3e">0.21</text></g>
+    <g class="s2"><rect x="676" y="192" width="468" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+      <text x="692" y="219" style="fill:#232f3e">running shoe</text><text x="1040" y="219" class="m" font-weight="700" style="fill:#232f3e">0.34</text></g>
+    <g class="s3"><rect x="676" y="242" width="468" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+      <text x="692" y="269" style="fill:#232f3e">gym bag</text><text x="1040" y="269" class="m" font-weight="700" style="fill:#232f3e">0.48</text></g>
+    <g class="s4"><rect x="676" y="292" width="468" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+      <text x="692" y="319" style="fill:#5f6b7a">yoga mat</text><text x="1040" y="319" class="m" style="fill:#5f6b7a">0.61</text></g>
+    <g class="s5"><rect x="676" y="342" width="468" height="44" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+      <text x="692" y="369" style="fill:#5f6b7a">coffee machine</text><text x="1040" y="369" class="m" style="fill:#5f6b7a">0.89</text></g>
+  </g>
+  <g class="s6">
+    <rect x="670" y="136" width="480" height="156" rx="7" fill="none" stroke="#4f8a10" stroke-width="3"/>
+    <text x="1136" y="128" font-size="13" font-weight="700" text-anchor="end" style="fill:#35600a">the answer: the 3 nearest</text>
+  </g>
+  <text x="682" y="428" font-size="14" font-weight="700" style="fill:#232f3e">Lower = nearer in meaning.</text>
+  <text x="682" y="456" font-size="13.500" style="fill:#232f3e">The distance from a vector to itself is 0.</text>
+  <text x="682" y="484" font-size="13.500" style="fill:#232f3e">The function runs for EACH row of the table.</text>
+  <text x="682" y="512" font-size="13.500" style="fill:#5f6b7a">The result is exact, but slow on a very large table.</text>
+</svg>

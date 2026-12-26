@@ -267,6 +267,8 @@ A vector describes the text **at the time it was made**.
 >   found**. Not the catalog, and not the question alone.
 > - Search + answer from the rows = **RAG**.
 
+Next section: [The vector data type](/learn/intelligent-search/the-vector-data-type).
+
 ## Key takeaways
 
 - Two phases: **prepare** (columns → chunks → embeddings → store)

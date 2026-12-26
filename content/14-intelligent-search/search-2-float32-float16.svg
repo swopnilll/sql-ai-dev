@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="The two base types of a vector column, for one row with 1,536 dimensions. float32 is the default: 4 bytes for each number, so one vector is about 6 kilobytes, and the maximum is 1,998 dimensions. It is written vector(1536). float16 is a preview feature: 2 bytes for each number, so one vector is about 3 kilobytes, and the maximum is 3,996 dimensions. It is written vector(1536, float16) and needs ALTER DATABASE SCOPED CONFIGURATION SET PREVIEW_FEATURES = ON. The two types store an approximation, not the exact number, and that is sufficient because a search compares vectors and does not need exact values.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="470" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">One row, 1,536 dimensions: float32 or float16</text>
+
+  <rect x="40" y="66" width="550" height="290" rx="6" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.8"/>
+  <text x="62" y="98" font-size="17" font-weight="700" style="fill:#0f6cbd">float32 <tspan font-size="13" font-weight="400" style="fill:#5f6b7a" dx="8">the default</tspan></text>
+  <rect x="62" y="114" width="506" height="40" rx="5" fill="#ffffff" stroke="#232f3e" stroke-width="1.4"/>
+  <text x="315" y="139" class="m" font-size="14" font-weight="700" text-anchor="middle" style="fill:#232f3e">vector(1536)</text>
+  <rect x="62" y="172" width="506" height="34" rx="4" fill="#0f6cbd"/>
+  <text x="315" y="194" font-size="13.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">1,536 × 4 bytes ≈ 6 KB for each row</text>
+  <text x="62" y="240" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Each number:</tspan> 4 bytes, single precision</text>
+  <text x="62" y="270" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Maximum:</tspan> 1,998 dimensions</text>
+  <text x="62" y="300" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">To use it:</tspan> nothing to turn on</text>
+  <text x="62" y="334" font-size="13.500" font-weight="700" style="fill:#0f6cbd">Use: the normal choice.</text>
+
+  <rect x="610" y="66" width="550" height="290" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.8"/>
+  <text x="632" y="98" font-size="17" font-weight="700" style="fill:#7a4f10">float16 <tspan font-size="13" font-weight="400" style="fill:#5f6b7a" dx="8">a preview feature</tspan></text>
+  <rect x="632" y="114" width="506" height="40" rx="5" fill="#ffffff" stroke="#232f3e" stroke-width="1.4"/>
+  <text x="885" y="139" class="m" font-size="14" font-weight="700" text-anchor="middle" style="fill:#232f3e">vector(1536, float16)</text>
+  <rect x="632" y="172" width="253" height="34" rx="4" fill="#d9860a"/>
+  <text x="758" y="194" font-size="13.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">1,536 × 2 bytes ≈ 3 KB</text>
+  <text x="632" y="240" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Each number:</tspan> 2 bytes, half precision</text>
+  <text x="632" y="270" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Maximum:</tspan> 3,996 dimensions</text>
+  <text x="632" y="300" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">To use it:</tspan> <tspan class="m" font-size="12.500">SET PREVIEW_FEATURES = ON</tspan></text>
+  <text x="632" y="334" font-size="13.500" font-weight="700" style="fill:#7a4f10">Use: half the storage, or more than 1,998 dimensions.</text>
+
+  <rect x="40" y="376" width="1120" height="70" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="600" y="406" font-size="14.500" font-weight="700" text-anchor="middle" style="fill:#232f3e">The two store an APPROXIMATION of each number, not the exact value.</text>
+  <text x="600" y="430" font-size="13" text-anchor="middle" style="fill:#5f6b7a">That is sufficient: a search compares which vectors are near. It does not need the ninth decimal.</text>
+</svg>

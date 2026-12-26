@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="The three distance metrics of VECTOR_DISTANCE. cosine measures the angle between two vectors and ignores their length. The result is from 0, the same direction, to 2, the opposite direction. It is the usual metric for text embeddings and for OpenAI models. euclidean measures the straight line between the two end points. The result is from 0 upward, and the length of the vectors has an effect. dot gives the negative dot product, so a lower number is still nearer. It is fast, and for normalized vectors it gives the same order as cosine. For all three, a lower result means more similar.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#0f6cbd"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#e8590c"/></marker>
+  </defs>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">Three metrics. For all three: lower = more similar</text>
+
+  <g>
+    <rect x="40" y="66" width="360" height="340" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.8"/>
+    <text x="62" y="98" class="m" font-size="17" font-weight="700" style="fill:#7a4f10">'cosine'</text>
+    <text x="378" y="98" font-size="12.500" font-weight="700" text-anchor="end" style="fill:#7a4f10">the usual one</text>
+    <path d="M90 250L300 150" stroke="#0f6cbd" stroke-width="3" fill="none" marker-end="url(#b)"/>
+    <path d="M90 250L230 126" stroke="#e8590c" stroke-width="3" fill="none" marker-end="url(#o)"/>
+    <path d="M150 221A66 66 0 0 0 139 206" stroke="#232f3e" stroke-width="2" fill="none"/>
+    <text x="196" y="246" font-size="13" font-weight="700" style="fill:#232f3e">the angle</text><path d="M192 240L154 214" stroke="#232f3e" stroke-width="1" fill="none"/>
+    <text x="62" y="296" font-size="13.500" font-weight="700" style="fill:#232f3e">Measures the angle between the vectors.</text>
+    <text x="62" y="320" font-size="13.500" style="fill:#232f3e">The length has no effect.</text>
+    <text x="62" y="352" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Range:</tspan> 0 (same direction) to 2 (opposite)</text>
+    <text x="62" y="384" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Use:</tspan> text embeddings, OpenAI models</text>
+  </g>
+
+  <g>
+    <rect x="420" y="66" width="360" height="340" rx="6" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.6"/>
+    <text x="442" y="98" class="m" font-size="17" font-weight="700" style="fill:#0f6cbd">'euclidean'</text>
+    <path d="M470 250L680 150" stroke="#0f6cbd" stroke-width="3" fill="none" marker-end="url(#b)"/>
+    <path d="M470 250L610 126" stroke="#e8590c" stroke-width="3" fill="none" marker-end="url(#o)"/>
+    <path d="M614 127L676 149" stroke="#232f3e" stroke-width="2.500" stroke-dasharray="5 3" fill="none"/>
+    <text x="664" y="124" font-size="13" font-weight="700" style="fill:#232f3e">the line</text>
+    <text x="442" y="296" font-size="13.500" font-weight="700" style="fill:#232f3e">Measures the straight line between the ends.</text>
+    <text x="442" y="320" font-size="13.500" style="fill:#232f3e">The length has an effect.</text>
+    <text x="442" y="352" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Range:</tspan> 0 (same point) and upward</text>
+    <text x="442" y="384" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Use:</tspan> when the magnitude has a meaning</text>
+  </g>
+
+  <g>
+    <rect x="800" y="66" width="360" height="340" rx="6" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.6"/>
+    <text x="822" y="98" class="m" font-size="17" font-weight="700" style="fill:#35600a">'dot'</text>
+    <rect x="822" y="124" width="316" height="118" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+    <text x="980" y="156" class="m" font-size="13.500" text-anchor="middle" style="fill:#232f3e">[1, 2] and [3, 4]</text>
+    <text x="980" y="184" class="m" font-size="13.500" text-anchor="middle" style="fill:#232f3e">1×3 + 2×4 = 11</text>
+    <text x="980" y="218" class="m" font-size="14.500" font-weight="700" text-anchor="middle" style="fill:#35600a">result: −11</text>
+    <text x="822" y="296" font-size="13.500" font-weight="700" style="fill:#232f3e">Gives the NEGATIVE dot product.</text>
+    <text x="822" y="320" font-size="13.500" style="fill:#232f3e">So a lower number is still nearer.</text>
+    <text x="822" y="352" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Range:</tspan> all numbers, also below 0</text>
+    <text x="822" y="384" font-size="13.500" style="fill:#232f3e"><tspan font-weight="700">Use:</tspan> fast, for normalized vectors</text>
+  </g>
+
+  <rect x="40" y="424" width="1120" height="54" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="600" y="457" font-size="14" text-anchor="middle" style="fill:#232f3e"><tspan class="m" font-weight="700">VECTOR_DISTANCE('cosine', vector1, vector2)</tspan><tspan dx="14" style="fill:#5f6b7a">The metric is the FIRST argument. The two vectors must have the same dimensions.</tspan></text>
+</svg>

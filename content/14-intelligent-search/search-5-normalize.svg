@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="An animation of VECTOR_NORMALIZE on the vector 3, 4. The arrow from the origin to the point 3, 4 has a length of 5. The function makes the arrow shorter until its end is on the circle with radius 1, at the point 0.6, 0.8. The direction is the same, and the length is now 1. On the right, the three norm types for the vector 3, 4. norm1 is the sum of the absolute values: 3 plus 4 is 7, so the normalized vector is 0.43, 0.57. norm2 is the Euclidean length, the square root of 9 plus 16, which is 5, so the normalized vector is 0.6, 0.8. norminf is the largest absolute value, 4, so the normalized vector is 0.75, 1. VECTOR_NORM gives the length as a number. VECTOR_NORMALIZE gives a vector.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .arrow { transform-origin: 120px 470px; transform: scale(.2); animation: shrink 7s infinite; }
+    .tip { animation: tip 7s infinite; }
+    @keyframes shrink { 0%, 20% { transform: scale(1); } 60%, 100% { transform: scale(.2); } }
+    @keyframes tip { 0%, 20% { transform: translate(192px, -256px); } 60%, 100% { transform: translate(0, 0); } }
+    @media (prefers-reduced-motion: reduce) { .arrow, .tip { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#e8590c"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#9aa5b1"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">VECTOR_NORMALIZE: the same direction, length 1</text>
+
+  <rect x="40" y="66" width="500" height="470" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <!-- grid: origin (120,470), 80 px for 1 -->
+  <g stroke="#e3e6ea" stroke-width="1">
+    <path d="M200 110V470M280 110V470M360 110V470M440 110V470M120 390H500M120 310H500M120 230H500M120 150H500"/>
+  </g>
+  <path d="M120 470H510M120 470V100" stroke="#232f3e" stroke-width="1.6" fill="none"/>
+  <g font-size="12" class="m" text-anchor="middle" style="fill:#5f6b7a">
+    <text x="200" y="490">1</text><text x="280" y="490">2</text><text x="360" y="490">3</text><text x="440" y="490">4</text>
+    <text x="104" y="394">1</text><text x="104" y="314">2</text><text x="104" y="234">3</text><text x="104" y="154">4</text>
+  </g>
+  <path d="M200 470A80 80 0 0 0 120 390" fill="none" stroke="#0f6cbd" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="212" y="456" font-size="12" font-weight="700" style="fill:#0f6cbd">length 1</text>
+
+  <!-- the original vector, grey -->
+  <path d="M120 470L360 150" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ag)"/>
+  <circle cx="360" cy="150" r="4" fill="#9aa5b1"/>
+  <text x="372" y="146" class="m" font-size="13.500" font-weight="700" style="fill:#5f6b7a">[3, 4]  length 5</text>
+
+  <!-- the normalized vector, static result -->
+  <line class="arrow" x1="120" y1="470" x2="360" y2="150" stroke="#e8590c" stroke-width="3.500" vector-effect="non-scaling-stroke"/>
+  <circle class="tip" cx="168" cy="406" r="6" fill="#e8590c"/>
+  <text x="182" y="402" class="m" font-size="13.500" font-weight="700" style="fill:#b3450a">[0.6, 0.8]  length 1</text>
+  <text x="60" y="96" font-size="13" style="fill:#5f6b7a">The arrow becomes shorter. It does not turn.</text>
+
+  <rect x="570" y="66" width="590" height="330" rx="6" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.6"/>
+  <text x="592" y="98" font-size="15" font-weight="700" style="fill:#0f6cbd">Three norm types = three ways to measure the length of <tspan class="m">[3, 4]</tspan></text>
+  <g font-size="13.500">
+    <rect x="592" y="116" width="546" height="78" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+    <text x="608" y="142" class="m" font-weight="700" style="fill:#232f3e">'norm1'</text>
+    <text x="700" y="142" style="fill:#232f3e">The sum of the absolute values: 3 + 4 = <tspan font-weight="700">7</tspan></text>
+    <text x="700" y="176" style="fill:#5f6b7a">Normalized: <tspan class="m" font-weight="700" style="fill:#232f3e">[0.43, 0.57]</tspan></text>
+
+    <rect x="592" y="204" width="546" height="78" rx="5" fill="#fff8e6" stroke="#d9860a" stroke-width="1.4"/>
+    <text x="608" y="230" class="m" font-weight="700" style="fill:#232f3e">'norm2'</text>
+    <text x="700" y="230" style="fill:#232f3e">Euclidean: √(3² + 4²) = √25 = <tspan font-weight="700">5</tspan></text>
+    <text x="700" y="264" style="fill:#5f6b7a">Normalized: <tspan class="m" font-weight="700" style="fill:#232f3e">[0.6, 0.8]</tspan><tspan dx="12" style="fill:#7a4f10">the usual one, in the picture</tspan></text>
+
+    <rect x="592" y="292" width="546" height="78" rx="5" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.2"/>
+    <text x="608" y="318" class="m" font-weight="700" style="fill:#232f3e">'norminf'</text>
+    <text x="700" y="318" style="fill:#232f3e">Infinity: the largest absolute value = <tspan font-weight="700">4</tspan></text>
+    <text x="700" y="352" style="fill:#5f6b7a">Normalized: <tspan class="m" font-weight="700" style="fill:#232f3e">[0.75, 1]</tspan></text>
+  </g>
+
+  <rect x="570" y="416" width="590" height="120" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="592" y="450" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">VECTOR_NORM([3,4], 'norm2')</tspan><tspan dx="12">→ a number: </tspan><tspan class="m" font-weight="700">5</tspan></text>
+  <text x="592" y="484" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">VECTOR_NORMALIZE([3,4], 'norm2')</tspan><tspan dx="12">→ a vector: </tspan><tspan class="m" font-weight="700">[0.6, 0.8]</tspan></text>
+  <text x="592" y="516" font-size="13" style="fill:#5f6b7a">Each number is divided by the length. NULL in gives NULL out.</text>
+</svg>
