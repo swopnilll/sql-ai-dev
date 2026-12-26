@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Two ways to make embeddings for a large table. One statement for all the rows: each row is one call to the model, all the calls come immediately one after the other, the deployment reaches its tokens-per-minute limit and the statement fails. In batches with a WHILE loop: rows 1 to 20, then WAITFOR DELAY of 4 seconds, then rows 21 to 40, then a delay, then rows 41 to 60, and so on. Each batch is small and the delay keeps the calls below the limit. The three parts of the loop: WHILE with a condition, BEGIN and END around the statements, and SET to increase the start number, or the loop never stops.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#545b64"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">Many rows: send them in batches</text>
+
+  <rect x="40" y="66" width="1120" height="118" rx="6" fill="#fde8e4" stroke="#b3392b" stroke-width="1.4"/>
+  <text x="62" y="94" font-size="14.5" font-weight="700" style="fill:#8a2a1f">One statement for all the rows</text>
+  <g>
+    <rect x="62" y="108" width="640" height="40" rx="5" fill="#ffffff" stroke="#b3392b" stroke-width="1.2"/>
+    <text x="382" y="133" class="m" font-size="13" font-weight="700" text-anchor="middle" style="fill:#232f3e">rows 1 … 50,000 · one call for each row · no pause</text>
+  </g>
+  <path d="M708 128H770" stroke="#545b64" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <rect x="776" y="108" width="362" height="40" rx="5" fill="#b3392b"/>
+  <text x="957" y="133" font-size="13.500" font-weight="700" text-anchor="middle" style="fill:#ffffff">tokens-per-minute limit · the statement fails</text>
+  <text x="62" y="170" font-size="13" style="fill:#232f3e">It is also slow, and a failure loses all the work of the statement.</text>
+
+  <rect x="40" y="204" width="1120" height="150" rx="6" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.4"/>
+  <text x="62" y="232" font-size="14.5" font-weight="700" style="fill:#35600a">A WHILE loop: a small batch, then a pause</text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="62" y="248" width="170" height="52" rx="5" fill="#ffffff" stroke="#4f8a10" stroke-width="1.2"/>
+    <text x="147" y="270" style="fill:#35600a">batch 1</text><text x="147" y="289" class="m" font-weight="400" style="fill:#232f3e">id 1 – 20</text>
+    <rect x="272" y="258" width="110" height="32" rx="16" fill="#fff8e6" stroke="#d9860a" stroke-width="1.2"/>
+    <text x="327" y="279" class="m" font-size="12" style="fill:#7a4f10">wait 4 s</text>
+    <rect x="422" y="248" width="170" height="52" rx="5" fill="#ffffff" stroke="#4f8a10" stroke-width="1.2"/>
+    <text x="507" y="270" style="fill:#35600a">batch 2</text><text x="507" y="289" class="m" font-weight="400" style="fill:#232f3e">id 21 – 40</text>
+    <rect x="632" y="258" width="110" height="32" rx="16" fill="#fff8e6" stroke="#d9860a" stroke-width="1.2"/>
+    <text x="687" y="279" class="m" font-size="12" style="fill:#7a4f10">wait 4 s</text>
+    <rect x="782" y="248" width="170" height="52" rx="5" fill="#ffffff" stroke="#4f8a10" stroke-width="1.2"/>
+    <text x="867" y="270" style="fill:#35600a">batch 3</text><text x="867" y="289" class="m" font-weight="400" style="fill:#232f3e">id 41 – 60</text>
+    <text x="1050" y="280" font-size="14" style="fill:#35600a">… to the last row</text>
+  </g>
+  <g stroke="#545b64" stroke-width="1.8" fill="none">
+    <path d="M236 274H266" marker-end="url(#a)"/><path d="M386 274H416" marker-end="url(#a)"/>
+    <path d="M596 274H626" marker-end="url(#a)"/><path d="M746 274H776" marker-end="url(#a)"/>
+    <path d="M956 274H986" marker-end="url(#a)"/>
+  </g>
+  <text x="62" y="336" font-size="13" style="fill:#232f3e">Each batch is small, and the pause keeps the calls below the limit of the deployment.</text>
+
+  <rect x="40" y="374" width="1120" height="122" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="62" y="406" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">WHILE @start &lt;= @max</tspan><tspan dx="10">Repeats the block while the condition is true.</tspan></text>
+  <text x="62" y="438" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">BEGIN … END</tspan><tspan dx="10">Necessary when the loop has more than one statement.</tspan></text>
+  <text x="62" y="470" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">SET @start += 20</tspan><tspan dx="10">Moves to the next batch. If it is missing, the loop never stops.</tspan><tspan class="m" font-weight="700" dx="18">WAITFOR DELAY '00:00:04'</tspan><tspan dx="10">The pause.</tspan></text>
+</svg>

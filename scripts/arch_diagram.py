@@ -211,6 +211,34 @@ def model_objects_chain():
     d.write('content/13-models-and-embeddings/model-5-objects-chain.svg')
 
 
+def model_chunk_pipeline():
+    d = Diagram(1200, 470, 'From a table of text to a table of vectors', (
+        'Inside the SQL database. Step 1: the table Reviews goes through AI_GENERATE_CHUNKS with CROSS APPLY. '
+        'This runs in the database engine and uses no external model. A short text gives one row, a long text gives many rows. '
+        'Step 2: each chunk goes to the embedding model in the Foundry resource with AI_GENERATE_EMBEDDINGS, one vector for each chunk. '
+        'Step 3: a new table ReviewChunks stores the id of the review, the chunk and its vector.'))
+    d.group('server', 40, 66, 830, 250, 'SQL database', icon='sql-database')
+    d.chip(150, 196, 'dbo.Reviews\nid · review', w=150)
+    d.chip(400, 196, 'AI_GENERATE_CHUNKS\nwith CROSS APPLY', w=200, tone='ok')
+    d.chip(720, 196, 'dbo.ReviewChunks\nid · chunk · vector', w=210)
+    d.edge([(225, 196), (298, 196)])
+    d.edge([(500, 196), (613, 196)])
+    d.edge_label(556, 178, 'chunk rows')
+    d.group('ai', 950, 66, 210, 250, 'Foundry', icon='foundry')
+    d.node(1055, 176, 'azure-openai', 'embedding model')
+    d.edge([(825, 186), (1021, 186)], both=True)
+    d.badge(400, 152, 1)
+    d.badge(910, 186, 2)
+    d.badge(720, 152, 3)
+    d.steps(56, 350, [
+        ('Divide.', 'AI_GENERATE_CHUNKS runs in the database engine. It needs no external model.'),
+        ('Embed.', 'AI_GENERATE_EMBEDDINGS sends each chunk to the model.'),
+        ('Store.', 'A new table: the id of the source row, the chunk, and the vector of that chunk.'),
+    ], 1088)
+    d.write('content/13-models-and-embeddings/model-9-chunk-pipeline.svg')
+
+
 if __name__ == '__main__':
     model_access_chain()
     model_objects_chain()
+    model_chunk_pipeline()

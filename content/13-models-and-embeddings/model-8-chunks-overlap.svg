@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="A text of 2000 characters divided in to chunks with chunk_size 500. With overlap 0, there are 4 chunks: characters 1 to 500, 501 to 1000, 1001 to 1500 and 1501 to 2000. A sentence that is on a border is cut in two. With overlap 25, each chunk starts 375 characters after the one before, so the last 125 characters of a chunk are also the first 125 characters of the next chunk. There are 5 chunks: they start at character 1, 376, 751, 1126 and 1501. The overlap is a percentage of the chunk size, from 0 to 50, and the default is 0.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">Chunks of 500 characters, with and with no overlap</text>
+
+  <text x="60" y="88" font-size="14.5" font-weight="700" style="fill:#232f3e"><tspan class="m">overlap = 0</tspan><tspan dx="10" font-weight="400" style="fill:#5f6b7a">the default · 4 chunks for 2,000 characters</tspan></text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="60" y="102" width="270" height="52" rx="5" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.4"/>
+    <text x="195" y="124" style="fill:#0f6cbd">chunk 1</text><text x="195" y="143" class="m" font-weight="400" style="fill:#232f3e">1 – 500</text>
+    <rect x="330" y="102" width="270" height="52" rx="5" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.4"/>
+    <text x="465" y="124" style="fill:#0f6cbd">chunk 2</text><text x="465" y="143" class="m" font-weight="400" style="fill:#232f3e">501 – 1000</text>
+    <rect x="600" y="102" width="270" height="52" rx="5" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.4"/>
+    <text x="735" y="124" style="fill:#0f6cbd">chunk 3</text><text x="735" y="143" class="m" font-weight="400" style="fill:#232f3e">1001 – 1500</text>
+    <rect x="870" y="102" width="270" height="52" rx="5" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.4"/>
+    <text x="1005" y="124" style="fill:#0f6cbd">chunk 4</text><text x="1005" y="143" class="m" font-weight="400" style="fill:#232f3e">1501 – 2000</text>
+  </g>
+  <path d="M330 96V184" stroke="#b3392b" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="340" y="182" font-size="13" style="fill:#8a2a1f">A sentence on the border is cut: <tspan class="m" font-weight="700">"…we are fed"</tspan> | <tspan class="m" font-weight="700">"up with…"</tspan>. The meaning changes.</text>
+
+  <text x="60" y="238" font-size="14.5" font-weight="700" style="fill:#232f3e"><tspan class="m">overlap = 25</tspan><tspan dx="10" font-weight="400" style="fill:#5f6b7a">25% of 500 = 125 characters are in two chunks · 5 chunks</tspan></text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="60" y="254" width="270" height="44" rx="5" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.4"/>
+    <text x="195" y="281" style="fill:#35600a">chunk 1 <tspan class="m" dx="8" font-weight="400" style="fill:#232f3e">1 – 500</tspan></text>
+    <rect x="262.500" y="304" width="270" height="44" rx="5" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.4"/>
+    <text x="397.500" y="331" style="fill:#35600a">chunk 2 <tspan class="m" dx="8" font-weight="400" style="fill:#232f3e">376 – 875</tspan></text>
+    <rect x="465" y="254" width="270" height="44" rx="5" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.4"/>
+    <text x="600" y="281" style="fill:#35600a">chunk 3 <tspan class="m" dx="8" font-weight="400" style="fill:#232f3e">751 – 1250</tspan></text>
+    <rect x="667.500" y="304" width="270" height="44" rx="5" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.4"/>
+    <text x="802.500" y="331" style="fill:#35600a">chunk 4 <tspan class="m" dx="8" font-weight="400" style="fill:#232f3e">1126 – 1625</tspan></text>
+    <rect x="870" y="254" width="270" height="44" rx="5" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.4"/>
+    <text x="1005" y="281" style="fill:#35600a">chunk 5 <tspan class="m" dx="8" font-weight="400" style="fill:#232f3e">1501 – 2000</tspan></text>
+  </g>
+  <rect x="262.500" y="250" width="67.500" height="102" fill="#d9860a" opacity=".28"/>
+  <path d="M296 356V378" stroke="#d9860a" stroke-width="1.8"/>
+  <text x="60" y="396" font-size="13" style="fill:#7a4f10"><tspan font-weight="700">The overlap:</tspan> characters 376 – 500 are at the end of chunk 1 AND at the start of chunk 2. A sentence on a border is complete in one of them.</text>
+
+  <rect x="40" y="424" width="1120" height="92" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="62" y="456" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">chunk_size</tspan><tspan dx="10">A number of CHARACTERS. Recommended: approximately 512 tokens ≈ 2,000 characters.</tspan></text>
+  <text x="62" y="490" font-size="14" style="fill:#232f3e"><tspan class="m" font-weight="700">overlap</tspan><tspan dx="10">A PERCENTAGE of the chunk size, from 0 to 50. Default 0. Recommended: approximately 25.</tspan></text>
+</svg>

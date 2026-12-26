@@ -193,6 +193,8 @@ FROM dbo.Reviews;
 >   inputs maximum.
 > - Too long → **chunks**. Too fast → **tokens-per-minute** limit.
 
+Next: [Chunks: divide long text](/learn/models-and-embeddings/chunks).
+
 ## Key takeaways
 
 - An embedding is for **meaning**. Ask: will a user search this
