@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="A CODEOWNERS file. Each line has a pattern and then one or more owners. Line 1: star, all files, owned by the team dev-team. Line 2: star dot sql, all .sql files, owned by the team dba-team. Line 3: the folder .github/workflows, owned by the team devops-team. Line 4: the CODEOWNERS file itself, owned by the admins. A pull request changes dbo/Tables/Customer.sql. The file matches line 1 and line 2. The last line that matches decides, so the owner is dba-team, and GitHub adds dba-team as a reviewer automatically.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">CODEOWNERS: a pattern, then the owners. The LAST match decides</text>
+
+  <rect x="50" y="80" width="660" height="290" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="74" y="110" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#5a5048">.github/CODEOWNERS</text>
+  <rect x="70" y="124" width="620" height="226" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="250" y="150" font-size="11" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">PATTERN</text>
+  <text x="530" y="150" font-size="11" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">OWNERS</text>
+
+  <rect x="80" y="160" width="600" height="40" rx="6" fill="#fff9e8"/>
+  <text x="96" y="186" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">*</text>
+  <text x="400" y="186" class="m" font-size="14" text-anchor="start" style="fill:#231c16">@contoso/dev-team</text>
+
+  <rect x="80" y="206" width="600" height="40" rx="6" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="96" y="232" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#1c5433">*.sql</text>
+  <text x="400" y="232" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#1c5433">@contoso/dba-team</text>
+
+  <rect x="80" y="252" width="600" height="40" rx="6" fill="#ffffff"/>
+  <text x="96" y="278" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">/.github/workflows/</text>
+  <text x="400" y="278" class="m" font-size="14" text-anchor="start" style="fill:#231c16">@contoso/devops-team</text>
+
+  <rect x="80" y="298" width="600" height="40" rx="6" fill="#ffffff"/>
+  <text x="96" y="324" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">/.github/CODEOWNERS</text>
+  <text x="400" y="324" class="m" font-size="14" text-anchor="start" style="fill:#231c16">@maria @ben</text>
+
+  <rect x="740" y="80" width="410" height="290" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="945" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">A PULL REQUEST CHANGES</text>
+  <rect x="760" y="126" width="370" height="44" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="945" y="154" class="m" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">dbo/Tables/Customer.sql</text>
+  <text x="760" y="202" font-size="13.5" text-anchor="start" style="fill:#231c16">Matches line 1: *</text>
+  <text x="760" y="228" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#1c5433">Matches line 2: *.sql   ← the last match</text>
+  <path d="M945 244V266" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="760" y="272" width="370" height="78" rx="8" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="945" y="302" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">GitHub adds @contoso/dba-team</text>
+  <text x="945" y="324" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">as a reviewer, automatically</text>
+
+  <rect x="50" y="394" width="1100" height="162" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="80" y="428" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">The file</text>
+  <text x="250" y="428" font-size="13.5" text-anchor="start" style="fill:#231c16">Its name is CODEOWNERS. In .github/, or the root, or docs/. The first one found in that order is used.</text>
+  <text x="80" y="460" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">An owner</text>
+  <text x="250" y="460" font-size="13.5" text-anchor="start" style="fill:#231c16">@username, or @organization/team-name, or an email address.</text>
+  <text x="80" y="492" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Many owners</text>
+  <text x="250" y="492" font-size="13.5" text-anchor="start" style="fill:#231c16">The approval of ONE of them is sufficient.</text>
+  <text x="80" y="524" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">Line 4</text>
+  <text x="250" y="524" font-size="13.5" text-anchor="start" style="fill:#231c16">Give the CODEOWNERS file an owner, so nobody can change the owners without a review.</text>
+</svg>

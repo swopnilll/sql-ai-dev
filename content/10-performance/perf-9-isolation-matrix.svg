@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-label="The five isolation levels and the three read problems. READ UNCOMMITTED: dirty reads, non-repeatable reads and phantom reads are possible; it takes no shared locks. READ COMMITTED, the default: no dirty reads; non-repeatable and phantom reads are possible; it uses locks, or row versions when READ_COMMITTED_SNAPSHOT is on. REPEATABLE READ: no dirty reads, no non-repeatable reads; phantom reads are possible; shared locks are kept to the end of the transaction. SNAPSHOT: none of the three problems; it uses row versions and does not block. SERIALIZABLE: none of the three problems; it uses range locks and blocks the most.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="590" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Each level removes one more problem</text>
+
+  <text x="425" y="108" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">DIRTY READ</text>
+  <text x="605" y="108" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">NON-REPEATABLE</text>
+  <text x="785" y="108" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">PHANTOM</text>
+  <text x="1015" y="108" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">HOW IT WORKS</text>
+
+  <!-- row 1 -->
+  <rect x="50" y="124" width="280" height="64" rx="10" fill="#f4f1ea"/>
+  <text x="70" y="162" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">READ UNCOMMITTED</text>
+  <rect x="340" y="124" width="170" height="64" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="425" y="162" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Possible</text>
+  <rect x="520" y="124" width="170" height="64" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="605" y="162" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Possible</text>
+  <rect x="700" y="124" width="170" height="64" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="785" y="162" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Possible</text>
+  <rect x="880" y="124" width="270" height="64" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1015" y="162" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">No shared locks. No waiting</text>
+
+  <!-- row 2 -->
+  <rect x="50" y="198" width="280" height="64" rx="10" fill="#f4f1ea" stroke="#231c16" stroke-width="2"/>
+  <text x="70" y="228" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">READ COMMITTED</text>
+  <text x="70" y="248" font-size="12" text-anchor="start" style="fill:#5a5048">The default</text>
+  <rect x="340" y="198" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="425" y="236" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="520" y="198" width="170" height="64" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="605" y="236" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Possible</text>
+  <rect x="700" y="198" width="170" height="64" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="785" y="236" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Possible</text>
+  <rect x="880" y="198" width="270" height="64" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1015" y="226" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Locks, or row versions when</text>
+  <text x="1015" y="246" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">READ_COMMITTED_SNAPSHOT is on</text>
+
+  <!-- row 3 -->
+  <rect x="50" y="272" width="280" height="64" rx="10" fill="#f4f1ea"/>
+  <text x="70" y="310" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">REPEATABLE READ</text>
+  <rect x="340" y="272" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="425" y="310" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="520" y="272" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="605" y="310" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="700" y="272" width="170" height="64" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="785" y="310" font-size="14" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Possible</text>
+  <rect x="880" y="272" width="270" height="64" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1015" y="300" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">S locks on the rows that it read,</text>
+  <text x="1015" y="320" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">kept to the end</text>
+
+  <!-- row 4 -->
+  <rect x="50" y="346" width="280" height="64" rx="10" fill="#f4f1ea"/>
+  <text x="70" y="384" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">SNAPSHOT</text>
+  <rect x="340" y="346" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="425" y="384" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="520" y="346" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="605" y="384" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="700" y="346" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="785" y="384" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="880" y="346" width="270" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="1015" y="374" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1c5433">Row versions. Readers and</text>
+  <text x="1015" y="394" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1c5433">writers do not wait</text>
+
+  <!-- row 5 -->
+  <rect x="50" y="420" width="280" height="64" rx="10" fill="#f4f1ea"/>
+  <text x="70" y="458" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#231c16">SERIALIZABLE</text>
+  <rect x="340" y="420" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="425" y="458" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="520" y="420" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="605" y="458" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="700" y="420" width="170" height="64" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="785" y="458" font-size="14" font-weight="700" text-anchor="middle" style="fill:#1c5433">No</text>
+  <rect x="880" y="420" width="270" height="64" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="1015" y="448" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Locks on the range, kept to</text>
+  <text x="1015" y="468" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">the end. The most blocking</text>
+
+  <rect x="50" y="508" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="545" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">SNAPSHOT and SERIALIZABLE stop the same three problems. One uses versions, the other uses locks.</text>
+</svg>

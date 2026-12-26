@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Two ways to resolve schema drift. If the change in the database is correct and must stay: run Schema Compare with the database as the source and the project as the target, apply the change to the project files, commit, and the project and the database are the same again. If the project is correct: run Schema Compare with the project as the source and the database as the target, or publish, and the change that was made by hand is removed from the database.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Drift found. Which side is correct?</text>
+
+  <rect x="50" y="80" width="540" height="320" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="320" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">THE DATABASE IS CORRECT</text>
+  <text x="320" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">The hotfix must stay</text>
+  <rect x="80" y="170" width="170" height="70" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="165" y="200" font-size="12" text-anchor="middle" style="fill:#5a5048">Source</text>
+  <text x="165" y="222" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Database</text>
+  <path d="M254 205H386" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="390" y="170" width="170" height="70" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="475" y="200" font-size="12" text-anchor="middle" style="fill:#5a5048">Target</text>
+  <text x="475" y="222" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Project</text>
+  <rect x="80" y="262" width="480" height="116" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="320" y="294" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Apply: the .sql files of the project get the change</text>
+  <text x="320" y="320" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Then commit to source control</text>
+  <text x="320" y="352" font-size="12.5" text-anchor="middle" style="fill:#5a5048">The change is now part of the project. The next publish keeps it</text>
+
+  <rect x="610" y="80" width="540" height="320" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="880" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">THE PROJECT IS CORRECT</text>
+  <text x="880" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">The change by hand must go</text>
+  <rect x="640" y="170" width="170" height="70" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="725" y="200" font-size="12" text-anchor="middle" style="fill:#5a5048">Source</text>
+  <text x="725" y="222" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Project</text>
+  <path d="M814 205H946" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="950" y="170" width="170" height="70" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="1035" y="200" font-size="12" text-anchor="middle" style="fill:#5a5048">Target</text>
+  <text x="1035" y="222" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Database</text>
+  <rect x="640" y="262" width="480" height="116" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="880" y="294" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Publish (or Apply): the database gets the</text>
+  <text x="880" y="316" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">schema of the project</text>
+  <text x="880" y="352" font-size="12.5" text-anchor="middle" style="fill:#5a5048">If rows can be lost, BlockOnPossibleDataLoss stops it</text>
+
+  <rect x="50" y="424" width="1100" height="70" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="454" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">The change always goes FROM the source TO the target. "Switch direction" exchanges the two.</text>
+  <text x="600" y="478" font-size="13.5" text-anchor="middle" style="fill:#5a5048">The rule that prevents drift: all changes go through the project. No change by hand in the database.</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A query arrives and the statistics are old. With AUTO_UPDATE_STATISTICS_ASYNC off, the default: the query waits, the engine updates the statistics, then makes a plan with the new statistics and runs. With AUTO_UPDATE_STATISTICS_ASYNC on: the query runs immediately with a plan from the old statistics, the engine updates the statistics in the background, and the next query gets the new statistics.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8076"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">A query arrives. The statistics are old. Who waits?</text>
+
+  <!-- sync -->
+  <rect x="50" y="80" width="1100" height="170" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="70" y="110" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#1d4578">AUTO_UPDATE_STATISTICS_ASYNC OFF</text>
+  <text x="1130" y="110" font-size="13" font-weight="700" text-anchor="end" style="fill:#1d4578">Synchronous. The default</text>
+  <rect x="70" y="130" width="230" height="96" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="185" y="174" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The query arrives</text>
+  <text x="185" y="196" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Statistics are old</text>
+  <path d="M302 178H336" stroke="#8a8076" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="340" y="130" width="250" height="96" rx="10" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="465" y="174" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">The query WAITS</text>
+  <text x="465" y="196" font-size="12.5" text-anchor="middle" style="fill:#8a2a1f">The statistics are updated</text>
+  <path d="M592 178H626" stroke="#8a8076" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="630" y="130" width="250" height="96" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="755" y="174" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A plan is made with</text>
+  <text x="755" y="196" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">the NEW statistics</text>
+  <path d="M882 178H916" stroke="#8a8076" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="920" y="130" width="210" height="96" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="1025" y="174" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">The query runs</text>
+  <text x="1025" y="196" font-size="12.5" text-anchor="middle" style="fill:#1c5433">Good plan, late start</text>
+
+  <!-- async -->
+  <rect x="50" y="270" width="1100" height="170" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="70" y="300" class="m" font-size="14" font-weight="700" text-anchor="start" style="fill:#7a4f10">AUTO_UPDATE_STATISTICS_ASYNC ON</text>
+  <text x="1130" y="300" font-size="13" font-weight="700" text-anchor="end" style="fill:#7a4f10">Asynchronous</text>
+  <rect x="70" y="320" width="230" height="96" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="185" y="364" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The query arrives</text>
+  <text x="185" y="386" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Statistics are old</text>
+  <path d="M302 368H336" stroke="#8a8076" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="340" y="320" width="250" height="96" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="465" y="364" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">The query runs NOW</text>
+  <text x="465" y="386" font-size="12.5" text-anchor="middle" style="fill:#1c5433">Plan from the OLD statistics</text>
+  <path d="M592 368H626" stroke="#8a8076" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="630" y="320" width="250" height="96" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="755" y="364" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">In the background: the</text>
+  <text x="755" y="386" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">statistics are updated</text>
+  <path d="M882 368H916" stroke="#8a8076" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="920" y="320" width="210" height="96" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1025" y="364" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The NEXT query gets</text>
+  <text x="1025" y="386" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">the new statistics</text>
+
+  <rect x="50" y="464" width="1100" height="70" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="494" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Synchronous: a better plan, but a query can wait or time out.</text>
+  <text x="600" y="518" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Asynchronous: no wait, but this one query can get a bad plan.</text>
+</svg>

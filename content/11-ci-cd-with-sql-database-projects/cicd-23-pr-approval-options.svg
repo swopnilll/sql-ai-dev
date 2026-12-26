@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="The options of the rule Require a pull request before merging, and the problem that each one stops. Required approvals: a number of persons must approve; it stops a merge that nobody reviewed. Dismiss stale pull request approvals when new commits are pushed: an approval is removed when the code changes after it; it stops code that nobody saw from using an old approval. Require review from Code Owners: an owner of the changed files must approve; it stops an approval by a person who does not know that code. Require approval of the most recent reviewable push: a person other than the one who pushed last must approve; it stops a person from approving their own last change. Require conversation resolution before merging: all review comments must be resolved; it stops a merge with open questions.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">"Require a pull request before merging": five options</text>
+
+  <text x="330" y="92" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">THE OPTION</text>
+  <text x="870" y="92" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#8a2a1f">THE PROBLEM THAT IT STOPS</text>
+
+  <rect x="50" y="106" width="560" height="78" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="70" y="140" font-size="15" font-weight="700" text-anchor="start" style="fill:#1c5433">Required approvals: a number</text>
+  <text x="70" y="164" font-size="12.5" text-anchor="start" style="fill:#231c16">For example 2 persons must approve</text>
+  <rect x="630" y="106" width="520" height="78" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="650" y="150" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#231c16">A merge that nobody reviewed</text>
+
+  <rect x="50" y="196" width="560" height="78" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="70" y="230" font-size="15" font-weight="700" text-anchor="start" style="fill:#1c5433">Dismiss stale approvals when new commits are pushed</text>
+  <text x="70" y="254" font-size="12.5" text-anchor="start" style="fill:#231c16">A new commit removes the approvals</text>
+  <rect x="630" y="196" width="520" height="78" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="650" y="230" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#231c16">Approved, THEN changed: code that nobody</text>
+  <text x="650" y="252" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#231c16">saw goes in with an old approval</text>
+
+  <rect x="50" y="286" width="560" height="78" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="70" y="320" font-size="15" font-weight="700" text-anchor="start" style="fill:#1c5433">Require review from Code Owners</text>
+  <text x="70" y="344" font-size="12.5" text-anchor="start" style="fill:#231c16">An owner of the changed files must approve</text>
+  <rect x="630" y="286" width="520" height="78" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="650" y="320" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#231c16">An approval by a person who does not</text>
+  <text x="650" y="342" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#231c16">know that part of the code</text>
+
+  <rect x="50" y="376" width="560" height="78" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="70" y="410" font-size="15" font-weight="700" text-anchor="start" style="fill:#1c5433">Require approval of the most recent reviewable push</text>
+  <text x="70" y="434" font-size="12.5" text-anchor="start" style="fill:#231c16">By a person other than the one who pushed it</text>
+  <rect x="630" y="376" width="520" height="78" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="650" y="420" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#231c16">A person approves their own last change</text>
+
+  <rect x="50" y="466" width="560" height="78" rx="10" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="70" y="500" font-size="15" font-weight="700" text-anchor="start" style="fill:#1c5433">Require conversation resolution before merging</text>
+  <text x="70" y="524" font-size="12.5" text-anchor="start" style="fill:#231c16">All review comments must be resolved</text>
+  <rect x="630" y="466" width="520" height="78" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="650" y="510" font-size="13.5" font-weight="700" text-anchor="start" style="fill:#231c16">A merge with questions that are still open</text>
+
+  <text x="600" y="580" font-size="13.5" text-anchor="middle" style="fill:#5a5048">The rule can also limit the merge method: merge, squash or rebase.</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="From files to a database. A SQL database project is a folder with a .sqlproj file and one .sql file for each object, each with a CREATE statement. Build, with dotnet build, validates the code and makes one file, the .dacpac, in the folder bin/Debug. The build does not connect to a database. Publish compares the .dacpac with the target database and changes the database to match. The .dacpac has the schema only, not the rows.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">From files, to a .dacpac, to a database</text>
+
+  <rect x="50" y="84" width="320" height="340" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="210" y="116" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">1 · THE PROJECT</text>
+  <text x="210" y="144" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">A folder of files, in source control</text>
+  <rect x="70" y="164" width="280" height="50" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="86" y="194" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">dp-800.sqlproj</text>
+  <rect x="70" y="224" width="280" height="50" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="86" y="254" class="m" font-size="13" text-anchor="start" style="fill:#231c16">dbo/Tables/Customer.sql</text>
+  <rect x="70" y="284" width="280" height="50" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="86" y="314" class="m" font-size="13" text-anchor="start" style="fill:#231c16">dbo/Views/vActive.sql</text>
+  <text x="210" y="368" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1d4578">One .sql file for each object,</text>
+  <text x="210" y="388" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1d4578">each with a CREATE statement</text>
+
+  <path d="M374 254H442" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="408" y="236" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Build</text>
+  <text x="408" y="280" class="m" font-size="10.5" text-anchor="middle" style="fill:#5a5048">dotnet build</text>
+
+  <rect x="446" y="84" width="320" height="340" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="606" y="116" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">2 · THE BUILD ARTIFACT</text>
+  <text x="606" y="144" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">One file</text>
+  <rect x="466" y="164" width="280" height="70" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="606" y="196" class="m" font-size="18" font-weight="700" text-anchor="middle" style="fill:#7a4f10">dp-800.dacpac</text>
+  <text x="606" y="218" class="m" font-size="11.5" text-anchor="middle" style="fill:#5a5048">bin/Debug/</text>
+  <rect x="466" y="246" width="280" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="606" y="276" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">The schema of the database,</text>
+  <text x="606" y="296" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">in one package. No rows</text>
+  <rect x="466" y="330" width="280" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="606" y="360" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">The build validates the code.</text>
+  <text x="606" y="380" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">It connects to NO database</text>
+
+  <path d="M770 254H838" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="804" y="236" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Publish</text>
+
+  <rect x="842" y="84" width="308" height="340" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="996" y="116" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">3 · THE TARGET DATABASE</text>
+  <text x="996" y="144" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Azure SQL Database dp-800</text>
+  <rect x="862" y="164" width="268" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="996" y="194" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Publish compares the .dacpac</text>
+  <text x="996" y="214" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">with the database</text>
+  <rect x="862" y="246" width="268" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="996" y="276" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">It makes the script of the</text>
+  <text x="996" y="296" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">differences, and runs it</text>
+  <rect x="862" y="330" width="268" height="72" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="996" y="360" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1c5433">The database now matches</text>
+  <text x="996" y="380" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1c5433">the project</text>
+
+  <rect x="50" y="450" width="1100" height="84" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="482" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">You write the state that you WANT (CREATE TABLE). You do not write ALTER TABLE.</text>
+  <text x="600" y="508" font-size="14" text-anchor="middle" style="fill:#5a5048">Scripts that must run before or after a publish go in a pre-deployment or post-deployment script.</text>
+</svg>

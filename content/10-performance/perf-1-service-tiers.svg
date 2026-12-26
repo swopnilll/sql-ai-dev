@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Two purchasing models. vCore: you select compute and storage separately. It has three service tiers. General Purpose: most workloads, remote storage, latency 5 to 10 milliseconds. Business Critical: local SSD, latency 1 to 2 milliseconds, high resiliency, one free read-only replica. Hyperscale: more than 4 terabytes, up to 100 terabytes or more, and a database made in Hyperscale cannot leave it. DTU: one bundle of compute, memory and I/O that you cannot separate. Its tiers are Basic, Standard and Premium. Basic, S0, S1 and S2 have less than 1 vCore, so they cannot use change data capture.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Two purchasing models, three service tiers in each</text>
+
+  <rect x="50" y="80" width="750" height="410" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="425" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">VCORE</text>
+  <text x="425" y="140" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">You select compute and storage separately</text>
+
+  <rect x="70" y="164" width="230" height="306" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="185" y="194" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">GENERAL PURPOSE</text>
+  <text x="185" y="224" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Most workloads</text>
+  <rect x="86" y="246" width="198" height="46" rx="8" fill="#f4f1ea"/>
+  <text x="185" y="274" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Remote storage</text>
+  <rect x="86" y="302" width="198" height="46" rx="8" fill="#f4f1ea"/>
+  <text x="185" y="330" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Latency 5 to 10 ms</text>
+  <rect x="86" y="358" width="198" height="46" rx="8" fill="#f4f1ea"/>
+  <text x="185" y="386" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Lowest cost</text>
+  <text x="185" y="440" font-size="13" text-anchor="middle" style="fill:#5a5048">The usual answer</text>
+
+  <rect x="310" y="164" width="230" height="306" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="425" y="194" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">BUSINESS CRITICAL</text>
+  <text x="425" y="224" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Fast I/O, high resiliency</text>
+  <rect x="326" y="246" width="198" height="46" rx="8" fill="#f4f1ea"/>
+  <text x="425" y="274" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Local SSD</text>
+  <rect x="326" y="302" width="198" height="46" rx="8" fill="#f4f1ea"/>
+  <text x="425" y="330" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Latency 1 to 2 ms</text>
+  <rect x="326" y="358" width="198" height="46" rx="8" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="425" y="386" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">1 free read-only replica</text>
+  <text x="425" y="440" font-size="13" text-anchor="middle" style="fill:#5a5048">Many updates, long transactions</text>
+
+  <rect x="550" y="164" width="230" height="306" rx="12" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="665" y="194" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">HYPERSCALE</text>
+  <text x="665" y="224" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Very large data</text>
+  <rect x="566" y="246" width="198" height="46" rx="8" fill="#f4f1ea"/>
+  <text x="665" y="274" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">More than 4 TB</text>
+  <rect x="566" y="302" width="198" height="46" rx="8" fill="#f4f1ea"/>
+  <text x="665" y="330" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Up to 100 TB or more</text>
+  <rect x="566" y="358" width="198" height="46" rx="8" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="665" y="386" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Made here: cannot leave</text>
+  <text x="665" y="440" font-size="13" text-anchor="middle" style="fill:#5a5048">Storage grows on demand</text>
+
+  <rect x="820" y="80" width="330" height="410" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="985" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">DTU</text>
+  <text x="985" y="140" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">One bundle. No separation</text>
+  <rect x="840" y="164" width="290" height="58" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="985" y="188" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Basic</text>
+  <text x="985" y="208" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Development, test, small use</text>
+  <rect x="840" y="232" width="290" height="58" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="985" y="256" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Standard (S0, S1, S2, S3 ...)</text>
+  <text x="985" y="276" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Typical workloads</text>
+  <rect x="840" y="300" width="290" height="58" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="985" y="324" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Premium</text>
+  <text x="985" y="344" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Intensive I/O</text>
+  <rect x="840" y="376" width="290" height="94" rx="8" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="985" y="404" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Basic, S0, S1, S2</text>
+  <text x="985" y="426" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Less than 1 vCore</text>
+  <text x="985" y="448" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">No change data capture (CDC)</text>
+
+  <rect x="50" y="514" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="551" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">You can change the tier later. The exception: a database made in Hyperscale.</text>
+</svg>

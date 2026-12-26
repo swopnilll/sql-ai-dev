@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="Four tools to examine performance and the question that each one answers. Execution plan: how does the engine run this one query; you use it in SSMS. Dynamic management views: what happens now, such as resource use, sessions, requests and locks; you use T-SQL. Query Store: what happened before, with the history of plans, and it can force a plan; you use SSMS reports or T-SQL. Query Performance Insight: which are the top queries, in charts in the Azure portal with no tool to install; it reads from Query Store and is for Azure SQL Database only.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Four tools. The question tells you the tool</text>
+
+  <rect x="50" y="80" width="260" height="380" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="180" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">EXECUTION PLAN</text>
+  <text x="180" y="146" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">HOW does this one</text>
+  <text x="180" y="166" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">query run?</text>
+  <rect x="70" y="190" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="180" y="222" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Scan or seek, the join,</text>
+  <text x="180" y="242" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">the sort, the rows</text>
+  <rect x="70" y="278" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="180" y="310" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">One query</text>
+  <text x="180" y="330" font-size="12.5" text-anchor="middle" style="fill:#5a5048">that you have in your hand</text>
+  <rect x="70" y="366" width="220" height="76" rx="8" fill="#ffffff" stroke="#8a8076" stroke-width="1.5"/>
+  <text x="180" y="398" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Where</text>
+  <text x="180" y="420" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">SSMS, SET statements</text>
+
+  <rect x="330" y="80" width="260" height="380" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="460" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">DMVs</text>
+  <text x="460" y="146" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">What happens</text>
+  <text x="460" y="166" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">NOW?</text>
+  <rect x="350" y="190" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="460" y="222" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Resource use, sessions,</text>
+  <text x="460" y="242" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">requests, locks</text>
+  <rect x="350" y="278" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="460" y="310" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Who blocks whom</text>
+  <text x="460" y="330" font-size="12.5" text-anchor="middle" style="fill:#5a5048">at this moment</text>
+  <rect x="350" y="366" width="220" height="76" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="460" y="398" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Where</text>
+  <text x="460" y="420" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">T-SQL</text>
+
+  <rect x="610" y="80" width="260" height="380" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="740" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">QUERY STORE</text>
+  <text x="740" y="146" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">What happened</text>
+  <text x="740" y="166" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">BEFORE?</text>
+  <rect x="630" y="190" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="740" y="222" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">The history of queries,</text>
+  <text x="740" y="242" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">plans and performance</text>
+  <rect x="630" y="278" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="740" y="310" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Compare plans,</text>
+  <text x="740" y="330" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">FORCE a plan</text>
+  <rect x="630" y="366" width="220" height="76" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="740" y="398" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Where</text>
+  <text x="740" y="420" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">SSMS reports, T-SQL</text>
+
+  <rect x="890" y="80" width="260" height="380" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1020" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">QUERY PERFORMANCE INSIGHT</text>
+  <text x="1020" y="146" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Which are the TOP</text>
+  <text x="1020" y="166" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">queries? In charts</text>
+  <rect x="910" y="190" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1020" y="222" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Top queries by CPU,</text>
+  <text x="1020" y="242" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">data I/O, log I/O, duration</text>
+  <rect x="910" y="278" width="220" height="76" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1020" y="310" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">No tool to install,</text>
+  <text x="1020" y="330" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">no T-SQL</text>
+  <rect x="910" y="366" width="220" height="76" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="1020" y="398" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Where</text>
+  <text x="1020" y="420" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The Azure portal</text>
+
+  <rect x="50" y="484" width="1100" height="70" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="514" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Query Performance Insight reads from Query Store. Query Store off = no data.</text>
+  <text x="600" y="538" font-size="13.5" text-anchor="middle" style="fill:#5a5048">It is for Azure SQL Database only.</text>
+</svg>

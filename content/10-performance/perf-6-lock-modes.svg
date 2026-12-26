@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Four lock modes. S, shared: for a read such as SELECT, many sessions can have it together. U, update: a session prepares to change a row, only one session can have it, and readers can continue. X, exclusive: for INSERT, UPDATE and DELETE, only one session, and no other lock is permitted with it. I, intent, as IS, IU or IX: it is on the page and the table, and it says that there is a lock lower down. Together: S with S yes, S with U yes, U with U no, X with all others no.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">The lock modes: one letter for each</text>
+
+  <rect x="50" y="80" width="260" height="330" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="180" y="146" class="m" font-size="48" font-weight="700" text-anchor="middle" style="fill:#1c5433">S</text>
+  <text x="180" y="180" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Shared</text>
+  <rect x="70" y="204" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="180" y="237" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">A read: SELECT</text>
+  <rect x="70" y="272" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="180" y="305" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Many sessions together</text>
+  <rect x="70" y="340" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="180" y="373" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Stops a change of the data</text>
+
+  <rect x="330" y="80" width="260" height="330" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="460" y="146" class="m" font-size="48" font-weight="700" text-anchor="middle" style="fill:#7a4f10">U</text>
+  <text x="460" y="180" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Update</text>
+  <rect x="350" y="204" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="460" y="237" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">"I will change this row"</text>
+  <rect x="350" y="272" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="460" y="305" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">One session at a time</text>
+  <rect x="350" y="340" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="460" y="373" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Becomes X for the change</text>
+
+  <rect x="610" y="80" width="260" height="330" rx="16" fill="#fde8e4" stroke="#b3392b" stroke-width="2"/>
+  <text x="740" y="146" class="m" font-size="48" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">X</text>
+  <text x="740" y="180" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Exclusive</text>
+  <rect x="630" y="204" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="740" y="237" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">INSERT, UPDATE, DELETE</text>
+  <rect x="630" y="272" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="740" y="305" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">One session only</text>
+  <rect x="630" y="340" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="740" y="373" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">No other lock with it</text>
+
+  <rect x="890" y="80" width="260" height="330" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="1020" y="146" class="m" font-size="48" font-weight="700" text-anchor="middle" style="fill:#1d4578">I</text>
+  <text x="1020" y="180" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Intent: IS, IU, IX</text>
+  <rect x="910" y="204" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1020" y="237" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">On the page and the table</text>
+  <rect x="910" y="272" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1020" y="305" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">"There is a lock lower down"</text>
+  <rect x="910" y="340" width="220" height="56" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1020" y="366" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">X on a row = IX on its</text>
+  <text x="1020" y="384" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">page and its table</text>
+
+  <rect x="50" y="440" width="1100" height="90" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="470" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">CAN TWO SESSIONS HAVE THEM ON THE SAME ROW?</text>
+  <text x="600" y="506" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">S + S: yes  ·  S + U: yes  ·  U + U: no  ·  X + all others: no</text>
+</svg>

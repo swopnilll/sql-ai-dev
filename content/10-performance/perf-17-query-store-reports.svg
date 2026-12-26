@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Six Query Store reports and the task for each. A query got slower after its plan changed: Regressed Queries. Which queries use the most CPU, time or reads: Top Resource Consuming Queries. How much the database uses for each hour or day: Overall Resource Consumption. The same query is sometimes fast and sometimes slow: Queries With High Variation. What the queries wait for, such as locks, I/O or CPU: Query Wait Statistics. Which plans someone forced: Queries With Forced Plans. Tracked Queries follows one query that you selected.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Query Store reports: the task tells you the report</text>
+
+  <!-- row 1 -->
+  <rect x="50" y="80" width="353" height="190" rx="16" fill="#fde8e4" stroke="#b3392b" stroke-width="2"/>
+  <text x="226" y="118" font-size="13.5" text-anchor="middle" style="fill:#231c16">A query got SLOWER after</text>
+  <text x="226" y="138" font-size="13.5" text-anchor="middle" style="fill:#231c16">its plan changed</text>
+  <rect x="70" y="164" width="313" height="86" rx="10" fill="#ffffff" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="226" y="214" font-size="17" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Regressed Queries</text>
+
+  <rect x="423" y="80" width="353" height="190" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="600" y="118" font-size="13.5" text-anchor="middle" style="fill:#231c16">Which queries use the MOST</text>
+  <text x="600" y="138" font-size="13.5" text-anchor="middle" style="fill:#231c16">CPU, time or reads?</text>
+  <rect x="443" y="164" width="313" height="86" rx="10" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="600" y="204" font-size="17" font-weight="700" text-anchor="middle" style="fill:#7a4f10">Top Resource</text>
+  <text x="600" y="228" font-size="17" font-weight="700" text-anchor="middle" style="fill:#7a4f10">Consuming Queries</text>
+
+  <rect x="796" y="80" width="354" height="190" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="973" y="118" font-size="13.5" text-anchor="middle" style="fill:#231c16">How much does the database use</text>
+  <text x="973" y="138" font-size="13.5" text-anchor="middle" style="fill:#231c16">for each HOUR or DAY?</text>
+  <rect x="816" y="164" width="314" height="86" rx="10" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="973" y="204" font-size="17" font-weight="700" text-anchor="middle" style="fill:#1d4578">Overall Resource</text>
+  <text x="973" y="228" font-size="17" font-weight="700" text-anchor="middle" style="fill:#1d4578">Consumption</text>
+
+  <!-- row 2 -->
+  <rect x="50" y="290" width="353" height="190" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="226" y="328" font-size="13.5" text-anchor="middle" style="fill:#231c16">The same query is SOMETIMES fast</text>
+  <text x="226" y="348" font-size="13.5" text-anchor="middle" style="fill:#231c16">and sometimes slow</text>
+  <rect x="70" y="374" width="313" height="86" rx="10" fill="#ffffff" stroke="#8a8076" stroke-width="1.5"/>
+  <text x="226" y="414" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Queries With</text>
+  <text x="226" y="438" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">High Variation</text>
+
+  <rect x="423" y="290" width="353" height="190" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="600" y="328" font-size="13.5" text-anchor="middle" style="fill:#231c16">What do the queries WAIT for?</text>
+  <text x="600" y="348" font-size="13.5" text-anchor="middle" style="fill:#231c16">Locks, I/O, CPU, memory</text>
+  <rect x="443" y="374" width="313" height="86" rx="10" fill="#ffffff" stroke="#8a8076" stroke-width="1.5"/>
+  <text x="600" y="414" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Query Wait</text>
+  <text x="600" y="438" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Statistics</text>
+
+  <rect x="796" y="290" width="354" height="190" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="973" y="328" font-size="13.5" text-anchor="middle" style="fill:#231c16">Which plans did someone FORCE?</text>
+  <text x="973" y="348" font-size="13.5" text-anchor="middle" style="fill:#231c16">(and remove the force)</text>
+  <rect x="816" y="374" width="314" height="86" rx="10" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="973" y="414" font-size="17" font-weight="700" text-anchor="middle" style="fill:#1c5433">Queries With</text>
+  <text x="973" y="438" font-size="17" font-weight="700" text-anchor="middle" style="fill:#1c5433">Forced Plans</text>
+
+  <rect x="50" y="504" width="1100" height="70" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="534" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Tracked Queries: follow ONE query that you selected, with all its plans.</text>
+  <text x="600" y="558" font-size="13.5" text-anchor="middle" style="fill:#5a5048">In each report you can select a plan and use Force Plan.</text>
+</svg>

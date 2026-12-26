@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="The four parts of a branch ruleset. Enforcement status: Disabled by default, which enforces nothing, or Active. Bypass list: roles, teams and apps for which the rules do not apply. Target branches: the default branch, all branches, or branches that match a pattern. Rules: what is not permitted, or what is necessary before a merge. In a pattern, one star matches all characters but not a slash. The pattern dev star matches dev, dev2 and develop, and does not match dev slash login. The pattern prod slash star matches prod slash eu, and does not match prod slash eu slash west.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">A branch ruleset has four parts</text>
+
+  <rect x="50" y="80" width="260" height="220" rx="16" fill="#fde8e4" stroke="#b3392b" stroke-width="2"/>
+  <text x="180" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#8a2a1f">1 · ENFORCEMENT STATUS</text>
+  <text x="180" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Is it on?</text>
+  <rect x="68" y="158" width="224" height="56" rx="8" fill="#ffffff" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="180" y="182" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Disabled (the default)</text>
+  <text x="180" y="202" font-size="12" text-anchor="middle" style="fill:#5a5048">Enforces nothing</text>
+  <rect x="68" y="224" width="224" height="56" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="180" y="248" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">Active</text>
+  <text x="180" y="268" font-size="12" text-anchor="middle" style="fill:#5a5048">The rules are enforced</text>
+
+  <rect x="330" y="80" width="260" height="220" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="460" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">2 · BYPASS LIST</text>
+  <text x="460" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Who is exempt?</text>
+  <rect x="348" y="158" width="224" height="122" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="460" y="190" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Roles, teams, apps</text>
+  <text x="460" y="218" font-size="12.5" text-anchor="middle" style="fill:#5a5048">The rules do not apply</text>
+  <text x="460" y="236" font-size="12.5" text-anchor="middle" style="fill:#5a5048">to them</text>
+  <text x="460" y="264" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Optional. Keep it short</text>
+
+  <rect x="610" y="80" width="260" height="220" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="740" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">3 · TARGET BRANCHES</text>
+  <text x="740" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Which branches?</text>
+  <rect x="628" y="158" width="224" height="122" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="740" y="188" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The default branch</text>
+  <text x="740" y="216" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">All branches</text>
+  <text x="740" y="244" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Include or exclude</text>
+  <text x="740" y="264" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">by pattern</text>
+
+  <rect x="890" y="80" width="260" height="220" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1020" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">4 · RULES</text>
+  <text x="1020" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">What is the control?</text>
+  <rect x="908" y="158" width="224" height="122" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1020" y="190" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Require a pull request</text>
+  <text x="1020" y="216" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Require status checks</text>
+  <text x="1020" y="242" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Block force pushes</text>
+  <text x="1020" y="266" font-size="12" text-anchor="middle" style="fill:#5a5048">and more: the next picture</text>
+
+  <rect x="50" y="324" width="1100" height="230" rx="16" fill="#ffffff" stroke="#2b62a8" stroke-width="2"/>
+  <text x="600" y="356" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">PATTERNS · ONE * MATCHES ALL CHARACTERS, BUT NOT A SLASH</text>
+
+  <text x="200" y="398" class="m" font-size="22" font-weight="700" text-anchor="middle" style="fill:#1d4578">dev*</text>
+  <rect x="330" y="374" width="380" height="38" rx="8" fill="#e2f3e8"/>
+  <text x="520" y="399" class="m" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">dev   dev2   develop</text>
+  <rect x="730" y="374" width="380" height="38" rx="8" fill="#fde8e4"/>
+  <text x="920" y="399" class="m" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">dev/login</text>
+
+  <text x="200" y="458" class="m" font-size="22" font-weight="700" text-anchor="middle" style="fill:#1d4578">prod/*</text>
+  <rect x="330" y="434" width="380" height="38" rx="8" fill="#e2f3e8"/>
+  <text x="520" y="459" class="m" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">prod/eu   prod/us</text>
+  <rect x="730" y="434" width="380" height="38" rx="8" fill="#fde8e4"/>
+  <text x="920" y="459" class="m" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">prod/eu/west   prod</text>
+
+  <text x="520" y="506" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1c5433">Matches</text>
+  <text x="920" y="506" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Does not match</text>
+  <text x="600" y="536" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Each slash is a level. One star stays in its level.</text>
+</svg>

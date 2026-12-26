@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="Schema drift. On day 1 the project and the database are the same: table TableTest with Id and Description nvarchar 100. Then a person runs ALTER TABLE directly in the database: Description becomes nvarchar 200 and a column Notes is added. In the project, a developer adds a column Note. Now the two are different. Schema Compare, with the project as the source and the database as the target, shows the action Change for TableTest: alter Description to 100, drop the column Notes, add the column Note.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Schema drift: the database changed, and the project does not know</text>
+
+  <!-- project lane -->
+  <text x="50" y="100" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#7a4f10">THE PROJECT</text>
+  <rect x="50" y="112" width="330" height="120" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="66" y="140" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">dbo.TableTest</text>
+  <text x="66" y="166" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">Id           int</text>
+  <text x="66" y="190" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">Description  nvarchar(100)</text>
+  <path d="M384 172H466" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="425" y="158" font-size="11.5" text-anchor="middle" style="fill:#5a5048">a developer</text>
+  <rect x="470" y="112" width="330" height="120" rx="12" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="486" y="140" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">dbo.TableTest</text>
+  <text x="486" y="166" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">Id           int</text>
+  <text x="486" y="190" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">Description  nvarchar(100)</text>
+  <text x="486" y="214" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#7a4f10">Note         nvarchar(100)</text>
+
+  <!-- database lane -->
+  <text x="50" y="278" font-size="11.5" font-weight="700" text-anchor="start" letter-spacing=".07em" style="fill:#1d4578">THE DATABASE</text>
+  <rect x="50" y="290" width="330" height="120" rx="12" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="66" y="318" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">dbo.TableTest</text>
+  <text x="66" y="344" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">Id           int</text>
+  <text x="66" y="368" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">Description  nvarchar(100)</text>
+  <path d="M384 350H466" stroke="#b3392b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="425" y="330" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">ALTER TABLE</text>
+  <text x="425" y="372" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">by hand</text>
+  <rect x="470" y="290" width="330" height="120" rx="12" fill="#e3eefb" stroke="#b3392b" stroke-width="2"/>
+  <text x="486" y="318" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">dbo.TableTest</text>
+  <text x="486" y="344" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">Id           int</text>
+  <text x="486" y="368" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#8a2a1f">Description  nvarchar(200)</text>
+  <text x="486" y="392" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#8a2a1f">Notes        nvarchar(100)</text>
+
+  <text x="215" y="440" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1c5433">Day 1: the same</text>
+  <text x="635" y="440" font-size="13" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Today: different = drift</text>
+
+  <!-- compare -->
+  <path d="M804 172L846 230" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M804 350L846 292" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="850" y="112" width="300" height="298" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1000" y="144" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">SCHEMA COMPARE</text>
+  <text x="1000" y="170" font-size="13" text-anchor="middle" style="fill:#231c16">Source: project. Target: database</text>
+  <rect x="868" y="188" width="264" height="42" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1000" y="214" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Action: Change · TableTest</text>
+  <rect x="868" y="240" width="264" height="150" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="882" y="268" class="m" font-size="11.5" text-anchor="start" style="fill:#231c16">ALTER COLUMN Description</text>
+  <text x="882" y="286" class="m" font-size="11.5" text-anchor="start" style="fill:#231c16">  nvarchar(100)</text>
+  <text x="882" y="316" class="m" font-size="11.5" font-weight="700" text-anchor="start" style="fill:#8a2a1f">DROP COLUMN Notes</text>
+  <text x="882" y="346" class="m" font-size="11.5" text-anchor="start" style="fill:#231c16">ADD Note nvarchar(100)</text>
+  <text x="1000" y="376" font-size="11.5" text-anchor="middle" style="fill:#5a5048">The script to make the target = source</text>
+
+  <rect x="50" y="468" width="1100" height="86" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="500" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">If you publish now, the change that was made by hand is REMOVED (or the publish is blocked).</text>
+  <text x="600" y="526" font-size="14" text-anchor="middle" style="fill:#5a5048">Notes and Note are two different columns for the tool: one DROP and one ADD. The data of Notes is lost.</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Eight branch rules and the need that each one answers. A second person must approve each change: Require a pull request before merging. The build and the tests must be green: Require status checks to pass. Nobody can rewrite the history of the branch: Block force pushes. Nobody can delete the branch, or push to it directly: Restrict deletions and Restrict updates. The history must have no merge commits: Require linear history, with squash or rebase. The change must deploy to staging first: Require deployments to succeed. Each commit must prove who made it: Require signed commits. A security scan must find no problem: Require code scanning results.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Branch rules: the need tells you the rule</text>
+
+  <!-- row 1 -->
+  <rect x="50" y="78" width="260" height="230" rx="14" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="180" y="112" font-size="13" text-anchor="middle" style="fill:#231c16">A second person must</text>
+  <text x="180" y="130" font-size="13" text-anchor="middle" style="fill:#231c16">APPROVE each change</text>
+  <rect x="66" y="154" width="228" height="134" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="180" y="204" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1c5433">Require a pull request</text>
+  <text x="180" y="226" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1c5433">before merging</text>
+
+  <rect x="330" y="78" width="260" height="230" rx="14" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="460" y="112" font-size="13" text-anchor="middle" style="fill:#231c16">The BUILD and the TESTS</text>
+  <text x="460" y="130" font-size="13" text-anchor="middle" style="fill:#231c16">must be green</text>
+  <rect x="346" y="154" width="228" height="134" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="460" y="204" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1c5433">Require status checks</text>
+  <text x="460" y="226" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1c5433">to pass</text>
+  <text x="460" y="262" font-size="12" text-anchor="middle" style="fill:#5a5048">The workflow is the check</text>
+
+  <rect x="610" y="78" width="260" height="230" rx="14" fill="#fde8e4" stroke="#b3392b" stroke-width="2"/>
+  <text x="740" y="112" font-size="13" text-anchor="middle" style="fill:#231c16">Nobody can REWRITE the</text>
+  <text x="740" y="130" font-size="13" text-anchor="middle" style="fill:#231c16">history of the branch</text>
+  <rect x="626" y="154" width="228" height="134" rx="8" fill="#ffffff" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="740" y="216" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Block force pushes</text>
+
+  <rect x="890" y="78" width="260" height="230" rx="14" fill="#fde8e4" stroke="#b3392b" stroke-width="2"/>
+  <text x="1020" y="112" font-size="13" text-anchor="middle" style="fill:#231c16">Nobody can DELETE the branch,</text>
+  <text x="1020" y="130" font-size="13" text-anchor="middle" style="fill:#231c16">or push to it directly</text>
+  <rect x="906" y="154" width="228" height="134" rx="8" fill="#ffffff" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="1020" y="204" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Restrict deletions</text>
+  <text x="1020" y="226" font-size="15" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Restrict updates</text>
+  <text x="1020" y="262" font-size="12" text-anchor="middle" style="fill:#5a5048">Only the bypass list can</text>
+
+  <!-- row 2 -->
+  <rect x="50" y="328" width="260" height="230" rx="14" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="180" y="362" font-size="13" text-anchor="middle" style="fill:#231c16">The history must have</text>
+  <text x="180" y="380" font-size="13" text-anchor="middle" style="fill:#231c16">NO merge commits</text>
+  <rect x="66" y="404" width="228" height="134" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="180" y="454" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1d4578">Require linear history</text>
+  <text x="180" y="490" font-size="12" text-anchor="middle" style="fill:#5a5048">Merge with squash or rebase</text>
+
+  <rect x="330" y="328" width="260" height="230" rx="14" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="460" y="362" font-size="13" text-anchor="middle" style="fill:#231c16">The change must DEPLOY to</text>
+  <text x="460" y="380" font-size="13" text-anchor="middle" style="fill:#231c16">staging first</text>
+  <rect x="346" y="404" width="228" height="134" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="460" y="454" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1d4578">Require deployments</text>
+  <text x="460" y="476" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1d4578">to succeed</text>
+  <text x="460" y="512" font-size="12" text-anchor="middle" style="fill:#5a5048">You name the environments</text>
+
+  <rect x="610" y="328" width="260" height="230" rx="14" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="740" y="362" font-size="13" text-anchor="middle" style="fill:#231c16">Each commit must PROVE</text>
+  <text x="740" y="380" font-size="13" text-anchor="middle" style="fill:#231c16">who made it</text>
+  <rect x="626" y="404" width="228" height="134" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="740" y="466" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a4f10">Require signed commits</text>
+
+  <rect x="890" y="328" width="260" height="230" rx="14" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1020" y="362" font-size="13" text-anchor="middle" style="fill:#231c16">A SECURITY SCAN must</text>
+  <text x="1020" y="380" font-size="13" text-anchor="middle" style="fill:#231c16">find no problem</text>
+  <rect x="906" y="404" width="228" height="134" rx="8" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="1020" y="454" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a4f10">Require code scanning</text>
+  <text x="1020" y="476" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a4f10">results</text>
+  <text x="1020" y="512" font-size="12" text-anchor="middle" style="fill:#5a5048">For example CodeQL</text>
+</svg>

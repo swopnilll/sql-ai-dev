@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Four options for backup storage redundancy. Locally redundant: three copies in one building of one region, lowest cost, the data stays in the region. Zone-redundant: copies in three buildings of one region, the data stays in the region. Geo-redundant, the default: copies in a second region, the data leaves the region. Geo-zone-redundant: three buildings in the first region and a second region, highest cost, the data leaves the region. If there is a rule on data residency, select locally redundant or zone-redundant.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+  </style>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Where are the copies of the backup?</text>
+
+  <!-- LRS -->
+  <rect x="50" y="80" width="260" height="370" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="180" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">LOCALLY REDUNDANT</text>
+  <text x="180" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">One building</text>
+  <rect x="70" y="160" width="220" height="150" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="180" y="182" font-size="12" text-anchor="middle" style="fill:#5a5048">Region 1</text>
+  <rect x="140" y="196" width="80" height="96" rx="6" fill="#2b62a8"/>
+  <text x="180" y="250" font-size="13" font-weight="700" text-anchor="middle" style="fill:#ffffff">3 copies</text>
+  <text x="180" y="348" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Lowest cost</text>
+  <rect x="70" y="372" width="220" height="56" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="180" y="405" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">Data stays in the region</text>
+
+  <!-- ZRS -->
+  <rect x="330" y="80" width="260" height="370" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="460" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">ZONE-REDUNDANT</text>
+  <text x="460" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Three buildings</text>
+  <rect x="350" y="160" width="220" height="150" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="460" y="182" font-size="12" text-anchor="middle" style="fill:#5a5048">Region 1</text>
+  <rect x="368" y="196" width="52" height="96" rx="6" fill="#2b62a8"/>
+  <rect x="434" y="196" width="52" height="96" rx="6" fill="#2b62a8"/>
+  <rect x="500" y="196" width="52" height="96" rx="6" fill="#2b62a8"/>
+  <text x="460" y="348" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Low cost</text>
+  <rect x="350" y="372" width="220" height="56" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="460" y="405" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">Data stays in the region</text>
+
+  <!-- GRS -->
+  <rect x="610" y="80" width="260" height="370" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="740" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">GEO-REDUNDANT (DEFAULT)</text>
+  <text x="740" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">A second region</text>
+  <rect x="630" y="160" width="104" height="150" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="682" y="182" font-size="12" text-anchor="middle" style="fill:#5a5048">Region 1</text>
+  <rect x="656" y="196" width="52" height="96" rx="6" fill="#2b62a8"/>
+  <rect x="746" y="160" width="104" height="150" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="798" y="182" font-size="12" text-anchor="middle" style="fill:#5a5048">Region 2</text>
+  <rect x="772" y="196" width="52" height="96" rx="6" fill="#b7791f"/>
+  <text x="740" y="348" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Higher cost</text>
+  <rect x="630" y="372" width="220" height="56" rx="8" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="740" y="405" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Data leaves the region</text>
+
+  <!-- GZRS -->
+  <rect x="890" y="80" width="260" height="370" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1020" y="112" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">GEO-ZONE-REDUNDANT</text>
+  <text x="1020" y="140" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Three buildings + a region</text>
+  <rect x="910" y="160" width="132" height="150" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="976" y="182" font-size="12" text-anchor="middle" style="fill:#5a5048">Region 1</text>
+  <rect x="922" y="196" width="30" height="96" rx="5" fill="#2b62a8"/>
+  <rect x="961" y="196" width="30" height="96" rx="5" fill="#2b62a8"/>
+  <rect x="1000" y="196" width="30" height="96" rx="5" fill="#2b62a8"/>
+  <rect x="1052" y="160" width="78" height="150" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1091" y="182" font-size="12" text-anchor="middle" style="fill:#5a5048">Region 2</text>
+  <rect x="1071" y="196" width="40" height="96" rx="6" fill="#b7791f"/>
+  <text x="1020" y="348" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">Highest cost</text>
+  <rect x="910" y="372" width="220" height="56" rx="8" fill="#fde8e4" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="1020" y="405" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Data leaves the region</text>
+
+  <rect x="50" y="474" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="511" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">A rule on data residency? Select locally redundant or zone-redundant.</text>
+</svg>

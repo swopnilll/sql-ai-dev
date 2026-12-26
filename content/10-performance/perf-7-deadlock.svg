@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A deadlock. Session 1 has the exclusive lock on row A and waits for row B. Session 2 has the exclusive lock on row B and waits for row A. Each one waits for the other, so no session can continue. The engine finds the deadlock, selects one session as the victim, rolls it back with error 1205, and the other session continues.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3392b"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Deadlock: each session waits for the other</text>
+
+  <rect x="450" y="84" width="300" height="76" rx="12" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="600" y="130" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Row A</text>
+  <rect x="450" y="334" width="300" height="76" rx="12" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="600" y="380" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Row B</text>
+
+  <rect x="50" y="196" width="300" height="102" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="200" y="240" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Session 1</text>
+  <text x="200" y="266" font-size="13" text-anchor="middle" style="fill:#5a5048">Changed A, now wants B</text>
+  <rect x="850" y="196" width="300" height="102" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="1000" y="240" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">Session 2</text>
+  <text x="1000" y="266" font-size="13" text-anchor="middle" style="fill:#5a5048">Changed B, now wants A</text>
+
+  <path d="M300 192L446 130" stroke="#2b7a4b" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <text x="250" y="156" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">has the X lock</text>
+  <path d="M300 302L446 364" stroke="#b3392b" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#r)"/>
+  <text x="250" y="348" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">waits for</text>
+  <path d="M900 302L754 364" stroke="#2b7a4b" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <text x="950" y="348" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#1c5433">has the X lock</text>
+  <path d="M900 192L754 130" stroke="#b3392b" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#r)"/>
+  <text x="950" y="156" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">waits for</text>
+
+  <rect x="50" y="446" width="1100" height="84" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="480" font-size="17" font-weight="700" text-anchor="middle" style="fill:#231c16">The engine selects one session as the victim and rolls it back: error 1205.</text>
+  <text x="600" y="508" font-size="14" text-anchor="middle" style="fill:#5a5048">The other session continues. Blocking can end without help. A deadlock cannot.</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="The parts of one SQL Server unit test, in order. The pre-test script, optional, prepares the data and runs with the privileged context. The test script is T-SQL that runs the code under test and returns a result set; it runs with the execution context. The test conditions examine the result set and decide pass or fail. The post-test script, optional, removes the test data and runs with the privileged context.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">One unit test: three scripts and the test conditions</text>
+
+  <rect x="50" y="84" width="245" height="300" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="172" y="116" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">1 · PRE-TEST</text>
+  <text x="172" y="144" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Prepare</text>
+  <rect x="66" y="164" width="213" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="172" y="198" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Remove old test rows,</text>
+  <text x="172" y="218" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">add the rows that</text>
+  <text x="172" y="238" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">the test needs</text>
+  <text x="172" y="290" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Optional</text>
+  <rect x="80" y="322" width="185" height="40" rx="20" fill="#8a8076"/>
+  <text x="172" y="347" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">Privileged context</text>
+
+  <path d="M299 234H331" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <rect x="335" y="84" width="245" height="300" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="457" y="116" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">2 · TEST</text>
+  <text x="457" y="144" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Run the code</text>
+  <rect x="351" y="164" width="213" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="365" y="194" class="m" font-size="12" text-anchor="start" style="fill:#231c16">EXEC @rc =</text>
+  <text x="365" y="214" class="m" font-size="12" text-anchor="start" style="fill:#231c16">  dbo.procTest ...;</text>
+  <text x="365" y="240" class="m" font-size="12" font-weight="700" text-anchor="start" style="fill:#1d4578">SELECT @rc;</text>
+  <text x="457" y="290" font-size="12.5" text-anchor="middle" style="fill:#5a5048">T-SQL. It returns a result set</text>
+  <rect x="365" y="322" width="185" height="40" rx="20" fill="#2b62a8"/>
+  <text x="457" y="347" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">Execution context</text>
+
+  <path d="M584 234H616" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <rect x="620" y="84" width="245" height="300" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="742" y="116" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">3 · TEST CONDITIONS</text>
+  <text x="742" y="144" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Pass or fail</text>
+  <rect x="636" y="164" width="213" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="742" y="198" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Scalar value:</text>
+  <text x="742" y="218" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">result set 1, row 1,</text>
+  <text x="742" y="238" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">column 1 = -555</text>
+  <text x="742" y="290" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Examine the result set</text>
+  <text x="742" y="338" font-size="13" font-weight="700" text-anchor="middle" style="fill:#1c5433">Not true: the test FAILS</text>
+
+  <path d="M869 234H901" stroke="#231c16" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <rect x="905" y="84" width="245" height="300" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="1027" y="116" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#5a5048">4 · POST-TEST</text>
+  <text x="1027" y="144" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Clean</text>
+  <rect x="921" y="164" width="213" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="1027" y="208" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">Remove the rows that</text>
+  <text x="1027" y="228" font-size="13" font-weight="700" text-anchor="middle" style="fill:#231c16">the test added</text>
+  <text x="1027" y="290" font-size="12.5" text-anchor="middle" style="fill:#5a5048">Optional</text>
+  <rect x="935" y="322" width="185" height="40" rx="20" fill="#8a8076"/>
+  <text x="1027" y="347" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">Privileged context</text>
+
+  <rect x="50" y="410" width="1100" height="104" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="442" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Two connections. Execution context: the permissions of the application, for the test script.</text>
+  <text x="600" y="468" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">Privileged context: higher permissions, for pre-test, post-test and deployment.</text>
+  <text x="600" y="494" font-size="13.5" text-anchor="middle" style="fill:#5a5048">A test must give the same result each time. So it removes its own data.</text>
+</svg>

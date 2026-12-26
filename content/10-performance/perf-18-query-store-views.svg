@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="The Query Store catalog views and how they join. sys.query_store_query_text has the text of the query and the key query_text_id. It joins to sys.query_store_query on query_text_id; that view has one row for each query and the key query_id. It joins to sys.query_store_plan on query_id; that view has one row for each plan of a query, the key plan_id and the column is_forced_plan. The plan joins on plan_id to sys.query_store_runtime_stats, with the number of executions, the duration, the CPU and the reads, and to sys.query_store_wait_stats, with what the plan waited for.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Query Store views: text, query, plan, statistics</text>
+
+  <rect x="50" y="170" width="250" height="190" rx="14" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="175" y="200" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#231c16">sys.query_store_query_text</text>
+  <text x="175" y="226" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The text</text>
+  <rect x="68" y="244" width="214" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="82" y="274" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#231c16">query_text_id</text>
+  <text x="82" y="300" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">query_sql_text</text>
+
+  <path d="M302 265H330" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect x="334" y="170" width="250" height="190" rx="14" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="459" y="200" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#1d4578">sys.query_store_query</text>
+  <text x="459" y="226" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">One row for each query</text>
+  <rect x="352" y="244" width="214" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="366" y="274" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#231c16">query_id</text>
+  <text x="366" y="300" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">query_text_id</text>
+
+  <path d="M586 265H614" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect x="618" y="170" width="250" height="190" rx="14" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="743" y="200" class="m" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#7a4f10">sys.query_store_plan</text>
+  <text x="743" y="226" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">One row for each plan</text>
+  <rect x="636" y="244" width="214" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="650" y="270" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#231c16">plan_id</text>
+  <text x="650" y="294" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">query_id</text>
+  <text x="650" y="318" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">is_forced_plan</text>
+
+  <path d="M870 240L898 178" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M870 290L898 352" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <rect x="902" y="80" width="250" height="180" rx="14" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1027" y="108" class="m" font-size="11" font-weight="700" text-anchor="middle" style="fill:#1c5433">sys.query_store_runtime_stats</text>
+  <text x="1027" y="132" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">How it ran</text>
+  <rect x="920" y="148" width="214" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="934" y="174" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#231c16">plan_id</text>
+  <text x="934" y="198" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">count_executions</text>
+  <text x="934" y="222" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">avg_duration, avg_cpu_time</text>
+
+  <rect x="902" y="280" width="250" height="180" rx="14" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1027" y="308" class="m" font-size="11" font-weight="700" text-anchor="middle" style="fill:#1c5433">sys.query_store_wait_stats</text>
+  <text x="1027" y="332" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">What it waited for</text>
+  <rect x="920" y="348" width="214" height="96" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="934" y="374" class="m" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#231c16">plan_id</text>
+  <text x="934" y="398" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">wait_category_desc</text>
+  <text x="934" y="422" class="m" font-size="12.5" text-anchor="start" style="fill:#231c16">total_query_wait_time_ms</text>
+
+  <text x="316" y="392" class="m" font-size="11.5" text-anchor="middle" style="fill:#5a5048">query_text_id</text>
+  <text x="600" y="392" class="m" font-size="11.5" text-anchor="middle" style="fill:#5a5048">query_id</text>
+  <text x="884" y="272" class="m" font-size="11.5" text-anchor="middle" style="fill:#5a5048">plan_id</text>
+
+  <rect x="50" y="480" width="1100" height="56" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="515" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">One text, one query, MANY plans. The statistics are for each plan, not for each query.</text>
+</svg>

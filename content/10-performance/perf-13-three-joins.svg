@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="The three join operators. Nested Loops: one input is small and the other has an index on the join column; for each row of the small input the engine does a seek in the other. Merge Join: the two inputs are sorted on the join column, usually by an index; the engine reads the two lists together in one pass, which is fast for large inputs. Hash Match: large inputs that are not sorted and have no index; the engine builds a hash table in memory, and it can be a sign that an index is missing. An adaptive join decides between Nested Loops and Hash Match during the run, after it reads the first input, from compatibility level 140.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Three ways to do a join. The inputs decide</text>
+
+  <rect x="50" y="80" width="353" height="350" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="226" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1d4578">NESTED LOOPS</text>
+  <text x="226" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Small + indexed</text>
+  <rect x="70" y="164" width="313" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="226" y="206" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">One input is SMALL</text>
+  <rect x="70" y="248" width="313" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="226" y="280" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The other has an INDEX</text>
+  <text x="226" y="300" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">on the join column</text>
+  <rect x="70" y="332" width="313" height="78" rx="8" fill="#ffffff" stroke="#2b62a8" stroke-width="1.5"/>
+  <text x="226" y="366" font-size="12.5" text-anchor="middle" style="fill:#1d4578">For each row of the small input,</text>
+  <text x="226" y="386" font-size="12.5" text-anchor="middle" style="fill:#1d4578">a seek in the other</text>
+
+  <rect x="423" y="80" width="353" height="350" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="600" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#1c5433">MERGE JOIN</text>
+  <text x="600" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Large + sorted</text>
+  <rect x="443" y="164" width="313" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="206" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The two inputs are not small</text>
+  <rect x="443" y="248" width="313" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="280" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The two are SORTED on the</text>
+  <text x="600" y="300" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">join column (an index does it)</text>
+  <rect x="443" y="332" width="313" height="78" rx="8" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="600" y="366" font-size="12.5" text-anchor="middle" style="fill:#1c5433">Reads the two lists together,</text>
+  <text x="600" y="386" font-size="12.5" text-anchor="middle" style="fill:#1c5433">one pass. Very efficient</text>
+
+  <rect x="796" y="80" width="354" height="350" rx="16" fill="#fde8e4" stroke="#b3392b" stroke-width="2"/>
+  <text x="973" y="114" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#8a2a1f">HASH MATCH</text>
+  <text x="973" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">Large + not sorted</text>
+  <rect x="816" y="164" width="314" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="973" y="206" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">The inputs are LARGE</text>
+  <rect x="816" y="248" width="314" height="72" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="973" y="280" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">NOT sorted, NO index</text>
+  <text x="973" y="300" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#231c16">on the join column</text>
+  <rect x="816" y="332" width="314" height="78" rx="8" fill="#ffffff" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="973" y="366" font-size="12.5" text-anchor="middle" style="fill:#8a2a1f">Builds a hash table in memory.</text>
+  <text x="973" y="386" font-size="12.5" text-anchor="middle" style="fill:#8a2a1f">Can be a sign of a missing index</text>
+
+  <rect x="50" y="454" width="1100" height="100" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="600" y="484" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing=".07em" style="fill:#7a4f10">ADAPTIVE JOIN · COMPATIBILITY LEVEL 140 OR HIGHER</text>
+  <text x="600" y="512" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">The engine reads the first input, counts the rows, and THEN selects:</text>
+  <text x="600" y="536" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">few rows: Nested Loops. Many rows: Hash Match.</text>
+</svg>

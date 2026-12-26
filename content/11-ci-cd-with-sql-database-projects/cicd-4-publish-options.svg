@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="Four options of a publish profile. BlockOnPossibleDataLoss, default True: publish stops if a change can lose rows, for example a column that is dropped or a type that gets smaller. DropObjectsNotInSource, default False: when True, objects that are in the database but not in the project are dropped. IgnoreColumnOrder: a different order of the columns is not a difference. AllowIncompatiblePlatform: publish also when the target platform of the project and the database are different.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Publish profile: four options to know</text>
+
+  <rect x="50" y="80" width="540" height="200" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="74" y="116" class="m" font-size="16" font-weight="700" text-anchor="start" style="fill:#1c5433">BlockOnPossibleDataLoss</text>
+  <rect x="440" y="94" width="130" height="32" rx="16" fill="#2b7a4b"/>
+  <text x="505" y="115" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">Default: True</text>
+  <rect x="72" y="140" width="496" height="120" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="320" y="172" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">Publish STOPS if a change can lose rows</text>
+  <text x="320" y="200" font-size="13" text-anchor="middle" style="fill:#5a5048">A column is dropped from a table that has rows</text>
+  <text x="320" y="222" font-size="13" text-anchor="middle" style="fill:#5a5048">nvarchar(100) changes to nvarchar(50)</text>
+  <text x="320" y="244" font-size="13" text-anchor="middle" style="fill:#5a5048">The safety option. Keep it True for production</text>
+
+  <rect x="610" y="80" width="540" height="200" rx="16" fill="#fde8e4" stroke="#b3392b" stroke-width="2"/>
+  <text x="634" y="116" class="m" font-size="16" font-weight="700" text-anchor="start" style="fill:#8a2a1f">DropObjectsNotInSource</text>
+  <rect x="1000" y="94" width="130" height="32" rx="16" fill="#ffffff" stroke="#b3392b" stroke-width="1.5"/>
+  <text x="1065" y="115" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#8a2a1f">Default: False</text>
+  <rect x="632" y="140" width="496" height="120" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="880" y="172" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">True: objects in the database that are NOT</text>
+  <text x="880" y="192" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">in the project are DROPPED</text>
+  <text x="880" y="222" font-size="13" text-anchor="middle" style="fill:#5a5048">False: publish adds and changes. It drops nothing extra</text>
+  <text x="880" y="244" font-size="13" text-anchor="middle" style="fill:#5a5048">True makes the database exactly the same as the project</text>
+
+  <rect x="50" y="300" width="540" height="170" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="74" y="336" class="m" font-size="16" font-weight="700" text-anchor="start" style="fill:#231c16">IgnoreColumnOrder</text>
+  <rect x="72" y="356" width="496" height="94" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="320" y="388" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">True: a different ORDER of the columns</text>
+  <text x="320" y="408" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">is not a difference</text>
+  <text x="320" y="434" font-size="13" text-anchor="middle" style="fill:#5a5048">Prevents a rebuild of the table only to move a column</text>
+
+  <rect x="610" y="300" width="540" height="170" rx="16" fill="#f4f1ea" stroke="#8a8076" stroke-width="2"/>
+  <text x="634" y="336" class="m" font-size="16" font-weight="700" text-anchor="start" style="fill:#231c16">AllowIncompatiblePlatform</text>
+  <rect x="632" y="356" width="496" height="94" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="880" y="388" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">True: publish also when the target platform of the</text>
+  <text x="880" y="408" font-size="14" font-weight="700" text-anchor="middle" style="fill:#231c16">project and the database are DIFFERENT</text>
+  <text x="880" y="434" font-size="13" text-anchor="middle" style="fill:#5a5048">Example: a SQL Server 2022 project to Azure SQL Database</text>
+
+  <rect x="50" y="494" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="531" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">The publish profile is a file (.publish.xml): the target and these options, kept with the project.</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A chain of three objects. sys.dm_exec_sessions has one row for each connection: who is connected, with the login name, host name, program name, isolation level and the number of open transactions. It joins on session_id to sys.dm_exec_requests, which has one row for each request that runs now: the status, the command, the CPU time, the blocking session and the sql_handle. With CROSS APPLY, the sql_handle goes to the function sys.dm_exec_sql_text, which returns the text of the query.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700" text-anchor="start" style="fill:#231c16">Who is connected, what runs now, and its text</text>
+
+  <rect x="50" y="80" width="330" height="360" rx="16" fill="#e3eefb" stroke="#2b62a8" stroke-width="2"/>
+  <text x="215" y="114" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1d4578">sys.dm_exec_sessions</text>
+  <text x="215" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">WHO is connected</text>
+  <text x="215" y="164" font-size="12.5" text-anchor="middle" style="fill:#5a5048">One row for each session</text>
+  <rect x="70" y="182" width="290" height="238" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="88" y="212" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">session_id</text>
+  <text x="88" y="240" class="m" font-size="13" text-anchor="start" style="fill:#231c16">login_name</text>
+  <text x="88" y="268" class="m" font-size="13" text-anchor="start" style="fill:#231c16">host_name</text>
+  <text x="88" y="296" class="m" font-size="13" text-anchor="start" style="fill:#231c16">program_name</text>
+  <text x="88" y="324" class="m" font-size="13" text-anchor="start" style="fill:#231c16">status</text>
+  <text x="88" y="352" class="m" font-size="13" text-anchor="start" style="fill:#231c16">transaction_isolation_level</text>
+  <text x="88" y="380" class="m" font-size="13" text-anchor="start" style="fill:#231c16">open_transaction_count</text>
+
+  <path d="M382 260H432" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="408" y="244" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">JOIN</text>
+  <text x="408" y="284" class="m" font-size="10.5" text-anchor="middle" style="fill:#5a5048">session_id</text>
+
+  <rect x="436" y="80" width="330" height="360" rx="16" fill="#fff3d6" stroke="#b7791f" stroke-width="2"/>
+  <text x="601" y="114" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#7a4f10">sys.dm_exec_requests</text>
+  <text x="601" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">WHAT runs now</text>
+  <text x="601" y="164" font-size="12.5" text-anchor="middle" style="fill:#5a5048">One row for each request that runs</text>
+  <rect x="456" y="182" width="290" height="238" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="474" y="212" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">session_id</text>
+  <text x="474" y="240" class="m" font-size="13" text-anchor="start" style="fill:#231c16">status</text>
+  <text x="474" y="268" class="m" font-size="13" text-anchor="start" style="fill:#231c16">command</text>
+  <text x="474" y="296" class="m" font-size="13" text-anchor="start" style="fill:#231c16">cpu_time</text>
+  <text x="474" y="324" class="m" font-size="13" text-anchor="start" style="fill:#231c16">blocking_session_id</text>
+  <text x="474" y="352" class="m" font-size="13" text-anchor="start" style="fill:#231c16">wait_type</text>
+  <text x="474" y="380" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#7a4f10">sql_handle</text>
+
+  <path d="M768 260H818" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="794" y="230" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">CROSS</text>
+  <text x="794" y="246" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#231c16">APPLY</text>
+  <text x="794" y="284" class="m" font-size="10.5" text-anchor="middle" style="fill:#5a5048">sql_handle</text>
+
+  <rect x="822" y="80" width="328" height="360" rx="16" fill="#e2f3e8" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="986" y="114" class="m" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1c5433">sys.dm_exec_sql_text()</text>
+  <text x="986" y="142" font-size="15" font-weight="700" text-anchor="middle" style="fill:#231c16">The TEXT of the query</text>
+  <text x="986" y="164" font-size="12.5" text-anchor="middle" style="fill:#5a5048">A function, not a view</text>
+  <rect x="842" y="182" width="288" height="238" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="860" y="212" class="m" font-size="13" font-weight="700" text-anchor="start" style="fill:#231c16">text</text>
+  <text x="860" y="252" class="m" font-size="12" text-anchor="start" style="fill:#5a5048">UPDATE SalesLT.Address</text>
+  <text x="860" y="272" class="m" font-size="12" text-anchor="start" style="fill:#5a5048">SET City = 'Toronto ON'</text>
+  <text x="860" y="292" class="m" font-size="12" text-anchor="start" style="fill:#5a5048">WHERE City = 'Toronto'</text>
+  <text x="986" y="352" font-size="12.5" text-anchor="middle" style="fill:#1c5433">It needs an input (the handle),</text>
+  <text x="986" y="372" font-size="12.5" text-anchor="middle" style="fill:#1c5433">so you use CROSS APPLY,</text>
+  <text x="986" y="392" font-size="12.5" text-anchor="middle" style="fill:#1c5433">not JOIN</text>
+
+  <rect x="50" y="464" width="1100" height="70" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.5"/>
+  <text x="600" y="494" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">A session that is connected but runs nothing ("sleeping") has a row in sessions</text>
+  <text x="600" y="518" font-size="16" font-weight="700" text-anchor="middle" style="fill:#231c16">and NO row in requests.</text>
+</svg>
