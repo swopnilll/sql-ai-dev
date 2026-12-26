@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="The table Reviews has four columns. id, a number: do not embed it, it has no meaning, use it as the key. category, for example Laptop: maybe, it is short and is better as a filter in WHERE, embed it only if it helps the meaning. product_name, for example Contoso Book 14: maybe, embed it if users search by product in their own words. review, free text: yes, it has the meaning that users search for. The selected columns are joined in to ONE string, for example Laptop. Contoso Book 14. The trackpad stopped after two weeks. That one string goes to the embedding model, and one vector comes back for the row.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #232f3e; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5L10 5L0 9.5z" fill="#545b64"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" style="fill:#232f3e">Which columns go in the embedding?</text>
+
+  <rect x="40" y="66" width="1120" height="290" rx="6" fill="#fafafa" stroke="#7d8998" stroke-width="1.4"/>
+  <text x="62" y="94" font-size="14.5" font-weight="700" style="fill:#232f3e">Table <tspan class="m">dbo.Reviews</tspan></text>
+  <g font-size="11.5" font-weight="700" letter-spacing=".07em">
+    <text x="62" y="124" style="fill:#5f6b7a">COLUMN</text>
+    <text x="250" y="124" style="fill:#5f6b7a">EXAMPLE VALUE</text>
+    <text x="640" y="124" style="fill:#5f6b7a">EMBED?</text>
+    <text x="760" y="124" style="fill:#5f6b7a">WHY</text>
+  </g>
+
+  <g font-size="13.5">
+    <rect x="56" y="136" width="1088" height="46" rx="6" fill="#fde8e4" stroke="#b3392b" stroke-width="1.2"/>
+    <text x="70" y="164" class="m" font-weight="700" style="fill:#232f3e">id</text>
+    <text x="250" y="164" class="m" style="fill:#232f3e">42</text>
+    <text x="640" y="164" font-weight="700" style="fill:#8a2a1f">No</text>
+    <text x="760" y="164" style="fill:#232f3e">A number with no meaning. Use it as the key</text>
+
+    <rect x="56" y="190" width="1088" height="46" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.2"/>
+    <text x="70" y="218" class="m" font-weight="700" style="fill:#232f3e">category</text>
+    <text x="250" y="218" class="m" style="fill:#232f3e">Laptop</text>
+    <text x="640" y="218" font-weight="700" style="fill:#7a4f10">Maybe</text>
+    <text x="760" y="218" style="fill:#232f3e">Metadata. Frequently better as a filter in WHERE</text>
+
+    <rect x="56" y="244" width="1088" height="46" rx="6" fill="#fff8e6" stroke="#d9860a" stroke-width="1.2"/>
+    <text x="70" y="272" class="m" font-weight="700" style="fill:#232f3e">product_name</text>
+    <text x="250" y="272" class="m" style="fill:#232f3e">Contoso Book 14</text>
+    <text x="640" y="272" font-weight="700" style="fill:#7a4f10">Maybe</text>
+    <text x="760" y="272" style="fill:#232f3e">Yes, if users search for it in their own words</text>
+
+    <rect x="56" y="298" width="1088" height="46" rx="6" fill="#eef7e9" stroke="#4f8a10" stroke-width="1.2"/>
+    <text x="70" y="326" class="m" font-weight="700" style="fill:#232f3e">review</text>
+    <text x="250" y="326" class="m" style="fill:#232f3e">The trackpad stopped after two weeks…</text>
+    <text x="640" y="326" font-weight="700" style="fill:#35600a">Yes</text>
+    <text x="760" y="326" style="fill:#232f3e">Free text. It has the meaning that users search for</text>
+  </g>
+
+  <path d="M600 360V388" stroke="#545b64" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="616" y="380" font-size="12.5" style="fill:#5f6b7a">join the selected columns: ONE string, not three</text>
+
+  <rect x="40" y="394" width="1120" height="52" rx="6" fill="#ffffff" stroke="#232f3e" stroke-width="1.4"/>
+  <text x="600" y="426" class="m" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#232f3e">'Laptop. Contoso Book 14. The trackpad stopped after two weeks…'</text>
+
+  <path d="M600 450V478" stroke="#545b64" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="616" y="470" font-size="12.5" style="fill:#5f6b7a">embedding model</text>
+
+  <rect x="40" y="484" width="1120" height="52" rx="6" fill="#f1f7fd" stroke="#0f6cbd" stroke-width="1.4"/>
+  <text x="600" y="516" font-size="14" text-anchor="middle" style="fill:#232f3e"><tspan class="m" font-weight="700">[0.012, -0.384, 0.091, …]</tspan><tspan dx="14" style="fill:#5f6b7a">ONE vector for the row, stored in a vector column next to id 42</tspan></text>
+</svg>

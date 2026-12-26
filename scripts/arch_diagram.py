@@ -171,5 +171,46 @@ def model_access_chain():
     d.write('content/13-models-and-embeddings/model-3-access-chain.svg')
 
 
+def model_objects_chain():
+    d = Diagram(1200, 600, 'Four T-SQL steps: from a key to a vector', (
+        'Inside the SQL database there are three objects. Step 1: a database master key, one for each database, which encrypts the credentials. '
+        'Step 2: a database scoped credential. Its name is the URL of the Foundry or Azure OpenAI endpoint, and its identity is Managed Identity. '
+        'Step 3: an external model, which has the location, that is the full URL of the deployment in the Foundry resource, the API format, the model type, the model name and the credential. '
+        'Step 4: the function AI_GENERATE_EMBEDDINGS with USE MODEL calls the external model and gives a vector.'))
+    d.group('server', 40, 66, 720, 340, 'Azure SQL logical server', 'has the managed identity', icon='sql-server')
+    d.group('box', 60, 112, 680, 276, 'SQL database', 'not master', icon='sql-database')
+    d.chip(150, 216, 'MASTER KEY', w=130)
+    d.chip(350, 216, 'DATABASE SCOPED\nCREDENTIAL', w=160)
+    d.chip(590, 216, 'EXTERNAL\nMODEL', w=130)
+    d.chip(590, 330, 'AI_GENERATE_EMBEDDINGS', w=210, tone='ok')
+    d.edge([(215, 216), (268, 216)])
+    d.edge_label(242, 198, 'encrypts')
+    d.edge([(525, 216), (432, 216)])
+    d.edge_label(478, 198, 'uses')
+    d.edge([(590, 311), (590, 243)])
+    d.edge_label(600, 282, 'USE MODEL', anchor='start')
+
+    d.group('ai', 840, 66, 320, 340, 'Foundry resource', icon='foundry')
+    d.node(1000, 206, 'azure-openai', 'text-embedding-3-small', 'the deployment', mono=True)
+    d.edge([(655, 216), (966, 216)])
+    d.edge_label(800, 198, 'LOCATION = the URL')
+    d.edge([(1000, 300), (1000, 330), (697, 330)], dashed=True)
+    d.edge_label(850, 348, 'the vector comes back')
+
+    d.badge(150, 172, 1)
+    d.badge(350, 172, 2)
+    d.badge(590, 172, 3)
+    d.badge(468, 330, 4)
+
+    d.steps(56, 440, [
+        ('CREATE MASTER KEY', 'One for each database. If the database has one, do not make a second.'),
+        ('CREATE DATABASE SCOPED CREDENTIAL', 'Its name is the URL of the endpoint. IDENTITY = \'Managed Identity\'.'),
+        ('CREATE EXTERNAL MODEL', 'LOCATION, API_FORMAT, MODEL_TYPE, MODEL, CREDENTIAL.'),
+        ('AI_GENERATE_EMBEDDINGS(text USE MODEL name)', 'Calls the model and gives the vector.'),
+    ], 1088)
+    d.write('content/13-models-and-embeddings/model-5-objects-chain.svg')
+
+
 if __name__ == '__main__':
     model_access_chain()
+    model_objects_chain()

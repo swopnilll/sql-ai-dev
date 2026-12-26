@@ -170,6 +170,8 @@ that role call a service.
 > - "No key", "no password", "no secret to rotate" → **managed
 >   identity**.
 
+Next: [Create an external model in T-SQL](/learn/models-and-embeddings/create-an-external-model).
+
 ## Key takeaways
 
 - Three steps: **deploy** the model, **identity** on the server,
