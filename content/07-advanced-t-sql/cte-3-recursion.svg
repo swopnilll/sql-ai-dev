@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="An animation. On the left, a tree of categories: Shoes at the top, Running shoes and Gym shoes below it, then Trail, Road and Indoor. On the right, four rounds. The anchor member runs one time and finds Shoes at level 0. Round 1 of the recursive member finds the two children at level 1. Round 2 finds three rows at level 2. Round 3 finds no rows, so the recursion stops. The result is 6 rows joined with UNION ALL. The default limit is 100 rounds.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .ring { fill: none; stroke: #231c16; stroke-width: 3.500; opacity: 0; animation: ring 8s linear infinite; }
+    .d1 { animation-delay: 0s; } .d2 { animation-delay: 2s; } .d3 { animation-delay: 4s; } .d4 { animation-delay: 6s; }
+    @keyframes ring { 0%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
+  </style>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A recursive CTE: one start, then round after round</text>
+
+  <!-- the tree -->
+  <rect x="50" y="80" width="420" height="366" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.500"/>
+  <text x="68" y="108" class="k" style="fill:#6d635a">THE TABLE dbo.Categories</text>
+  <text x="68" y="130" class="c" style="fill:#6d635a">Each row points to its parent</text>
+
+  <path d="M260 196L170 250M260 196L370 250M170 290L115 346M170 290L219 346M370 290L370 346" stroke="#6d635a" stroke-width="1.500" fill="none"/>
+
+  <rect x="200" y="156" width="120" height="40" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="260" y="181" class="m c" font-weight="700" text-anchor="middle" style="fill:#7a5000">Shoes</text>
+  <rect class="ring d1" x="194" y="150" width="132" height="52" rx="14"/>
+
+  <rect x="100" y="250" width="140" height="40" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="170" y="275" class="m c" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Running shoes</text>
+  <rect x="310" y="250" width="120" height="40" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="370" y="275" class="m c" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Gym shoes</text>
+  <rect class="ring d2" x="94" y="244" width="152" height="52" rx="14"/>
+  <rect class="ring d2" x="304" y="244" width="132" height="52" rx="14"/>
+
+  <rect x="68" y="346" width="94" height="40" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="115" y="371" class="m c" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Trail</text>
+  <rect x="172" y="346" width="94" height="40" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="219" y="371" class="m c" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Road</text>
+  <rect x="323" y="346" width="94" height="40" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="370" y="371" class="m c" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Indoor</text>
+  <rect class="ring d3" x="62" y="340" width="106" height="52" rx="14"/>
+  <rect class="ring d3" x="166" y="340" width="106" height="52" rx="14"/>
+  <rect class="ring d3" x="317" y="340" width="106" height="52" rx="14"/>
+
+  <text x="68" y="426" class="c" style="fill:#6d635a">How deep is the tree? The query does not know.</text>
+
+  <!-- the rounds -->
+  <rect x="500" y="80" width="650" height="84" rx="14" fill="#fff4d6" stroke="#b97500" stroke-width="1.500"/>
+  <text x="520" y="106" class="k" style="fill:#7a5000">ANCHOR MEMBER · RUNS ONE TIME</text>
+  <text x="520" y="130" class="t" style="fill:#7a5000">The start row</text>
+  <text x="520" y="151" class="m" font-size="12" style="fill:#7a5000">WHERE Name = N'Shoes'</text>
+  <rect x="820" y="108" width="130" height="30" rx="15" fill="#ffffff" stroke="#b97500" stroke-width="1.500"/>
+  <text x="885" y="128" class="m c" font-weight="700" text-anchor="middle" style="fill:#7a5000">Shoes · L0</text>
+  <rect class="ring d1" x="496" y="76" width="658" height="92" rx="17"/>
+
+  <rect x="500" y="174" width="650" height="84" rx="14" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="520" y="200" class="k" style="fill:#0f4c8a">RECURSIVE MEMBER · ROUND 1</text>
+  <text x="520" y="224" class="t" style="fill:#0f4c8a">Children of the start row</text>
+  <text x="520" y="245" class="m" font-size="12" style="fill:#0f4c8a">c.ParentCategoryID = t.CategoryID</text>
+  <rect x="820" y="202" width="170" height="30" rx="15" fill="#ffffff" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="905" y="222" class="m c" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Running shoes · L1</text>
+  <rect x="998" y="202" width="140" height="30" rx="15" fill="#ffffff" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="1068" y="222" class="m c" font-weight="700" text-anchor="middle" style="fill:#0f4c8a">Gym shoes · L1</text>
+  <rect class="ring d2" x="496" y="170" width="658" height="92" rx="17"/>
+
+  <rect x="500" y="268" width="650" height="84" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="520" y="294" class="k" style="fill:#1f5c38">RECURSIVE MEMBER · ROUND 2</text>
+  <text x="520" y="318" class="t" style="fill:#1f5c38">Children of round 1</text>
+  <text x="520" y="339" class="m" font-size="12" style="fill:#1f5c38">The same query, new input</text>
+  <rect x="820" y="296" width="100" height="30" rx="15" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="870" y="316" class="m c" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Trail · L2</text>
+  <rect x="928" y="296" width="100" height="30" rx="15" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="978" y="316" class="m c" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Road · L2</text>
+  <rect x="1036" y="296" width="102" height="30" rx="15" fill="#ffffff" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="1087" y="316" class="m c" font-weight="700" text-anchor="middle" style="fill:#1f5c38">Indoor · L2</text>
+  <rect class="ring d3" x="496" y="264" width="658" height="92" rx="17"/>
+
+  <rect x="500" y="362" width="650" height="84" rx="14" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="520" y="388" class="k" style="fill:#8f1c2a">RECURSIVE MEMBER · ROUND 3</text>
+  <text x="520" y="412" class="t" style="fill:#8f1c2a">Children of round 2</text>
+  <text x="520" y="433" class="m" font-size="12" style="fill:#8f1c2a">Returns no rows</text>
+  <rect x="820" y="390" width="250" height="30" rx="15" fill="#ffffff" stroke="#c0283a" stroke-width="1.500" stroke-dasharray="6 5"/>
+  <text x="945" y="410" class="m c" font-weight="700" text-anchor="middle" style="fill:#8f1c2a">0 rows: the recursion stops</text>
+  <rect class="ring d4" x="496" y="358" width="658" height="92" rx="17"/>
+
+  <!-- bottom -->
+  <rect x="50" y="470" width="540" height="100" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="74" y="502" class="t">The result: 1 + 2 + 3 = 6 rows</text>
+  <text x="74" y="528" font-size="13.500">UNION ALL puts the rows of all the rounds together.</text>
+  <text x="74" y="550" font-size="13.500">The Level column is the round that found the row.</text>
+  <rect x="610" y="470" width="540" height="100" rx="16" fill="#ffffff" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="634" y="502" class="t" style="fill:#8f1c2a">The limit: 100 rounds by default</text>
+  <text x="634" y="528" font-size="13.500">More than 100: the statement fails (error 530).</text>
+  <text x="634" y="550" class="m" font-size="13">OPTION (MAXRECURSION n)   0 = no limit</text>
+</svg>

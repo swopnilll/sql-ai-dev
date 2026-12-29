@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Two statements. In statement 1, a WITH clause defines the CTE ProductSales, and the SELECT that follows uses it. This works. A semicolon ends the statement and the CTE is gone. In statement 2, a new SELECT from ProductSales fails with the error Invalid object name.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A CTE lives for one statement</text>
+
+  <!-- statement 1 -->
+  <rect x="50" y="86" width="500" height="320" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.500"/>
+  <text x="70" y="114" class="k" style="fill:#6d635a">STATEMENT 1</text>
+
+  <rect x="70" y="130" width="460" height="104" rx="12" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="88" y="156" class="k" style="fill:#0f4c8a">THE CTE: A NAME FOR A QUERY</text>
+  <text x="88" y="184" class="m" font-size="15" font-weight="700" style="fill:#0f4c8a">WITH ProductSales AS</text>
+  <text x="88" y="208" class="m" font-size="15" style="fill:#0f4c8a">( SELECT … GROUP BY ProductID )</text>
+
+  <path class="march" d="M300 234V262" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <rect x="70" y="270" width="460" height="84" rx="12" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="88" y="296" class="k" style="fill:#1f5c38">THE STATEMENT THAT USES IT</text>
+  <text x="88" y="324" class="m" font-size="15" font-weight="700" style="fill:#1f5c38">SELECT … FROM ProductSales;</text>
+
+  <text x="70" y="386" class="c" font-weight="700" style="fill:#1f5c38">Works. It can use the name more than one time.</text>
+
+  <!-- the end of the statement -->
+  <line x1="600" y1="86" x2="600" y2="406" stroke="#231c16" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="600" cy="246" r="26" fill="#231c16"/>
+  <text x="600" y="256" class="m" font-size="28" font-weight="700" text-anchor="middle" style="fill:#ffffff">;</text>
+  <text x="600" y="76" class="c" text-anchor="middle" font-weight="700">The statement ends. The CTE is gone.</text>
+
+  <!-- statement 2 -->
+  <rect x="650" y="86" width="500" height="320" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="670" y="114" class="k" style="fill:#8f1c2a">STATEMENT 2</text>
+
+  <rect class="pulse" x="670" y="130" width="460" height="104" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="900" y="176" class="c" text-anchor="middle" style="fill:#8f1c2a">No CTE here.</text>
+  <text x="900" y="198" class="c" text-anchor="middle" style="fill:#8f1c2a">Nothing was stored in the database.</text>
+
+  <rect x="670" y="270" width="460" height="84" rx="12" fill="#ffffff" stroke="#c0283a" stroke-width="2"/>
+  <text x="688" y="296" class="k" style="fill:#8f1c2a">A NEW STATEMENT</text>
+  <text x="688" y="324" class="m" font-size="15" font-weight="700" style="fill:#8f1c2a">SELECT … FROM ProductSales;</text>
+
+  <text x="670" y="386" class="m c" font-weight="700" style="fill:#8f1c2a">Msg 208: Invalid object name 'ProductSales'</text>
+
+  <!-- bottom -->
+  <rect x="50" y="430" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="467" font-size="17" text-anchor="middle" font-weight="700">Not stored. No cleanup. For more than one statement, use a temporary table.</text>
+</svg>

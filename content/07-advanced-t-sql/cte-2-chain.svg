@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="Three steps in a line. The first CTE, ProductSales, makes one row for each product with its revenue. A comma follows. The second CTE, Ranked, reads ProductSales and adds a rank. The statement at the end reads Ranked and keeps the top two rows. WITH is written one time.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .march { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">One WITH, then the CTEs with commas between them</text>
+
+  <!-- 1 -->
+  <rect x="50" y="86" width="330" height="330" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="68" y="114" class="k" style="fill:#0f4c8a">1  FIRST CTE</text>
+  <text x="68" y="140" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">WITH ProductSales AS ( … )</text>
+  <text x="68" y="170" class="t" style="fill:#0f4c8a">A sum for each product</text>
+  <rect x="68" y="188" width="294" height="28" rx="7" fill="#1668b8"/>
+  <text x="80" y="207" class="m h">ProductID</text><text x="350" y="207" class="m h" text-anchor="end">Revenue</text>
+  <rect x="68" y="222" width="294" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="80" y="242" class="m c">12</text><text x="350" y="242" class="m c" text-anchor="end">900</text>
+  <rect x="68" y="258" width="294" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="80" y="278" class="m c">31</text><text x="350" y="278" class="m c" text-anchor="end">4,200</text>
+  <rect x="68" y="294" width="294" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="80" y="314" class="m c">47</text><text x="350" y="314" class="m c" text-anchor="end">2,650</text>
+  <text x="68" y="392" class="c" style="fill:#0f4c8a">Reads the table dbo.OrderItems</text>
+
+  <!-- comma -->
+  <path class="march" d="M380 250H426" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <circle cx="405" cy="206" r="20" fill="#231c16"/>
+  <text x="405" y="212" class="m" font-size="24" font-weight="700" text-anchor="middle" style="fill:#ffffff">,</text>
+
+  <!-- 2 -->
+  <rect x="435" y="86" width="330" height="330" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="453" y="114" class="k" style="fill:#0f4c8a">2  SECOND CTE</text>
+  <text x="453" y="140" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">Ranked AS ( … )</text>
+  <text x="453" y="170" class="t" style="fill:#0f4c8a">Add a rank</text>
+  <rect x="453" y="188" width="294" height="28" rx="7" fill="#1668b8"/>
+  <text x="465" y="207" class="m h">ProductID</text><text x="650" y="207" class="m h" text-anchor="end">Revenue</text><text x="735" y="207" class="m h" text-anchor="end">Rnk</text>
+  <rect x="453" y="222" width="294" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="465" y="242" class="m c">12</text><text x="650" y="242" class="m c" text-anchor="end">900</text><text x="735" y="242" class="m c" text-anchor="end" font-weight="700">3</text>
+  <rect x="453" y="258" width="294" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="465" y="278" class="m c">31</text><text x="650" y="278" class="m c" text-anchor="end">4,200</text><text x="735" y="278" class="m c" text-anchor="end" font-weight="700">1</text>
+  <rect x="453" y="294" width="294" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="465" y="314" class="m c">47</text><text x="650" y="314" class="m c" text-anchor="end">2,650</text><text x="735" y="314" class="m c" text-anchor="end" font-weight="700">2</text>
+  <text x="453" y="370" class="c" font-weight="700" style="fill:#0f4c8a">No second WITH</text>
+  <text x="453" y="392" class="c" style="fill:#0f4c8a">Reads the CTE ProductSales</text>
+
+  <path class="march" d="M765 250H811" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+
+  <!-- 3 -->
+  <rect x="820" y="86" width="330" height="330" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="838" y="114" class="k" style="fill:#1f5c38">3  THE STATEMENT</text>
+  <text x="838" y="140" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">SELECT … WHERE Rnk &lt;= 2;</text>
+  <text x="838" y="170" class="t" style="fill:#1f5c38">Keep the top two</text>
+  <rect x="838" y="188" width="294" height="28" rx="7" fill="#2b7a4b"/>
+  <text x="850" y="207" class="m h">Name</text><text x="1120" y="207" class="m h" text-anchor="end">Revenue</text>
+  <rect x="838" y="222" width="294" height="30" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="850" y="242" class="m c">Gym shoes</text><text x="1120" y="242" class="m c" text-anchor="end">4,200</text>
+  <rect x="838" y="258" width="294" height="30" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="850" y="278" class="m c">Trail shoes</text><text x="1120" y="278" class="m c" text-anchor="end">2,650</text>
+  <text x="838" y="370" class="c" style="fill:#1f5c38">Reads the CTE Ranked,</text>
+  <text x="838" y="392" class="c" style="fill:#1f5c38">joins the table dbo.Products</text>
+
+  <!-- bottom -->
+  <rect x="50" y="440" width="1100" height="64" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600" y="479" font-size="17" text-anchor="middle" font-weight="700">A later CTE can read an earlier one. Never the other way.</text>
+</svg>
