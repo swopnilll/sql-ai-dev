@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="An error passes up through three levels. Step 1: a statement fails in the inner procedure. Step 2: the CATCH block of the inner procedure only re-throws the error and does not roll back. Step 3: the CATCH block of the outer procedure, which started the transaction, rolls it back, logs the error and re-throws it. Step 4: the application gets the original error.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  <marker id="r" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0283a"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Nested procedures: one level rolls back, the others pass the error up</text>
+  <rect x="50" y="86" width="300" height="360" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="2"/>
+  <text x="68" y="114" class="k" style="fill:#6d635a">THE APPLICATION</text>
+  <text x="68" y="142" class="t" style="fill:#6d635a">Gets the original error</text>
+  <rect x="68" y="164" width="264" height="42" rx="9" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="82" y="191" class="m c" font-weight="700" style="fill:#8f1c2a">error 2627</text>
+  <rect x="68" y="216" width="264" height="42" rx="9" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="82" y="243" class="m c" font-weight="700" style="fill:#6d635a">duplicate key</text>
+  <rect x="400" y="86" width="370" height="360" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="418" y="114" class="k" style="fill:#0f4c8a">OUTER PROCEDURE</text>
+  <text x="418" y="142" class="t" style="fill:#0f4c8a">Owns the transaction</text>
+  <rect x="418" y="164" width="334" height="42" rx="9" fill="#ffffff" stroke="#bcd6ef" stroke-width="1"/>
+  <text x="432" y="191" class="m c" font-weight="700" style="fill:#0f4c8a">BEGIN TRANSACTION</text>
+  <rect x="418" y="216" width="334" height="42" rx="9" fill="#ffffff" stroke="#bcd6ef" stroke-width="1"/>
+  <text x="432" y="243" class="m c" font-weight="700" style="fill:#0f4c8a">EXEC dbo.Inner</text>
+  <rect x="418" y="268" width="334" height="42" rx="9" fill="#ffffff" stroke="#bcd6ef" stroke-width="1"/>
+  <text x="432" y="295" class="m c" font-weight="700" style="fill:#0f4c8a">COMMIT</text>
+  <rect x="418" y="320" width="334" height="42" rx="9" fill="#ffffff" stroke="#bcd6ef" stroke-width="1"/>
+  <text x="432" y="347" class="m c" font-weight="700" style="fill:#0f4c8a">CATCH: ROLLBACK, log, THROW</text>
+  <rect x="820" y="86" width="330" height="360" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="838" y="114" class="k" style="fill:#7a5000">INNER PROCEDURE</text>
+  <text x="838" y="142" class="t" style="fill:#7a5000">Does the work</text>
+  <rect class="pulse" x="838" y="164" width="294" height="42" rx="9" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="852" y="191" class="m c" font-weight="700" style="fill:#8f1c2a">UPDATE …  fails</text>
+  <rect x="838" y="216" width="294" height="42" rx="9" fill="#ffffff" stroke="#ecd9a4" stroke-width="1"/>
+  <text x="852" y="243" class="m c" font-weight="700" style="fill:#7a5000">CATCH: THROW</text>
+  <rect x="838" y="268" width="294" height="42" rx="9" fill="#ffffff" stroke="#ecd9a4" stroke-width="1"/>
+  <text x="852" y="295" class="m c" font-weight="700" style="fill:#7a5000">No ROLLBACK here</text>
+  <circle cx="1136" cy="185" r="14" fill="#231c16"/>
+  <text x="1136" y="190" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">1</text>
+  <circle cx="1136" cy="237" r="14" fill="#231c16"/>
+  <text x="1136" y="242" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">2</text>
+  <circle cx="756" cy="341" r="14" fill="#231c16"/>
+  <text x="756" y="346" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">3</text>
+  <circle cx="336" cy="185" r="14" fill="#231c16"/>
+  <text x="336" y="190" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">4</text>
+  <path class="march" d="M820 237H778" stroke="#c0283a" stroke-width="3" fill="none" marker-end="url(#r)"/>
+  <path class="march" d="M400 341H376V185H358" stroke="#c0283a" stroke-width="3" fill="none" marker-end="url(#r)"/>
+  <text x="418" y="408" class="c" font-weight="700" style="fill:#0f4c8a">The level that began the transaction</text>
+  <text x="418" y="428" class="c" font-weight="700" style="fill:#0f4c8a">is the level that rolls it back.</text>
+  <text x="838" y="408" class="c" font-weight="700" style="fill:#7a5000">THROW with no arguments</text>
+  <text x="838" y="428" class="c" font-weight="700" style="fill:#7a5000">sends the same error up.</text>
+  <rect x="50" y="466" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="502.0" text-anchor="middle" font-size="17" font-weight="700">THROW; in a CATCH block re-raises the original error, with its number and its line.</text>
+</svg>

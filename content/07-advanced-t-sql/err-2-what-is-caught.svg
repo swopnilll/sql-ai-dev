@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="A scale of error severity from 0 to 25. Severity 0 to 10 is information and warnings: it is not an error and the CATCH block does not run. Severity 11 to 19 is errors: TRY CATCH catches them. Examples are divide by zero, duplicate key, deadlock and THROW. Severity 20 to 25 is fatal: the connection closes and the error is not caught. Also not caught at the same level: a syntax error in the batch and a table name that does not exist. A TRY CATCH one level up catches those.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">What TRY…CATCH catches: the severity decides</text>
+  <rect x="50.0" y="80" width="457.38461538461536" height="110" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="2"/>
+  <text x="66.0" y="116" class="m" font-size="24" font-weight="700" style="fill:#6d635a">0 – 10</text>
+  <text x="66.0" y="142" class="t" style="fill:#6d635a">Information, warnings</text>
+  <text x="66.0" y="168" class="c" font-weight="700" style="fill:#6d635a">Not an error. CATCH does not run</text>
+  <rect x="50.0" y="204" width="457.38461538461536" height="32" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="278.6923076923077" y="225" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#6d635a">PRINT</text>
+  <rect x="50.0" y="244" width="457.38461538461536" height="32" rx="8" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="278.6923076923077" y="265" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#6d635a">RAISERROR(…, 10, 1)</text>
+  <rect x="515.3846153846154" y="80" width="372.7692307692308" height="110" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="531.3846153846154" y="116" class="m" font-size="24" font-weight="700" style="fill:#1f5c38">11 – 19</text>
+  <text x="531.3846153846154" y="142" class="t" style="fill:#1f5c38">Errors</text>
+  <text x="531.3846153846154" y="168" class="c" font-weight="700" style="fill:#1f5c38">Caught by TRY…CATCH</text>
+  <rect x="515.3846153846154" y="204" width="182.3846153846154" height="32" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="606.5769230769231" y="225" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#1f5c38">8134 divide by zero</text>
+  <rect x="705.7692307692307" y="204" width="182.3846153846154" height="32" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="796.9615384615385" y="225" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#1f5c38">2627 duplicate key</text>
+  <rect x="515.3846153846154" y="244" width="182.3846153846154" height="32" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="606.5769230769231" y="265" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#1f5c38">1205 deadlock</text>
+  <rect x="705.7692307692307" y="244" width="182.3846153846154" height="32" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="796.9615384615385" y="265" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#1f5c38">THROW: always 16</text>
+  <rect x="896.1538461538462" y="80" width="245.84615384615384" height="110" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="912.1538461538462" y="116" class="m" font-size="24" font-weight="700" style="fill:#8f1c2a">20 – 25</text>
+  <text x="912.1538461538462" y="142" class="t" style="fill:#8f1c2a">Fatal</text>
+  <text x="912.1538461538462" y="168" class="c" font-weight="700" style="fill:#8f1c2a">The connection closes. Not caught</text>
+  <rect x="896.1538461538462" y="204" width="245.84615384615384" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="1019.0769230769231" y="225" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#8f1c2a">hardware</text>
+  <rect x="896.1538461538462" y="244" width="245.84615384615384" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="1019.0769230769231" y="265" class="m" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#8f1c2a">corruption</text>
+  <rect x="50" y="304" width="1100" height="170" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="70" y="332" class="k" style="fill:#7a5000">ALSO NOT CAUGHT BY A TRY…CATCH AT THE SAME LEVEL</text>
+  <rect x="70" y="346" width="330" height="48" rx="10" fill="#ffffff" stroke="#b97500" stroke-width="1.5"/>
+  <text x="86" y="376" class="c" font-weight="700" style="fill:#7a5000">A syntax error in the batch</text>
+  <rect x="416" y="346" width="330" height="48" rx="10" fill="#ffffff" stroke="#b97500" stroke-width="1.5"/>
+  <text x="432" y="376" class="c" font-weight="700" style="fill:#7a5000">A table name that does not exist</text>
+  <text x="770" y="366" class="c" style="fill:#7a5000">The batch does not compile,</text>
+  <text x="770" y="386" class="c" style="fill:#7a5000">or the name is resolved too late.</text>
+  <text x="70" y="426" class="c" font-weight="700" style="fill:#7a5000">They ARE caught one level up:</text>
+  <text x="70" y="450" class="c" style="fill:#7a5000">a TRY…CATCH around EXEC dbo.TheProcedure, or around sp_executesql.</text>
+  <rect x="50" y="494" width="1100" height="56" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="528.0" text-anchor="middle" font-size="17" font-weight="700">TRY…CATCH catches severity 11 to 19, if the error does not close the connection.</text>
+</svg>
