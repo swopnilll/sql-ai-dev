@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="Two ways to find a name in one million rows. On the left, the fuzzy function is in WHERE on its own: one million calculations, and each one reads all the characters of the two texts. On the right, an indexed LIKE filter first narrows one million rows to 300 candidates with a seek, then the fuzzy function runs on the 300 and finds 4 matches.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A fuzzy function cannot use an index. Filter first.</text>
+  <rect x="50" y="86" width="400" height="350" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="68" y="114" class="k" style="fill:#8f1c2a">THE FUZZY FUNCTION ON ALL ROWS</text>
+  <text x="68" y="144" class="m" font-size="13" font-weight="700" style="fill:#8f1c2a">WHERE EDIT_DISTANCE_SIMILARITY(</text>
+  <text xml:space="preserve" x="68" y="164" class="m" font-size="13" font-weight="700" style="fill:#8f1c2a">  'John Smith', FullName) &gt; 70</text>
+  <rect x="68" y="190" width="364" height="150" rx="12" fill="#ffffff" stroke="#f2c4ca" stroke-width="1.5"/>
+  <text x="250" y="258" class="m" text-anchor="middle" font-size="40" font-weight="700" style="fill:#8f1c2a">1,000,000</text>
+  <text x="250" y="290" class="t" text-anchor="middle" style="fill:#8f1c2a">calculations</text>
+  <text x="250" y="316" class="c" text-anchor="middle" style="fill:#8f1c2a">Each one reads all the characters of the two texts</text>
+  <text x="68" y="372" class="c" font-weight="700" style="fill:#8f1c2a">A scan, and the slowest kind:</text>
+  <text x="68" y="394" class="c" style="fill:#8f1c2a">an exact comparison stops at the first</text>
+  <text x="68" y="414" class="c" style="fill:#8f1c2a">different character. This one does not.</text>
+  <rect x="490" y="86" width="660" height="350" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="508" y="114" class="k" style="fill:#1f5c38">A CHEAP FILTER FIRST, THEN THE FUZZY FUNCTION</text>
+  <text x="508" y="144" class="m" font-size="13" font-weight="700" style="fill:#1f5c38">WHERE FirstName LIKE 'Jo%' AND LastName LIKE 'Sm%'</text>
+  <text xml:space="preserve" x="508" y="164" class="m" font-size="13" font-weight="700" style="fill:#1f5c38">  AND EDIT_DISTANCE_SIMILARITY('John Smith', FullName) &gt; 70</text>
+  <rect x="508" y="200" width="150" height="130" rx="12" fill="#ffffff" stroke="#b9ada0" stroke-width="2"/>
+  <text x="583.0" y="266" class="m" text-anchor="middle" font-size="22" font-weight="700" style="fill:#6d635a">1,000,000</text>
+  <text x="583.0" y="298" class="c" text-anchor="middle" font-weight="700" style="fill:#6d635a">rows</text>
+  <rect x="752" y="200" width="150" height="130" rx="12" fill="#ffffff" stroke="#b97500" stroke-width="2"/>
+  <text x="827.0" y="266" class="m" text-anchor="middle" font-size="38" font-weight="700" style="fill:#7a5000">300</text>
+  <text x="827.0" y="298" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">candidates</text>
+  <rect x="982" y="200" width="150" height="130" rx="12" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1057.0" y="266" class="m" text-anchor="middle" font-size="38" font-weight="700" style="fill:#1f5c38">4</text>
+  <text x="1057.0" y="298" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">matches</text>
+  <path class="march" d="M658 265H744" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <path class="march" d="M902 265H974" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="701" y="236" class="m" text-anchor="middle" font-size="11.5" font-weight="700">LIKE 'Jo%'</text>
+  <text x="701" y="296" class="c" text-anchor="middle">index seek</text>
+  <text x="938" y="236" class="m" text-anchor="middle" font-size="11.5" font-weight="700">fuzzy</text>
+  <text x="938" y="296" class="c" text-anchor="middle">300 times</text>
+  <text x="508" y="372" class="c" font-weight="700" style="fill:#1f5c38">The index does the large cut.</text>
+  <text x="508" y="394" class="c" style="fill:#1f5c38">The fuzzy function decides only between the candidates.</text>
+  <rect x="50" y="456" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="492.0" text-anchor="middle" font-size="17" font-weight="700">Narrow the rows with an indexed LIKE, an exact match or a range. Then compare.</text>
+</svg>

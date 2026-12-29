@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="Edit distance counts single-character edits. Insert: color to colour, one edit. Delete: Microsoft to Microsft, one edit. Substitute: Smith to Smyth, one edit. Jon Smith to John Smyth needs an insert and a substitute, two edits. The similarity is 1 minus the distance divided by the longer length, times 100: for Colour and Color, 1 minus 1 over 6, times 100, is 83.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Edit distance: count the single-character edits</text>
+  <rect x="50" y="84" width="1100" height="80" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="118" class="k" style="fill:#6d635a">INSERT</text>
+  <text x="68" y="142" class="c" style="fill:#6d635a">Add a character</text>
+  <rect x="250" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="267.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">c</text>
+  <rect x="288" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="305.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect x="326" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="343.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">l</text>
+  <rect x="364" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="381.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect x="402" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="419.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">r</text>
+  <rect x="640" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="657.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">c</text>
+  <rect x="678" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="695.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect x="716" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="733.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">l</text>
+  <rect x="754" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="771.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect class="pulse" x="792" y="104" width="34" height="40" rx="7" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="809.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">u</text>
+  <rect x="830" y="104" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="847.0" y="131" class="m" text-anchor="middle" font-size="18" font-weight="700">r</text>
+  <path class="march" d="M448 124H630" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="1130" y="136" class="m" text-anchor="end" font-size="30" font-weight="700">1</text>
+  <text x="1090" y="134" class="c" text-anchor="end" style="fill:#6d635a">distance</text>
+  <rect x="50" y="176" width="1100" height="80" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="210" class="k" style="fill:#6d635a">DELETE</text>
+  <text x="68" y="234" class="c" style="fill:#6d635a">Remove a character</text>
+  <rect x="250" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="267.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">M</text>
+  <rect x="288" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="305.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">i</text>
+  <rect x="326" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="343.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">c</text>
+  <rect x="364" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="381.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">r</text>
+  <rect x="402" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="419.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect x="440" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="457.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">s</text>
+  <rect x="478" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="495.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect x="516" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="533.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">f</text>
+  <rect x="554" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="571.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">t</text>
+  <rect x="640" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="657.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">M</text>
+  <rect x="678" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="695.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">i</text>
+  <rect x="716" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="733.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">c</text>
+  <rect x="754" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="771.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">r</text>
+  <rect x="792" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="809.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect x="830" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="847.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">s</text>
+  <rect class="pulse" x="868" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#c0283a" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="885.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700" style="fill:#8f1c2a">o</text>
+  <line x1="874" y1="230" x2="896" y2="202" stroke="#c0283a" stroke-width="2"/>
+  <rect x="906" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="923.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">f</text>
+  <rect x="944" y="196" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="961.0" y="223" class="m" text-anchor="middle" font-size="18" font-weight="700">t</text>
+  <path class="march" d="M600 216H630" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="1130" y="228" class="m" text-anchor="end" font-size="30" font-weight="700">1</text>
+  <text x="1090" y="226" class="c" text-anchor="end" style="fill:#6d635a">distance</text>
+  <rect x="50" y="268" width="1100" height="80" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="302" class="k" style="fill:#6d635a">SUBSTITUTE</text>
+  <text x="68" y="326" class="c" style="fill:#6d635a">Change a character</text>
+  <rect x="250" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="267.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">S</text>
+  <rect x="288" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="305.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">m</text>
+  <rect x="326" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="343.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">i</text>
+  <rect x="364" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="381.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">t</text>
+  <rect x="402" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="419.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">h</text>
+  <rect x="640" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="657.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">S</text>
+  <rect x="678" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="695.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">m</text>
+  <rect class="pulse" x="716" y="288" width="34" height="40" rx="7" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="733.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">y</text>
+  <rect x="754" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="771.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">t</text>
+  <rect x="792" y="288" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="809.0" y="315" class="m" text-anchor="middle" font-size="18" font-weight="700">h</text>
+  <path class="march" d="M448 308H630" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="1130" y="320" class="m" text-anchor="end" font-size="30" font-weight="700">1</text>
+  <text x="1090" y="318" class="c" text-anchor="end" style="fill:#6d635a">distance</text>
+  <rect x="50" y="360" width="1100" height="80" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="394" class="k" style="fill:#6d635a">TWO EDITS</text>
+  <text x="68" y="418" class="c" style="fill:#6d635a">Insert h, change i to y</text>
+  <rect x="250" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="267.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">J</text>
+  <rect x="288" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="305.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect x="326" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="343.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">n</text>
+  <rect x="364" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <rect x="402" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="419.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">S</text>
+  <rect x="440" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="457.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">m</text>
+  <rect x="478" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="495.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">i</text>
+  <rect x="516" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="533.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">t</text>
+  <rect x="554" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="571.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">h</text>
+  <rect x="640" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="657.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">J</text>
+  <rect x="678" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="695.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">o</text>
+  <rect class="pulse" x="716" y="380" width="34" height="40" rx="7" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="733.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">h</text>
+  <rect x="754" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="771.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">n</text>
+  <rect x="792" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <rect x="830" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="847.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">S</text>
+  <rect x="868" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="885.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">m</text>
+  <rect class="pulse" x="906" y="380" width="34" height="40" rx="7" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="923.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">y</text>
+  <rect x="944" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="961.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">t</text>
+  <rect x="982" y="380" width="34" height="40" rx="7" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="999.0" y="407" class="m" text-anchor="middle" font-size="18" font-weight="700">h</text>
+  <path class="march" d="M600 400H630" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="1130" y="412" class="m" text-anchor="end" font-size="30" font-weight="700">2</text>
+  <text x="1090" y="410" class="c" text-anchor="end" style="fill:#6d635a">distance</text>
+  <rect x="50" y="462" width="1100" height="70" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="70" y="490" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">EDIT_DISTANCE_SIMILARITY</text>
+  <text x="70" y="516" class="c" font-weight="700" style="fill:#1f5c38">( 1 − distance ÷ length of the longer text ) × 100</text>
+  <text x="1130" y="506" class="m" text-anchor="end" font-size="15" font-weight="700" style="fill:#1f5c38">'Colour', 'Color':  ( 1 − 1 ÷ 6 ) × 100 = 83</text>
+  <rect x="50" y="548" width="1100" height="52" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="580.0" text-anchor="middle" font-size="17" font-weight="700">A swap of two characters next to each other (databaes) is also one edit in the reference.</text>
+</svg>
