@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="One table of six products ordered by price, with three products tied at 120. ROW_NUMBER gives 1 to 6. RANK gives 1, 1, 1, then 4, 5, 6. DENSE_RANK gives 1, 1, 1, then 2, 3, 4. NTILE 3 gives 1, 1, 2, 2, 3, 3.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Four ranking functions, the same six rows</text>
+  <text x="50" y="78" class="m c" style="fill:#6d635a">OVER (ORDER BY Price DESC)  ·  The first three products have the same price.</text>
+  <rect x="50" y="100" width="260" height="360" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="66" y="128" class="k" font-weight="700" style="fill:#6d635a">THE ROWS</text>
+  <rect x="66" y="148" width="228" height="34" rx="8" fill="#fff4d6" stroke="#b97500"/>
+  <text x="78" y="170" class="m c" font-weight="700">Trail</text>
+  <text x="282" y="170" class="m c" text-anchor="end" font-weight="700">120</text>
+  <rect x="66" y="190" width="228" height="34" rx="8" fill="#fff4d6" stroke="#b97500"/>
+  <text x="78" y="212" class="m c" font-weight="700">Road</text>
+  <text x="282" y="212" class="m c" text-anchor="end" font-weight="700">120</text>
+  <rect x="66" y="232" width="228" height="34" rx="8" fill="#fff4d6" stroke="#b97500"/>
+  <text x="78" y="254" class="m c" font-weight="700">Indoor</text>
+  <text x="282" y="254" class="m c" text-anchor="end" font-weight="700">120</text>
+  <rect x="66" y="274" width="228" height="34" rx="8" fill="#ffffff" stroke="#d5cec2"/>
+  <text x="78" y="296" class="m c" font-weight="700">Gym bag</text>
+  <text x="282" y="296" class="m c" text-anchor="end" font-weight="700">90</text>
+  <rect x="66" y="316" width="228" height="34" rx="8" fill="#ffffff" stroke="#d5cec2"/>
+  <text x="78" y="338" class="m c" font-weight="700">Bottle</text>
+  <text x="282" y="338" class="m c" text-anchor="end" font-weight="700">60</text>
+  <rect x="66" y="358" width="228" height="34" rx="8" fill="#ffffff" stroke="#d5cec2"/>
+  <text x="78" y="380" class="m c" font-weight="700">Socks</text>
+  <text x="282" y="380" class="m c" text-anchor="end" font-weight="700">40</text>
+  <text x="66" y="428" class="c" font-weight="700" style="fill:#6d635a">Product · Price</text>
+  <text x="66" y="446" class="c" style="fill:#6d635a">Ordered by Price DESC</text>
+  <rect x="330" y="100" width="190" height="360" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="346" y="128" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">ROW_NUMBER()</text>
+  <rect x="346" y="148" width="158" height="34" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="425.0" y="172" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#0f4c8a">1</text>
+  <rect x="346" y="190" width="158" height="34" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="425.0" y="214" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#0f4c8a">2</text>
+  <rect x="346" y="232" width="158" height="34" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="425.0" y="256" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#0f4c8a">3</text>
+  <rect x="346" y="274" width="158" height="34" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="425.0" y="298" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#0f4c8a">4</text>
+  <rect x="346" y="316" width="158" height="34" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="425.0" y="340" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#0f4c8a">5</text>
+  <rect x="346" y="358" width="158" height="34" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="425.0" y="382" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#0f4c8a">6</text>
+  <text x="346" y="428" class="c" font-weight="700" style="fill:#0f4c8a">Always different</text>
+  <text x="346" y="446" class="c" style="fill:#0f4c8a">Ties get an arbitrary order</text>
+  <rect x="540" y="100" width="190" height="360" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="556" y="128" class="m" font-size="14" font-weight="700" style="fill:#8f1c2a">RANK()</text>
+  <rect x="556" y="148" width="158" height="34" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="635.0" y="172" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#8f1c2a">1</text>
+  <rect x="556" y="190" width="158" height="34" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="635.0" y="214" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#8f1c2a">1</text>
+  <rect x="556" y="232" width="158" height="34" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="635.0" y="256" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#8f1c2a">1</text>
+  <rect x="556" y="274" width="158" height="34" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="635.0" y="298" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#8f1c2a">4</text>
+  <rect x="556" y="316" width="158" height="34" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="635.0" y="340" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#8f1c2a">5</text>
+  <rect x="556" y="358" width="158" height="34" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="635.0" y="382" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#8f1c2a">6</text>
+  <text x="556" y="428" class="c" font-weight="700" style="fill:#8f1c2a">Tie = equal, then a gap</text>
+  <text x="556" y="446" class="c" style="fill:#8f1c2a">After three 1s comes 4</text>
+  <rect x="750" y="100" width="190" height="360" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="766" y="128" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">DENSE_RANK()</text>
+  <rect x="766" y="148" width="158" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="845.0" y="172" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#1f5c38">1</text>
+  <rect x="766" y="190" width="158" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="845.0" y="214" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#1f5c38">1</text>
+  <rect x="766" y="232" width="158" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="845.0" y="256" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#1f5c38">1</text>
+  <rect x="766" y="274" width="158" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="845.0" y="298" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#1f5c38">2</text>
+  <rect x="766" y="316" width="158" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="845.0" y="340" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#1f5c38">3</text>
+  <rect x="766" y="358" width="158" height="34" rx="8" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="845.0" y="382" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#1f5c38">4</text>
+  <text x="766" y="428" class="c" font-weight="700" style="fill:#1f5c38">Tie = equal, no gap</text>
+  <text x="766" y="446" class="c" style="fill:#1f5c38">After three 1s comes 2</text>
+  <rect x="960" y="100" width="190" height="360" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="976" y="128" class="m" font-size="14" font-weight="700" style="fill:#7a5000">NTILE(3)</text>
+  <rect x="976" y="148" width="158" height="34" rx="8" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="1055.0" y="172" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#7a5000">1</text>
+  <rect x="976" y="190" width="158" height="34" rx="8" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="1055.0" y="214" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#7a5000">1</text>
+  <rect x="976" y="232" width="158" height="34" rx="8" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="1055.0" y="256" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#7a5000">2</text>
+  <rect x="976" y="274" width="158" height="34" rx="8" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="1055.0" y="298" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#7a5000">2</text>
+  <rect x="976" y="316" width="158" height="34" rx="8" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="1055.0" y="340" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#7a5000">3</text>
+  <rect x="976" y="358" width="158" height="34" rx="8" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="1055.0" y="382" class="m" text-anchor="middle" font-size="19" font-weight="700" style="fill:#7a5000">3</text>
+  <text x="976" y="428" class="c" font-weight="700" style="fill:#7a5000">3 groups of equal size</text>
+  <text x="976" y="446" class="c" style="fill:#7a5000">Ignores the ties</text>
+  <rect x="50" y="480" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="516.0" text-anchor="middle" font-size="17" font-weight="700">All four need ORDER BY in the OVER clause. PARTITION BY starts the count again at 1.</text>
+</svg>

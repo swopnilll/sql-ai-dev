@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Four orders of one customer in date order. From the current row, January 20 with a total of 60, LAG reads the row before it, 25, and LEAD reads the row after it, 35. A table shows LAG and LEAD for each row: the first row has NULL for LAG and the last row has NULL for LEAD.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1668b8"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+  </defs>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">LAG reads the row before. LEAD reads the row after.</text>
+  <rect x="50" y="86" width="470" height="300" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="114" class="k" style="fill:#6d635a">ONE CUSTOMER, ORDER BY OrderDate</text>
+  <rect x="150" y="136" width="200" height="42" rx="9" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="166" y="163" class="m c" font-weight="700">Jan 5</text>
+  <text x="334" y="164" class="m" text-anchor="end" font-size="17" font-weight="700">40</text>
+  <rect x="150" y="194" width="200" height="42" rx="9" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="166" y="221" class="m c" font-weight="700">Jan 9</text>
+  <text x="334" y="222" class="m" text-anchor="end" font-size="17" font-weight="700">25</text>
+  <rect x="150" y="252" width="200" height="42" rx="9" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="166" y="279" class="m c" font-weight="700">Jan 20</text>
+  <text x="334" y="280" class="m" text-anchor="end" font-size="17" font-weight="700">60</text>
+  <rect x="150" y="310" width="200" height="42" rx="9" fill="#ffffff" stroke="#d5cec2" stroke-width="1"/>
+  <text x="166" y="337" class="m c" font-weight="700">Feb 2</text>
+  <text x="334" y="338" class="m" text-anchor="end" font-size="17" font-weight="700">35</text>
+  <text x="140" y="279" class="c" text-anchor="end" font-weight="700" style="fill:#7a5000">current</text>
+  <path class="march" d="M350 262C410 250 410 228 358 216" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <path class="march" d="M350 284C410 296 410 318 358 330" stroke="#2b7a4b" stroke-width="2.500" fill="none" marker-end="url(#g)"/>
+  <text x="408" y="232" class="m c" font-weight="700" style="fill:#0f4c8a">LAG = 25</text>
+  <text x="408" y="322" class="m c" font-weight="700" style="fill:#1f5c38">LEAD = 35</text>
+  <rect x="560" y="86" width="590" height="300" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.5"/>
+  <text x="578" y="114" class="k" style="fill:#0f4c8a">THE RESULT, ROW BY ROW</text>
+  <rect x="578" y="130" width="554" height="28" rx="7" fill="#1668b8"/>
+  <text x="590" y="149" class="m h">OrderDate</text>
+  <text x="768" y="149" class="m h" text-anchor="end">Total</text>
+  <text x="938" y="149" class="m h" text-anchor="end">LAG(Total)</text>
+  <text x="1120" y="149" class="m h" text-anchor="end">LEAD(Total)</text>
+  <rect x="578" y="164" width="554" height="32" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="590" y="185.0" class="m c">Jan 5</text>
+  <text x="768" y="185.0" class="m c" text-anchor="end">40</text>
+  <text x="938" y="185.0" class="m c" text-anchor="end" style="fill:#8f1c2a">NULL</text>
+  <text x="1120" y="185.0" class="m c" text-anchor="end">25</text>
+  <rect x="578" y="202" width="554" height="32" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="590" y="223.0" class="m c">Jan 9</text>
+  <text x="768" y="223.0" class="m c" text-anchor="end">25</text>
+  <text x="938" y="223.0" class="m c" text-anchor="end">40</text>
+  <text x="1120" y="223.0" class="m c" text-anchor="end">60</text>
+  <rect x="578" y="240" width="554" height="32" rx="7" fill="#fff4d6" stroke="#b97500"/>
+  <text x="590" y="261.0" class="m c">Jan 20</text>
+  <text x="768" y="261.0" class="m c" text-anchor="end">60</text>
+  <text x="938" y="261.0" class="m c" text-anchor="end">25</text>
+  <text x="1120" y="261.0" class="m c" text-anchor="end">35</text>
+  <rect x="578" y="278" width="554" height="32" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="590" y="299.0" class="m c">Feb 2</text>
+  <text x="768" y="299.0" class="m c" text-anchor="end">35</text>
+  <text x="938" y="299.0" class="m c" text-anchor="end">60</text>
+  <text x="1120" y="299.0" class="m c" text-anchor="end" style="fill:#8f1c2a">NULL</text>
+  <text x="578" y="340" class="c" font-weight="700" style="fill:#0f4c8a">No row before the first, no row after the last: NULL.</text>
+  <text x="578" y="362" class="m c" style="fill:#0f4c8a">LAG(Total, 1, 0) gives 0 in place of NULL.</text>
+  <rect x="50" y="410" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="446.0" text-anchor="middle" font-size="17" font-weight="700">LAG(column, offset, default): the offset is 1 and the default is NULL if you do not write them.</text>
+</svg>
