@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" role="img" aria-label="The pattern ^[A-Z]{3}-\d{5}$ in five pieces. The caret is the start of the text. [A-Z]{3} is three capital letters. The hyphen is a hyphen as written. \d{5} is five digits. The dollar sign is the end of the text. Four tests: ORD-12345 matches. ord-12345 does not, because the match is case sensitive by default. ORD-123456 does not, because of the sixth digit. My ORD-12345 does not, because the text does not start with the pattern.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="570" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Read a pattern piece by piece</text>
+  <rect x="150.0" y="84" width="90" height="84" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="2"/>
+  <text x="195.0" y="140" class="m" text-anchor="middle" font-size="38" font-weight="700" style="fill:#6d635a">^</text>
+  <text x="195.0" y="196" class="c" text-anchor="middle" font-weight="700" style="fill:#6d635a">Start of the text</text>
+  <rect x="260.0" y="84" width="270" height="84" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="395.0" y="140" class="m" text-anchor="middle" font-size="38" font-weight="700" style="fill:#0f4c8a">[A-Z]{3}</text>
+  <text x="395.0" y="196" class="c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">3 capital letters</text>
+  <rect x="550.0" y="84" width="150" height="84" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="2"/>
+  <text x="625.0" y="140" class="m" text-anchor="middle" font-size="38" font-weight="700" style="fill:#6d635a">-</text>
+  <text x="625.0" y="196" class="c" text-anchor="middle" font-weight="700" style="fill:#6d635a">A hyphen, as written</text>
+  <rect x="720.0" y="84" width="220" height="84" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="830.0" y="140" class="m" text-anchor="middle" font-size="38" font-weight="700" style="fill:#1f5c38">\d{5}</text>
+  <text x="830.0" y="196" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">5 digits</text>
+  <rect x="960.0" y="84" width="90" height="84" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="2"/>
+  <text x="1005.0" y="140" class="m" text-anchor="middle" font-size="38" font-weight="700" style="fill:#6d635a">$</text>
+  <text x="1005.0" y="196" class="c" text-anchor="middle" font-weight="700" style="fill:#6d635a">End of the text</text>
+  <text x="50" y="246" class="k" style="fill:#6d635a">TEST IT</text>
+  <rect x="50" y="260" width="540" height="84" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="70" y="296" class="m" font-size="19" font-weight="700" style="fill:#1f5c38">'ORD-12345'</text>
+  <text x="570" y="296" class="t" text-anchor="end" style="fill:#1f5c38">Match</text>
+  <text x="70" y="324" class="c" style="fill:#1f5c38">All five pieces fit</text>
+  <rect x="610" y="260" width="540" height="84" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="630" y="296" class="m" font-size="19" font-weight="700" style="fill:#8f1c2a">'ord-12345'</text>
+  <text x="1130" y="296" class="t" text-anchor="end" style="fill:#8f1c2a">No match</text>
+  <text x="630" y="324" class="c" style="fill:#8f1c2a">Small letters. Case sensitive by default</text>
+  <rect x="50" y="360" width="540" height="84" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="70" y="396" class="m" font-size="19" font-weight="700" style="fill:#8f1c2a">'ORD-123456'</text>
+  <text x="570" y="396" class="t" text-anchor="end" style="fill:#8f1c2a">No match</text>
+  <text x="70" y="424" class="c" style="fill:#8f1c2a">A 6th digit where $ wants the end</text>
+  <rect x="610" y="360" width="540" height="84" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="630" y="396" class="m" font-size="19" font-weight="700" style="fill:#8f1c2a">'My ORD-12345'</text>
+  <text x="1130" y="396" class="t" text-anchor="end" style="fill:#8f1c2a">No match</text>
+  <text x="630" y="424" class="c" style="fill:#8f1c2a">^ wants the pattern at the start</text>
+  <rect x="50" y="480" width="1100" height="64" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="518.0" text-anchor="middle" font-size="17" font-weight="700">With no ^ and no $, the pattern can match anywhere in the text.</text>
+</svg>

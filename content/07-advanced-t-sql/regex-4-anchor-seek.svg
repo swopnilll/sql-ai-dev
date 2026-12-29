@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="Two REGEXP_LIKE filters on an indexed column of order codes. On the left, the pattern ^ORD-2026 starts with a caret, so the engine can seek in the sorted index to the codes that start with ORD-2026. On the right, the pattern 2026 has no caret, so the engine tests the pattern on all rows, a scan.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">REGEXP_LIKE and an index: the pattern must start with ^</text>
+  <rect x="50" y="86" width="530" height="350" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="68" y="114" class="k" style="fill:#1f5c38">THE PATTERN STARTS WITH ^</text>
+  <text x="68" y="142" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">WHERE REGEXP_LIKE(Code, '^ORD-2026')</text>
+  <text x="68" y="176" class="k" style="fill:#1f5c38">THE INDEX ON Code, SORTED</text>
+  <rect x="68" y="188" width="250" height="32" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="80" y="209" class="m c">INV-2025-0412</text>
+  <rect x="68" y="228" width="250" height="32" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="80" y="249" class="m c">ORD-2025-0977</text>
+  <rect x="68" y="268" width="250" height="32" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="80" y="289" class="m c" font-weight="700">ORD-2026-0001</text>
+  <rect x="68" y="308" width="250" height="32" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="80" y="329" class="m c" font-weight="700">ORD-2026-0002</text>
+  <rect x="68" y="348" width="250" height="32" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="80" y="369" class="m c">RET-2026-0001</text>
+  <path class="march" d="M440 284H326" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="448" y="280" class="c" font-weight="700">goes here</text>
+  <text x="448" y="298" class="c" font-weight="700">directly</text>
+  <text x="68" y="416" class="c" font-weight="700" style="fill:#1f5c38">Seek: the start of the text is known</text>
+  <rect x="620" y="86" width="530" height="350" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="638" y="114" class="k" style="fill:#8f1c2a">NO ^ AT THE START</text>
+  <text x="638" y="142" class="m" font-size="14" font-weight="700" style="fill:#8f1c2a">WHERE REGEXP_LIKE(Code, '2026')</text>
+  <text x="638" y="176" class="k" style="fill:#8f1c2a">ALL ROWS</text>
+  <rect x="638" y="188" width="250" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="650" y="209" class="m c">INV-2025-0412</text>
+  <rect class="pulse" x="900" y="191" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.0s"/>
+  <text x="940" y="209" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">test</text>
+  <rect x="638" y="228" width="250" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="650" y="249" class="m c">ORD-2025-0977</text>
+  <rect class="pulse" x="900" y="231" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.3s"/>
+  <text x="940" y="249" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">test</text>
+  <rect x="638" y="268" width="250" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="650" y="289" class="m c">ORD-2026-0001</text>
+  <rect class="pulse" x="900" y="271" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.6s"/>
+  <text x="940" y="289" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">test</text>
+  <rect x="638" y="308" width="250" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="650" y="329" class="m c">ORD-2026-0002</text>
+  <rect class="pulse" x="900" y="311" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.9s"/>
+  <text x="940" y="329" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">test</text>
+  <rect x="638" y="348" width="250" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="650" y="369" class="m c">RET-2026-0001</text>
+  <rect class="pulse" x="900" y="351" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:1.2s"/>
+  <text x="940" y="369" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">test</text>
+  <text x="638" y="416" class="c" font-weight="700" style="fill:#8f1c2a">Scan: the match can be anywhere in the text</text>
+  <rect x="50" y="456" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="492.0" text-anchor="middle" font-size="17" font-weight="700">It is the same rule as LIKE 'ORD-2026%' and LIKE '%2026%'.</text>
+</svg>

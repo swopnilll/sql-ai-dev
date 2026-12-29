@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Two uses of capture groups. On the left, REGEXP_REPLACE on the text Smith, John with the pattern ^(\w+),\s*(\w+)$: Smith is group 1 and John is group 2, and the replacement \2 \1 gives John Smith. On the right, REGEXP_SUBSTR on asha@contoso.com with the pattern @(.+)$: group 0, the default, returns @contoso.com, and group 1 returns contoso.com.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">Parentheses make groups. A group has a number.</text>
+  <rect x="50" y="86" width="540" height="370" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="114" class="k" style="fill:#6d635a">REGEXP_REPLACE: MOVE THE GROUPS</text>
+  <text x="68" y="146" class="m" font-size="16" font-weight="700">^<tspan style="fill:#0f4c8a">(\w+)</tspan>,\s*<tspan style="fill:#1f5c38">(\w+)</tspan>$</text>
+  <text x="330" y="146" class="c" style="fill:#6d635a">the pattern</text>
+  <rect x="120" y="176" width="150" height="56" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="195" y="200" class="k" text-anchor="middle" style="fill:#0f4c8a">GROUP 1</text>
+  <text x="195" y="222" class="m" text-anchor="middle" font-size="17" font-weight="700" style="fill:#0f4c8a">Smith</text>
+  <text x="292" y="214" class="m" font-size="20" font-weight="700">,</text>
+  <rect x="330" y="176" width="150" height="56" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="405" y="200" class="k" text-anchor="middle" style="fill:#1f5c38">GROUP 2</text>
+  <text x="405" y="222" class="m" text-anchor="middle" font-size="17" font-weight="700" style="fill:#1f5c38">John</text>
+  <path class="march" d="M195 232C195 290 405 280 405 330" stroke="#1668b8" stroke-width="2.500" fill="none"/>
+  <path class="march" d="M405 232C405 290 195 280 195 330" stroke="#2b7a4b" stroke-width="2.500" fill="none"/>
+  <rect x="120" y="334" width="150" height="56" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="195" y="358" class="m" text-anchor="middle" font-size="13" font-weight="700" style="fill:#1f5c38">\2</text>
+  <text x="195" y="380" class="m" text-anchor="middle" font-size="17" font-weight="700" style="fill:#1f5c38">John</text>
+  <rect x="330" y="334" width="150" height="56" rx="10" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="405" y="358" class="m" text-anchor="middle" font-size="13" font-weight="700" style="fill:#0f4c8a">\1</text>
+  <text x="405" y="380" class="m" text-anchor="middle" font-size="17" font-weight="700" style="fill:#0f4c8a">Smith</text>
+  <text x="68" y="428" class="m c" font-weight="700">Replacement '\2 \1' gives 'John Smith'</text>
+  <rect x="610" y="86" width="540" height="370" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="628" y="114" class="k" style="fill:#6d635a">REGEXP_SUBSTR: TAKE ONE GROUP</text>
+  <text x="628" y="146" class="m" font-size="16" font-weight="700">@<tspan style="fill:#1f5c38">(.+)</tspan>$</text>
+  <text x="730" y="146" class="c" style="fill:#6d635a">the pattern</text>
+  <text x="628" y="206" class="m" font-size="19" font-weight="700" style="fill:#6d635a">asha</text>
+  <rect x="684" y="172" width="330" height="60" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="700" y="206" class="m" font-size="19" font-weight="700" style="fill:#7a5000">@</text>
+  <rect x="720" y="180" width="284" height="44" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="736" y="208" class="m" font-size="19" font-weight="700" style="fill:#1f5c38">contoso.com</text>
+  <text x="684" y="254" class="c" font-weight="700" style="fill:#7a5000">the full match = group 0</text>
+  <text x="1004" y="254" class="c" text-anchor="end" font-weight="700" style="fill:#1f5c38">group 1</text>
+  <rect x="628" y="290" width="504" height="44" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text xml:space="preserve" x="642" y="318" class="m c" font-weight="700" style="fill:#7a5000">… , 1, 1, '', 0)   or no group argument</text>
+  <text x="1118" y="318" class="m c" text-anchor="end" font-weight="700" style="fill:#7a5000">@contoso.com</text>
+  <rect x="628" y="346" width="504" height="44" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text xml:space="preserve" x="642" y="374" class="m c" font-weight="700" style="fill:#1f5c38">… , 1, 1, '', 1)</text>
+  <text x="1118" y="374" class="m c" text-anchor="end" font-weight="700" style="fill:#1f5c38">contoso.com</text>
+  <text x="628" y="428" class="c" font-weight="700">Arguments: start, occurrence, flags, group</text>
+  <rect x="50" y="476" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="512.0" text-anchor="middle" font-size="17" font-weight="700">\1 is the first group, \2 the second. Group 0 is the full match.</text>
+</svg>
