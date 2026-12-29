@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="On the left, a graph: three people, Asha, Ben and Chen, and two products, Gym shoes and Socks. Arrows named Knows go from Asha to Ben and from Ben to Chen. Arrows named Purchased go from Ben to Gym shoes and from Chen to Socks. On the right, the same graph as tables: the node table dbo.Person has one row for each person, and the edge table dbo.Knows has one row for each arrow, with the columns $from_id and $to_id.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1668b8"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b97500"/></marker>
+  </defs>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A graph in the database: node tables and edge tables</text>
+  <rect x="50" y="86" width="500" height="390" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="114" class="k" style="fill:#6d635a">THE GRAPH</text>
+  <path class="march" d="M168 200L260 200" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <text x="214.0" y="192.0" class="c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Knows</text>
+  <path class="march" d="M338 200L430 200" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <text x="384.0" y="192.0" class="c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Knows</text>
+  <path class="march" d="M290 236L232 352" stroke="#b97500" stroke-width="2.500" fill="none" marker-end="url(#a)"/>
+  <text x="206" y="300" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">Purchased</text>
+  <path class="march" d="M462 236L410 352" stroke="#b97500" stroke-width="2.500" fill="none" marker-end="url(#a)"/>
+  <text x="492" y="300" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">Purchased</text>
+  <circle cx="130" cy="200" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="130" y="205" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Asha</text>
+  <circle cx="300" cy="200" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="300" y="205" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Ben</text>
+  <circle cx="470" cy="200" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="470" y="205" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Chen</text>
+  <rect x="160.0" y="356" width="120" height="44" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="220" y="383" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">Gym shoes</text>
+  <rect x="340.0" y="356" width="120" height="44" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="400" y="383" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">Socks</text>
+  <circle cx="78" cy="440" r="8" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="94" y="445" class="c" font-weight="700">node: a thing</text>
+  <path d="M230 440H270" stroke="#1668b8" stroke-width="2.500" marker-end="url(#b)"/>
+  <text x="282" y="445" class="c" font-weight="700">edge: a relationship, with a direction</text>
+  <rect x="590" y="86" width="560" height="390" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="608" y="114" class="k" style="fill:#6d635a">THE SAME GRAPH AS TABLES</text>
+  <text xml:space="preserve" x="608" y="142" class="m" font-size="13.5" font-weight="700" style="fill:#0f4c8a">dbo.Person   AS NODE</text>
+  <rect x="608" y="152" width="524" height="28" rx="7" fill="#1668b8"/>
+  <text x="620" y="171" class="m h">$node_id</text>
+  <text x="858" y="171" class="m h" text-anchor="end">PersonID</text>
+  <text x="1120" y="171" class="m h" text-anchor="end">Name</text>
+  <rect x="608" y="186" width="524" height="26" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="620" y="204.0" class="m c">{Person, 0}</text>
+  <text x="858" y="204.0" class="m c" text-anchor="end">1</text>
+  <text x="1120" y="204.0" class="m c" text-anchor="end">Asha</text>
+  <rect x="608" y="218" width="524" height="26" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="620" y="236.0" class="m c">{Person, 1}</text>
+  <text x="858" y="236.0" class="m c" text-anchor="end">2</text>
+  <text x="1120" y="236.0" class="m c" text-anchor="end">Ben</text>
+  <rect x="608" y="250" width="524" height="26" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="620" y="268.0" class="m c">{Person, 2}</text>
+  <text x="858" y="268.0" class="m c" text-anchor="end">3</text>
+  <text x="1120" y="268.0" class="m c" text-anchor="end">Chen</text>
+  <text xml:space="preserve" x="608" y="306" class="m" font-size="13.5" font-weight="700" style="fill:#7a5000">dbo.Knows   AS EDGE</text>
+  <rect x="608" y="316" width="524" height="28" rx="7" fill="#b97500"/>
+  <text x="620" y="335" class="m h">$edge_id</text>
+  <text x="738" y="335" class="m h">$from_id</text>
+  <text x="898" y="335" class="m h">$to_id</text>
+  <text x="1120" y="335" class="m h" text-anchor="end">Since</text>
+  <rect x="608" y="350" width="524" height="26" rx="7" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="620" y="368.0" class="m c">{Knows, 0}</text>
+  <text x="738" y="368.0" class="m c">{Person, 0}</text>
+  <text x="898" y="368.0" class="m c">{Person, 1}</text>
+  <text x="1120" y="368.0" class="m c" text-anchor="end">2024</text>
+  <rect x="608" y="382" width="524" height="26" rx="7" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="620" y="400.0" class="m c">{Knows, 1}</text>
+  <text x="738" y="400.0" class="m c">{Person, 1}</text>
+  <text x="898" y="400.0" class="m c">{Person, 2}</text>
+  <text x="1120" y="400.0" class="m c" text-anchor="end">2025</text>
+  <text x="608" y="430" class="c" font-weight="700" style="fill:#6d635a">The engine adds the $ columns. You add the others.</text>
+  <text x="608" y="452" class="c" style="fill:#6d635a">One row in an edge table = one arrow.</text>
+  <rect x="50" y="496" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="532.0" text-anchor="middle" font-size="17" font-weight="700">A node table holds the things. An edge table holds the arrows between them.</text>
+</svg>

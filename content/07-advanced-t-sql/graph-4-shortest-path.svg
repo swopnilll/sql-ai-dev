@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="An animation. A chain of five people: Asha knows Ben, Ben knows Chen, Chen knows Dana, Dana knows Eli. SHORTEST_PATH with the quantifier 1 to 3 starts at Asha and reaches Ben in 1 hop, Chen in 2 hops and Dana in 3 hops. Eli is 4 hops away and is not reached. The result has three rows: the last node, the path as text and the number of hops.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+    .ring { fill: none; stroke: #231c16; stroke-width: 3.500; opacity: 0; animation: ring 8s linear infinite; }
+    .d1 { animation-delay: 0s; } .d2 { animation-delay: 2s; } .d3 { animation-delay: 4s; }
+    @keyframes ring { 0%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1668b8"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b97500"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">SHORTEST_PATH: repeat one hop, as far as the quantifier permits</text>
+  <rect x="50" y="76" width="1100" height="190" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <rect x="290" y="96" width="620" height="150" rx="18" fill="#fff4d6" stroke="#b97500" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="600" y="118" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">reached with {1,3}</text>
+  <path class="march" d="M188 176L335 176" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <path class="march" d="M413 176L560 176" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <path class="march" d="M638 176L785 176" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <path d="M863 176L1010 176" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <circle cx="150" cy="176" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="150" y="181" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Asha</text>
+  <text x="150" y="236" class="c" text-anchor="middle" font-weight="700" style="fill:#6d635a">start</text>
+  <circle cx="375" cy="176" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="375" y="181" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Ben</text>
+  <text x="375" y="236" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">1 hop</text>
+  <circle class="ring d1" cx="375" cy="176" r="44"/>
+  <circle cx="600" cy="176" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="600" y="181" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Chen</text>
+  <text x="600" y="236" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">2 hops</text>
+  <circle class="ring d2" cx="600" cy="176" r="44"/>
+  <circle cx="825" cy="176" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="825" y="181" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Dana</text>
+  <text x="825" y="236" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">3 hops</text>
+  <circle class="ring d3" cx="825" cy="176" r="44"/>
+  <circle cx="1050" cy="176" r="36" fill="#f6f2ec" stroke="#b9ada0" stroke-width="2"/>
+  <text x="1050" y="181" class="m c" text-anchor="middle" font-weight="700" style="fill:#6d635a">Eli</text>
+  <text x="1050" y="236" class="c" text-anchor="middle" font-weight="700" style="fill:#6d635a">4 hops</text>
+  <text x="1050" y="256" class="c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">not reached</text>
+  <rect x="50" y="284" width="520" height="250" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="68" y="312" class="k" style="fill:#0f4c8a">THE QUERY</text>
+  <text xml:space="preserve" x="68" y="342" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">FROM dbo.Person AS s,</text>
+  <text xml:space="preserve" x="68" y="366" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">     dbo.Knows  FOR PATH AS k,</text>
+  <text xml:space="preserve" x="68" y="390" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">     dbo.Person FOR PATH AS r</text>
+  <text xml:space="preserve" x="68" y="414" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">WHERE MATCH(SHORTEST_PATH(</text>
+  <text xml:space="preserve" x="68" y="438" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">        s(-(k)-&gt;r){1,3}))</text>
+  <text xml:space="preserve" x="68" y="462" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">  AND s.Name = 'Asha'</text>
+  <text x="68" y="500" class="c" font-weight="700" style="fill:#0f4c8a">FOR PATH: the tables in the part that repeats</text>
+  <text x="68" y="520" class="c" font-weight="700" style="fill:#0f4c8a">( … ){1,3}: the part that repeats, 1 to 3 times</text>
+  <rect x="590" y="284" width="560" height="250" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="608" y="312" class="k" style="fill:#1f5c38">THE RESULT: ONE ROW FOR EACH PERSON REACHED</text>
+  <rect x="608" y="326" width="524" height="28" rx="7" fill="#2b7a4b"/>
+  <text x="620" y="345" class="m h">LAST_VALUE</text>
+  <text x="778" y="345" class="m h">STRING_AGG</text>
+  <text x="1120" y="345" class="m h" text-anchor="end">COUNT</text>
+  <rect x="608" y="360" width="524" height="32" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="620" y="381.0" class="m c">Ben</text>
+  <text x="778" y="381.0" class="m c">Ben</text>
+  <text x="1120" y="381.0" class="m c" text-anchor="end" font-weight="700">1</text>
+  <rect x="608" y="398" width="524" height="32" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="620" y="419.0" class="m c">Chen</text>
+  <text x="778" y="419.0" class="m c">Ben-&gt;Chen</text>
+  <text x="1120" y="419.0" class="m c" text-anchor="end" font-weight="700">2</text>
+  <rect x="608" y="436" width="524" height="32" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="620" y="457.0" class="m c">Dana</text>
+  <text x="778" y="457.0" class="m c">Ben-&gt;Chen-&gt;Dana</text>
+  <text x="1120" y="457.0" class="m c" text-anchor="end" font-weight="700">3</text>
+  <text x="620" y="496" class="c" font-weight="700" style="fill:#1f5c38">The last node</text>
+  <text x="778" y="496" class="c" font-weight="700" style="fill:#1f5c38">The path</text>
+  <text x="1120" y="496" class="c" text-anchor="end" font-weight="700" style="fill:#1f5c38">The hops</text>
+  <text x="608" y="520" class="m c" font-weight="700" style="fill:#1f5c38">Each one needs WITHIN GROUP (GRAPH PATH)</text>
+  <rect x="50" y="554" width="1100" height="56" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="588.0" text-anchor="middle" font-size="17" font-weight="700">+ = one or more hops, with no upper limit.  {1,3} = from 1 to 3 hops.</text>
+</svg>

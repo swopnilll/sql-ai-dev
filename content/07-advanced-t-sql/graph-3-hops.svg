@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Two patterns with two hops. First: Asha knows Ben, and Ben knows Chen. The pattern a-(k1)-&gt;b-(k2)-&gt;c uses the edge table dbo.Knows two times, with two aliases, k1 and k2. Second: Asha knows Ben, and Ben purchased Gym shoes. The pattern a-(k)-&gt;b-(p)-&gt;pr uses two edge tables.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1668b8"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b97500"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">More than one hop: add an edge and a node to the pattern</text>
+  <rect x="50" y="86" width="1100" height="176" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="114" class="k" style="fill:#6d635a">FRIEND OF A FRIEND</text>
+  <text x="68" y="142" class="t">One edge table, two times</text>
+  <text x="68" y="186" class="m" font-size="17" font-weight="700">MATCH(a-(k1)-&gt;b-(k2)-&gt;c)</text>
+  <text x="68" y="216" class="m c" style="fill:#6d635a">dbo.Knows AS k1, dbo.Knows AS k2: two aliases</text>
+  <path class="march" d="M668 178L760 178" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <text x="714.0" y="170.0" class="c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">k1</text>
+  <circle cx="630" cy="178" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="630" y="183" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Asha</text>
+  <circle cx="800" cy="178" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="800" y="183" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Ben</text>
+  <path class="march" d="M838 178L930 178" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <text x="884.0" y="170.0" class="c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">k2</text>
+  <circle cx="970" cy="178" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="970" y="183" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Chen</text>
+  <text x="630" y="238" class="m c" text-anchor="middle" font-weight="700">a</text>
+  <text x="800" y="238" class="m c" text-anchor="middle" font-weight="700">b</text>
+  <text x="970" y="238" class="m c" text-anchor="middle" font-weight="700">c</text>
+  <rect x="50" y="276" width="1100" height="176" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="304" class="k" style="fill:#6d635a">WHAT DID THE PEOPLE I KNOW BUY</text>
+  <text x="68" y="332" class="t">Two edge tables</text>
+  <text x="68" y="376" class="m" font-size="17" font-weight="700">MATCH(a-(k)-&gt;b-(p)-&gt;pr)</text>
+  <text x="68" y="406" class="m c" style="fill:#6d635a">dbo.Knows AS k, dbo.Purchased AS p</text>
+  <path class="march" d="M668 368L760 368" stroke="#1668b8" stroke-width="2.500" fill="none" marker-end="url(#b)"/>
+  <text x="714.0" y="360.0" class="c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">k</text>
+  <circle cx="630" cy="368" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="630" y="373" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Asha</text>
+  <circle cx="800" cy="368" r="36" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="800" y="373" class="m c" text-anchor="middle" font-weight="700" style="fill:#0f4c8a">Ben</text>
+  <path class="march" d="M838 368L920 368" stroke="#b97500" stroke-width="2.500" fill="none" marker-end="url(#a)"/>
+  <text x="879.0" y="360.0" class="c" text-anchor="middle" font-weight="700" style="fill:#7a5000">p</text>
+  <rect x="925.0" y="346" width="130" height="44" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="990" y="373" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">Gym shoes</text>
+  <text x="630" y="428" class="m c" text-anchor="middle" font-weight="700">a</text>
+  <text x="800" y="428" class="m c" text-anchor="middle" font-weight="700">b</text>
+  <text x="990" y="428" class="m c" text-anchor="middle" font-weight="700">pr</text>
+  <rect x="50" y="476" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="512.0" text-anchor="middle" font-size="17" font-weight="700">One hop = one edge alias. An edge alias is used one time only. A node alias can repeat.</text>
+</svg>
