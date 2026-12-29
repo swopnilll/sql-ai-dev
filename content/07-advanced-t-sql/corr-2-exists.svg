@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Three customers and their orders. Asha has three orders: EXISTS finds the first one, stops, and is TRUE. Ben has no orders: EXISTS is FALSE, and NOT EXISTS is TRUE. Chen has one order: EXISTS is TRUE.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">EXISTS: is there at least one row? Stop at the first.</text>
+  <text x="70" y="98" class="k" style="fill:#6d635a">THE OUTER ROW</text>
+  <text x="300" y="98" class="k" style="fill:#6d635a">THE ROWS OF THE SUBQUERY FOR THIS CUSTOMER</text>
+  <text x="960" y="98" class="k" text-anchor="middle" style="fill:#6d635a">EXISTS</text>
+  <text x="1080" y="98" class="k" text-anchor="middle" style="fill:#6d635a">NOT EXISTS</text>
+  <rect x="50" y="110" width="1100" height="100" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <rect x="70" y="136" width="170" height="48" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="155" y="166" class="m" text-anchor="middle" font-size="17" font-weight="700">Asha</text>
+  <rect class="pulse" x="300" y="136" width="150" height="48" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="375" y="158" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">#101</text>
+  <text x="375" y="176" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">found: stop</text>
+  <rect x="470" y="136" width="150" height="48" rx="10" fill="#ffffff" stroke="#b9ada0" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="545" y="158" class="m c" text-anchor="middle" style="fill:#6d635a">#205</text>
+  <text x="545" y="176" class="c" text-anchor="middle" style="fill:#6d635a">not read</text>
+  <rect x="640" y="136" width="150" height="48" rx="10" fill="#ffffff" stroke="#b9ada0" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="715" y="158" class="m c" text-anchor="middle" style="fill:#6d635a">#317</text>
+  <text x="715" y="176" class="c" text-anchor="middle" style="fill:#6d635a">not read</text>
+  <rect x="910" y="140" width="100" height="40" rx="20" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="960" y="166" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">TRUE</text>
+  <rect x="1030" y="140" width="100" height="40" rx="20" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="1080" y="166" class="m c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">FALSE</text>
+  <rect x="50" y="222" width="1100" height="100" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <rect x="70" y="248" width="170" height="48" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="155" y="278" class="m" text-anchor="middle" font-size="17" font-weight="700">Ben</text>
+  <rect x="300" y="248" width="320" height="48" rx="10" fill="#ffffff" stroke="#c0283a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="460" y="278" class="c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">no rows</text>
+  <rect x="910" y="252" width="100" height="40" rx="20" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="960" y="278" class="m c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">FALSE</text>
+  <rect x="1030" y="252" width="100" height="40" rx="20" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="1080" y="278" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">TRUE</text>
+  <rect x="50" y="334" width="1100" height="100" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <rect x="70" y="360" width="170" height="48" rx="10" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="155" y="390" class="m" text-anchor="middle" font-size="17" font-weight="700">Chen</text>
+  <rect class="pulse" x="300" y="360" width="150" height="48" rx="10" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="375" y="382" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">#142</text>
+  <text x="375" y="400" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">found: stop</text>
+  <rect x="910" y="364" width="100" height="40" rx="20" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="960" y="390" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">TRUE</text>
+  <rect x="1030" y="364" width="100" height="40" rx="20" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="1080" y="390" class="m c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">FALSE</text>
+  <rect x="50" y="456" width="1100" height="62" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="493.0" text-anchor="middle" font-size="17" font-weight="700">EXISTS returns TRUE or FALSE, not rows. So the SELECT list in it has no effect: SELECT 1.</text>
+</svg>

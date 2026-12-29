@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="The question: which products were never ordered? The order items hold the product IDs 1, 2 and NULL. The test is for product 3, Socks. On the left, NOT IN: 3 is not 1, true. 3 is not 2, true. 3 is not NULL, unknown. The result is unknown, so the row is dropped and the query returns no rows. On the right, NOT EXISTS: no order item has the product ID 3, the subquery returns no rows, NOT EXISTS is true and Socks is returned.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">NOT IN and one NULL: no rows. NOT EXISTS: correct.</text>
+  <rect x="50" y="70" width="1100" height="52" rx="12" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="70" y="102" class="c" font-weight="700">Which products were never ordered?</text>
+  <text xml:space="preserve" x="1130" y="102" class="m c" text-anchor="end" font-weight="700">OrderItems.ProductID holds: 1, 2, NULL      Test product 3, Socks</text>
+  <rect x="50" y="138" width="530" height="340" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="68" y="166" class="k" style="fill:#8f1c2a">NOT IN</text>
+  <text xml:space="preserve" x="68" y="192" class="m" font-size="13" font-weight="700" style="fill:#8f1c2a">WHERE ProductID NOT IN</text>
+  <text xml:space="preserve" x="68" y="210" class="m" font-size="13" font-weight="700" style="fill:#8f1c2a">  (SELECT ProductID FROM OrderItems)</text>
+  <rect x="68" y="228" width="494" height="38" rx="9" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="84" y="253" class="m" font-size="15" font-weight="700">3 &lt;&gt; 1</text>
+  <rect x="402" y="233" width="146" height="28" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="475" y="252" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">TRUE</text>
+  <rect x="68" y="274" width="494" height="38" rx="9" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="84" y="299" class="m" font-size="15" font-weight="700">3 &lt;&gt; 2</text>
+  <rect x="402" y="279" width="146" height="28" rx="14" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.5"/>
+  <text x="475" y="298" class="m c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">TRUE</text>
+  <rect x="68" y="320" width="494" height="38" rx="9" fill="#ffffff" stroke="#f2c4ca" stroke-width="1"/>
+  <text x="84" y="345" class="m" font-size="15" font-weight="700">3 &lt;&gt; NULL</text>
+  <rect x="402" y="325" width="146" height="28" rx="14" fill="#fff4d6" stroke="#b97500" stroke-width="1.5"/>
+  <text x="475" y="344" class="m c" text-anchor="middle" font-weight="700" style="fill:#7a5000">UNKNOWN</text>
+  <rect x="68" y="374" width="494" height="42" rx="10" fill="#ffffff" stroke="#c0283a" stroke-width="2"/>
+  <text x="315" y="401" class="c" text-anchor="middle" font-weight="700" style="fill:#8f1c2a">UNKNOWN: the row is dropped</text>
+  <text x="68" y="452" class="t" style="fill:#8f1c2a">Result: no rows at all</text>
+  <rect x="620" y="138" width="530" height="340" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="638" y="166" class="k" style="fill:#1f5c38">NOT EXISTS</text>
+  <text xml:space="preserve" x="638" y="192" class="m" font-size="13" font-weight="700" style="fill:#1f5c38">WHERE NOT EXISTS (SELECT 1 FROM OrderItems AS oi</text>
+  <text xml:space="preserve" x="638" y="210" class="m" font-size="13" font-weight="700" style="fill:#1f5c38">  WHERE oi.ProductID = p.ProductID)</text>
+  <rect x="638" y="228" width="494" height="38" rx="9" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="654" y="253" class="m" font-size="15" font-weight="700">1 = 3</text>
+  <rect x="972" y="233" width="146" height="28" rx="14" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="1045" y="252" class="m c" text-anchor="middle" font-weight="700" style="fill:#6d635a">no match</text>
+  <rect x="638" y="274" width="494" height="38" rx="9" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="654" y="299" class="m" font-size="15" font-weight="700">2 = 3</text>
+  <rect x="972" y="279" width="146" height="28" rx="14" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="1045" y="298" class="m c" text-anchor="middle" font-weight="700" style="fill:#6d635a">no match</text>
+  <rect x="638" y="320" width="494" height="38" rx="9" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="654" y="345" class="m" font-size="15" font-weight="700">NULL = 3</text>
+  <rect x="972" y="325" width="146" height="28" rx="14" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="1045" y="344" class="m c" text-anchor="middle" font-weight="700" style="fill:#6d635a">no match</text>
+  <rect x="638" y="374" width="494" height="42" rx="10" fill="#ffffff" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="885" y="401" class="c" text-anchor="middle" font-weight="700" style="fill:#1f5c38">No row found: NOT EXISTS is TRUE</text>
+  <text x="638" y="452" class="t" style="fill:#1f5c38">Result: Socks</text>
+  <rect x="50" y="496" width="1100" height="56" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="530.0" text-anchor="middle" font-size="17" font-weight="700">TRUE AND TRUE AND UNKNOWN is UNKNOWN. WHERE keeps only TRUE.</text>
+</svg>
