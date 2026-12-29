@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="On the left, a JSON array with three product objects. In the middle, OPENJSON with no WITH clause returns three rows with the columns key, value and type: the keys are 0, 1, 2, each value is the JSON text of the object, and the type is 5 for an object. On the right, OPENJSON with a WITH clause returns three rows with the typed columns ID, Name and Price.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">OPENJSON: one element of the array becomes one row</text>
+  <rect x="50" y="86" width="330" height="330" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="114" class="k" style="fill:#6d635a">THE JSON IN @json</text>
+  <text x="68" y="150" class="m" font-size="12.5" font-weight="700">[</text>
+  <text x="80" y="180" class="m" font-size="12.5">{"id":1,"name":"Trail","price":120},</text>
+  <text x="80" y="210" class="m" font-size="12.5">{"id":2,"name":"Road","price":90},</text>
+  <text x="80" y="240" class="m" font-size="12.5">{"id":3,"name":"Socks","price":10}</text>
+  <text x="68" y="270" class="m" font-size="12.5" font-weight="700">]</text>
+  <text x="68" y="392" class="c" font-weight="700" style="fill:#6d635a">An array of 3 objects</text>
+  <rect x="420" y="86" width="350" height="330" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="438" y="114" class="k" style="fill:#0f4c8a">NO WITH CLAUSE</text>
+  <text x="438" y="140" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">FROM OPENJSON(@json)</text>
+  <text x="438" y="170" class="t" style="fill:#0f4c8a">Always key, value, type</text>
+  <rect x="438" y="188" width="314" height="28" rx="7" fill="#1668b8"/>
+  <text x="450" y="207" class="m h">key</text>
+  <text x="498" y="207" class="m h">value</text>
+  <text x="740" y="207" class="m h" text-anchor="end">type</text>
+  <rect x="438" y="222" width="314" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="450" y="242.0" class="m c">0</text>
+  <text x="498" y="242.0" class="m c">{"id":1,"name":"Trail",…}</text>
+  <text x="740" y="242.0" class="m c" text-anchor="end" font-weight="700">5</text>
+  <rect x="438" y="258" width="314" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="450" y="278.0" class="m c">1</text>
+  <text x="498" y="278.0" class="m c">{"id":2,"name":"Road",…}</text>
+  <text x="740" y="278.0" class="m c" text-anchor="end" font-weight="700">5</text>
+  <rect x="438" y="294" width="314" height="30" rx="7" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="450" y="314.0" class="m c">2</text>
+  <text x="498" y="314.0" class="m c">{"id":3,"name":"Socks",…}</text>
+  <text x="740" y="314.0" class="m c" text-anchor="end" font-weight="700">5</text>
+  <text x="438" y="370" class="c" style="fill:#0f4c8a">type: 0 null · 1 string · 2 number</text>
+  <text x="438" y="392" class="c" style="fill:#0f4c8a">3 boolean · 4 array · 5 object</text>
+  <rect x="810" y="86" width="340" height="330" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="828" y="114" class="k" style="fill:#1f5c38">WITH A WITH CLAUSE</text>
+  <text x="828" y="140" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">OPENJSON(@json) WITH ( … )</text>
+  <text x="828" y="170" class="t" style="fill:#1f5c38">Your columns, your types</text>
+  <rect x="828" y="188" width="304" height="28" rx="7" fill="#2b7a4b"/>
+  <text x="840" y="207" class="m h">ID</text>
+  <text x="898" y="207" class="m h">Name</text>
+  <text x="1120" y="207" class="m h" text-anchor="end">Price</text>
+  <rect x="828" y="222" width="304" height="30" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="840" y="242.0" class="m c">1</text>
+  <text x="898" y="242.0" class="m c">Trail</text>
+  <text x="1120" y="242.0" class="m c" text-anchor="end">120.00</text>
+  <rect x="828" y="258" width="304" height="30" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="840" y="278.0" class="m c">2</text>
+  <text x="898" y="278.0" class="m c">Road</text>
+  <text x="1120" y="278.0" class="m c" text-anchor="end">90.00</text>
+  <rect x="828" y="294" width="304" height="30" rx="7" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="840" y="314.0" class="m c">3</text>
+  <text x="898" y="314.0" class="m c">Socks</text>
+  <text x="1120" y="314.0" class="m c" text-anchor="end">10.00</text>
+  <text xml:space="preserve" x="828" y="348" class="m" font-size="12" style="fill:#1f5c38">ID    int           '$.id',</text>
+  <text xml:space="preserve" x="828" y="370" class="m" font-size="12" style="fill:#1f5c38">Name  nvarchar(50)  '$.name',</text>
+  <text xml:space="preserve" x="828" y="392" class="m" font-size="12" style="fill:#1f5c38">Price decimal(10,2) '$.price'</text>
+  <path class="march" d="M380 250H412" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <path class="march" d="M770 250H802" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <rect x="50" y="446" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="482.0" text-anchor="middle" font-size="17" font-weight="700">OPENJSON is a table-valued function: it goes in FROM. For a JSON column, use CROSS APPLY.</text>
+</svg>

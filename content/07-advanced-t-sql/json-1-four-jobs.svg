@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="A map of the JSON functions in four jobs. Job 1, read one value from JSON: JSON_VALUE for a scalar and JSON_QUERY for an object or an array. Job 2, make rows from JSON: OPENJSON. Job 3, build JSON from values and rows: JSON_OBJECT, JSON_ARRAY, JSON_ARRAYAGG and FOR JSON PATH. Job 4, check: ISJSON, JSON_PATH_EXISTS and JSON_CONTAINS.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="540" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">JSON in T-SQL: four jobs</text>
+  <rect x="50" y="86" width="260" height="350" rx="16" fill="#e6f1fb" stroke="#1668b8" stroke-width="2"/>
+  <text x="68" y="114" class="k" style="fill:#0f4c8a">1  READ ONE VALUE</text>
+  <text x="68" y="142" class="t" style="fill:#0f4c8a">JSON → a value</text>
+  <rect x="66" y="162" width="228" height="54" rx="10" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="78" y="184" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">JSON_VALUE</text>
+  <text x="78" y="204" class="c">a scalar: text, number</text>
+  <rect x="66" y="226" width="228" height="54" rx="10" fill="#ffffff" stroke="#bcd6ef"/>
+  <text x="78" y="248" class="m" font-size="14" font-weight="700" style="fill:#0f4c8a">JSON_QUERY</text>
+  <text x="78" y="268" class="c">an object or an array</text>
+  <rect x="330" y="86" width="260" height="350" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="348" y="114" class="k" style="fill:#1f5c38">2  MAKE ROWS</text>
+  <text x="348" y="142" class="t" style="fill:#1f5c38">JSON → a table</text>
+  <rect x="346" y="162" width="228" height="54" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="358" y="184" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">OPENJSON</text>
+  <text x="358" y="204" class="c">columns key, value, type</text>
+  <rect x="346" y="226" width="228" height="54" rx="10" fill="#ffffff" stroke="#bfe0cb"/>
+  <text x="358" y="248" class="m" font-size="14" font-weight="700" style="fill:#1f5c38">OPENJSON … WITH</text>
+  <text x="358" y="268" class="c">your columns and types</text>
+  <rect x="610" y="86" width="260" height="350" rx="16" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="628" y="114" class="k" style="fill:#7a5000">3  BUILD JSON</text>
+  <text x="628" y="142" class="t" style="fill:#7a5000">Values, rows → JSON</text>
+  <rect x="626" y="162" width="228" height="54" rx="10" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="638" y="184" class="m" font-size="14" font-weight="700" style="fill:#7a5000">JSON_OBJECT</text>
+  <text x="638" y="204" class="c">{ } from key: value pairs</text>
+  <rect x="626" y="226" width="228" height="54" rx="10" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="638" y="248" class="m" font-size="14" font-weight="700" style="fill:#7a5000">JSON_ARRAY</text>
+  <text x="638" y="268" class="c">[ ] from values</text>
+  <rect x="626" y="290" width="228" height="54" rx="10" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="638" y="312" class="m" font-size="14" font-weight="700" style="fill:#7a5000">JSON_ARRAYAGG</text>
+  <text x="638" y="332" class="c">[ ] from many rows</text>
+  <rect x="626" y="354" width="228" height="54" rx="10" fill="#ffffff" stroke="#ecd9a4"/>
+  <text x="638" y="376" class="m" font-size="14" font-weight="700" style="fill:#7a5000">FOR JSON PATH</text>
+  <text x="638" y="396" class="c">a full result set</text>
+  <rect x="890" y="86" width="260" height="350" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="908" y="114" class="k" style="fill:#8f1c2a">4  CHECK</text>
+  <text x="908" y="142" class="t" style="fill:#8f1c2a">A question → 1 or 0</text>
+  <rect x="906" y="162" width="228" height="54" rx="10" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="918" y="184" class="m" font-size="14" font-weight="700" style="fill:#8f1c2a">ISJSON</text>
+  <text x="918" y="204" class="c">is the text valid JSON?</text>
+  <rect x="906" y="226" width="228" height="54" rx="10" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="918" y="248" class="m" font-size="14" font-weight="700" style="fill:#8f1c2a">JSON_PATH_EXISTS</text>
+  <text x="918" y="268" class="c">is the path there?</text>
+  <rect x="906" y="290" width="228" height="54" rx="10" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="918" y="312" class="m" font-size="14" font-weight="700" style="fill:#8f1c2a">JSON_CONTAINS</text>
+  <text x="918" y="332" class="c">is the value in it?</text>
+  <rect x="50" y="456" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="492.0" text-anchor="middle" font-size="17" font-weight="700">In a question, find the job first. Then the function.</text>
+</svg>

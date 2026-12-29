@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="On the left, a JSON document of an order with a customer object, an items array and a total. On the right, seven calls. JSON_VALUE returns the scalars: the customer name, the total and the product of the first item. JSON_QUERY returns the customer object and the items array. JSON_VALUE on an object and JSON_QUERY on a scalar return NULL.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A scalar: JSON_VALUE. An object or an array: JSON_QUERY.</text>
+  <rect x="50" y="86" width="430" height="370" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="68" y="114" class="k" style="fill:#6d635a">THE DOCUMENT IN @j</text>
+  <text x="68" y="150" class="m" font-size="14"><tspan>{</tspan></text>
+  <text x="88" y="180" class="m" font-size="14"><tspan>"customer": </tspan><tspan font-weight="700" style="fill:#1f5c38">{</tspan></text>
+  <text x="108" y="206" class="m" font-size="14"><tspan>"id": </tspan><tspan font-weight="700" style="fill:#0f4c8a">42</tspan><tspan>,</tspan></text>
+  <text x="108" y="232" class="m" font-size="14"><tspan>"name": </tspan><tspan font-weight="700" style="fill:#0f4c8a">"Asha"</tspan></text>
+  <text x="88" y="258" class="m" font-size="14"><tspan font-weight="700" style="fill:#1f5c38">}</tspan><tspan>,</tspan></text>
+  <text x="88" y="288" class="m" font-size="14"><tspan>"items": </tspan><tspan font-weight="700" style="fill:#1f5c38">[</tspan></text>
+  <text x="108" y="314" class="m" font-size="14"><tspan>{ "product": </tspan><tspan font-weight="700" style="fill:#0f4c8a">"Trail shoes"</tspan><tspan>, "qty": </tspan><tspan font-weight="700" style="fill:#0f4c8a">1</tspan><tspan> },</tspan></text>
+  <text x="108" y="340" class="m" font-size="14"><tspan>{ "product": </tspan><tspan font-weight="700" style="fill:#0f4c8a">"Socks"</tspan><tspan>, "qty": </tspan><tspan font-weight="700" style="fill:#0f4c8a">3</tspan><tspan> }</tspan></text>
+  <text x="88" y="366" class="m" font-size="14"><tspan font-weight="700" style="fill:#1f5c38">]</tspan><tspan>,</tspan></text>
+  <text x="88" y="396" class="m" font-size="14"><tspan>"total": </tspan><tspan font-weight="700" style="fill:#0f4c8a">150</tspan></text>
+  <text x="68" y="426" class="m" font-size="14"><tspan>}</tspan></text>
+  <rect x="300" y="100" width="14" height="14" rx="3" fill="#0f4c8a"/>
+  <text x="320" y="112" class="c" font-weight="700" style="fill:#0f4c8a">scalar</text>
+  <rect x="376" y="100" width="14" height="14" rx="3" fill="#1f5c38"/>
+  <text x="396" y="112" class="c" font-weight="700" style="fill:#1f5c38">object, array</text>
+  <rect x="520" y="86" width="630" height="370" rx="16" fill="#f6f2ec" stroke="#b9ada0" stroke-width="1.5"/>
+  <text x="538" y="114" class="k" style="fill:#6d635a">THE CALL</text>
+  <text x="1132" y="114" class="k" text-anchor="end" style="fill:#6d635a">RETURNS</text>
+  <rect x="538" y="128" width="594" height="37" rx="9" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="552" y="152" class="m c" font-weight="700" style="fill:#0f4c8a">JSON_VALUE(@j, '$.customer.name')</text>
+  <text x="1118" y="152" class="m c" text-anchor="end" font-weight="700" style="fill:#0f4c8a">Asha</text>
+  <rect x="538" y="173" width="594" height="37" rx="9" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="552" y="197" class="m c" font-weight="700" style="fill:#0f4c8a">JSON_VALUE(@j, '$.total')</text>
+  <text x="1118" y="197" class="m c" text-anchor="end" font-weight="700" style="fill:#0f4c8a">150</text>
+  <rect x="538" y="218" width="594" height="37" rx="9" fill="#e6f1fb" stroke="#1668b8" stroke-width="1.500"/>
+  <text x="552" y="242" class="m c" font-weight="700" style="fill:#0f4c8a">JSON_VALUE(@j, '$.items[0].product')</text>
+  <text x="1118" y="242" class="m c" text-anchor="end" font-weight="700" style="fill:#0f4c8a">Trail shoes</text>
+  <rect x="538" y="263" width="594" height="37" rx="9" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="552" y="287" class="m c" font-weight="700" style="fill:#1f5c38">JSON_QUERY(@j, '$.customer')</text>
+  <text x="1118" y="287" class="m c" text-anchor="end" font-weight="700" style="fill:#1f5c38">{"id":42,"name":"Asha"}</text>
+  <rect x="538" y="308" width="594" height="37" rx="9" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="1.500"/>
+  <text x="552" y="332" class="m c" font-weight="700" style="fill:#1f5c38">JSON_QUERY(@j, '$.items')</text>
+  <text x="1118" y="332" class="m c" text-anchor="end" font-weight="700" style="fill:#1f5c38">[ {…}, {…} ]</text>
+  <rect x="538" y="353" width="594" height="37" rx="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="552" y="377" class="m c" font-weight="700" style="fill:#8f1c2a">JSON_VALUE(@j, '$.customer')</text>
+  <text x="1118" y="377" class="m c" text-anchor="end" font-weight="700" style="fill:#8f1c2a">NULL</text>
+  <rect x="538" y="398" width="594" height="37" rx="9" fill="#fdeaec" stroke="#c0283a" stroke-width="1.500"/>
+  <text x="552" y="422" class="m c" font-weight="700" style="fill:#8f1c2a">JSON_QUERY(@j, '$.total')</text>
+  <text x="1118" y="422" class="m c" text-anchor="end" font-weight="700" style="fill:#8f1c2a">NULL</text>
+  <rect x="50" y="476" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="512.0" text-anchor="middle" font-size="17" font-weight="700">The wrong function for the type returns NULL, with no error (lax mode). Index [0] is the first element.</text>
+</svg>

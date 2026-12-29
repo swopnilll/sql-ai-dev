@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="Two ways to filter on a JSON property. On the left, JSON_VALUE in the WHERE clause: the engine reads all 100,000 rows and parses the JSON of each one, a scan. On the right, a computed column Brand with an index: the engine goes through the sorted index to the Contoso rows, a seek, and parses nothing.">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; fill: #231c16; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .k { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; }
+    .t { font-size: 18px; font-weight: 700; }
+    .c { font-size: 12.5px; }
+    .h { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .march { stroke-dasharray: 8 7; animation: march 1s linear infinite; }
+    .pulse { animation: pulse 1.800s ease-in-out infinite; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .march, .pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#231c16"/></marker>
+  </defs>
+  <rect width="1200" height="580" fill="#ffffff"/>
+  <text x="50" y="50" font-size="23" font-weight="700">A filter on a JSON property: parse all rows, or seek</text>
+  <rect x="50" y="86" width="530" height="380" rx="16" fill="#fdeaec" stroke="#c0283a" stroke-width="2"/>
+  <text x="68" y="114" class="k" style="fill:#8f1c2a">JSON_VALUE IN WHERE, NO INDEX</text>
+  <text x="68" y="140" class="m" font-size="13.5" font-weight="700" style="fill:#8f1c2a">WHERE JSON_VALUE(Attributes, '$.brand')</text>
+  <text xml:space="preserve" x="68" y="158" class="m" font-size="13.5" font-weight="700" style="fill:#8f1c2a">      = 'Contoso'</text>
+  <rect x="68" y="178" width="330" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="80" y="199" class="m c">{ "brand": "Adatum", … }</text>
+  <rect class="pulse" x="410" y="181" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.0s"/>
+  <text x="450" y="199" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">parse</text>
+  <rect x="68" y="218" width="330" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="80" y="239" class="m c">{ "brand": "Contoso", … }</text>
+  <rect class="pulse" x="410" y="221" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.3s"/>
+  <text x="450" y="239" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">parse</text>
+  <rect x="68" y="258" width="330" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="80" y="279" class="m c">{ "brand": "Fabrikam", … }</text>
+  <rect class="pulse" x="410" y="261" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.6s"/>
+  <text x="450" y="279" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">parse</text>
+  <rect x="68" y="298" width="330" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="80" y="319" class="m c">{ "brand": "Contoso", … }</text>
+  <rect class="pulse" x="410" y="301" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:0.9s"/>
+  <text x="450" y="319" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">parse</text>
+  <rect x="68" y="338" width="330" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="80" y="359" class="m c">{ "brand": "Adatum", … }</text>
+  <rect class="pulse" x="410" y="341" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:1.2s"/>
+  <text x="450" y="359" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">parse</text>
+  <rect x="68" y="378" width="330" height="32" rx="8" fill="#ffffff" stroke="#f2c4ca"/>
+  <text x="80" y="399" class="m c">{ "brand": "Fabrikam", … }</text>
+  <rect class="pulse" x="410" y="381" width="80" height="26" rx="13" fill="#c0283a" style="animation-delay:1.5s"/>
+  <text x="450" y="399" class="c" text-anchor="middle" font-weight="700" style="fill:#ffffff">parse</text>
+  <text x="68" y="446" class="c" font-weight="700" style="fill:#8f1c2a">Scan: reads and parses all 100,000 rows</text>
+  <rect x="620" y="86" width="530" height="380" rx="16" fill="#e5f4ea" stroke="#2b7a4b" stroke-width="2"/>
+  <text x="638" y="114" class="k" style="fill:#1f5c38">A COMPUTED COLUMN + AN INDEX</text>
+  <text x="638" y="140" class="m" font-size="13" font-weight="700" style="fill:#1f5c38">ADD Brand AS JSON_VALUE(Attributes,'$.brand')</text>
+  <text x="638" y="158" class="m" font-size="13" font-weight="700" style="fill:#1f5c38">CREATE INDEX IX_Brand ON dbo.Products(Brand)</text>
+  <text x="638" y="196" class="k" style="fill:#1f5c38">THE INDEX, SORTED</text>
+  <rect x="638" y="206" width="170" height="30" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="650" y="226" class="m c">Adatum</text>
+  <rect x="638" y="244" width="170" height="30" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="650" y="264" class="m c">Adatum</text>
+  <rect x="638" y="282" width="170" height="30" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="650" y="302" class="m c" font-weight="700">Contoso</text>
+  <rect x="638" y="320" width="170" height="30" rx="8" fill="#fff4d6" stroke="#b97500" stroke-width="2"/>
+  <text x="650" y="340" class="m c" font-weight="700">Contoso</text>
+  <rect x="638" y="358" width="170" height="30" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="650" y="378" class="m c">Fabrikam</text>
+  <rect x="638" y="396" width="170" height="30" rx="8" fill="#ffffff" stroke="#bfe0cb" stroke-width="1"/>
+  <text x="650" y="416" class="m c">Fabrikam</text>
+  <text x="900" y="196" class="k" style="fill:#1f5c38">THE ROWS</text>
+  <rect x="900" y="282" width="232" height="30" rx="8" fill="#ffffff" stroke="#b97500" stroke-width="2"/>
+  <text x="912" y="302" class="m" font-size="12">{ "brand": "Contoso", … }</text>
+  <rect x="900" y="320" width="232" height="30" rx="8" fill="#ffffff" stroke="#b97500" stroke-width="2"/>
+  <text x="912" y="340" class="m" font-size="12">{ "brand": "Contoso", … }</text>
+  <path class="march" d="M808 297H892" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <path class="march" d="M808 335H892" stroke="#231c16" stroke-width="2" fill="none" marker-end="url(#ink)"/>
+  <text x="638" y="446" class="c" font-weight="700" style="fill:#1f5c38">Seek: goes to the 2 rows. No parsing in the query.</text>
+  <rect x="50" y="486" width="1100" height="60" rx="16" fill="#ffffff" stroke="#d5cec2" stroke-width="1.500"/>
+  <text x="600.0" y="522.0" text-anchor="middle" font-size="17" font-weight="700">Filter, join or sort on a JSON property often? A computed column, then an index.</text>
+</svg>
