@@ -232,6 +232,8 @@ model, return the text. The app only runs
 > - Embeddings for a table → `AI_GENERATE_EMBEDDINGS`. Chat →
 >   the stored procedure.
 
+Next: [Retrieval decides the answer](/learn/rag/retrieval-decides-the-answer).
+
 ## Key takeaways
 
 - One procedure calls the model. One function reads the answer.

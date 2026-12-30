@@ -1002,7 +1002,507 @@ def change_trigger_loop():
     d.write('content/12-azure-integration/chg-8-trigger-loop.svg')
 
 
+# ------------------------------------------- search for RAG (15-rag, lessons 04 to 13)
+
+OR, BL, GR, PU, RED, AMB = '#e8590c', '#0f6cbd', '#4f8a10', '#8c4fff', '#c62828', '#b36b00'
+
+
+class Anim:
+    """CSS keyframes for an SVG in an <img>: on(at) gives a class that appears at at% of the cycle."""
+
+    def __init__(self, seconds):
+        self.T, self.css = seconds, []
+
+    def on(self, at, off=None):
+        k = f'k{len(self.css)}'
+        if off is None:
+            kf = f'0%,{at:.1f}%{{opacity:0}}{at + .6:.1f}%,100%{{opacity:1}}'
+        else:
+            kf = f'0%,{at:.1f}%{{opacity:0}}{at + .6:.1f}%,{off:.1f}%{{opacity:1}}{off + .6:.1f}%,100%{{opacity:0}}'
+        self.css.append(f'.{k}{{animation:{k} {self.T}s infinite}}@keyframes {k}{{{kf}}}')
+        return k
+
+
+def tx(x, y, s, size=14, bold=False, fill=INK, anchor='start', mono=False):
+    a = f' text-anchor="{anchor}"' if anchor != 'start' else ''
+    c = ' class="m"' if mono else ''
+    w = ' font-weight="700"' if bold else ''
+    return f'<text x="{x}" y="{y}"{c} font-size="{size}"{w}{a} fill="{fill}">{escape(s)}</text>'
+
+
+def bx(x, y, w, h, fill='#ffffff', stroke='#7d8998', sw=1.4, rx=6):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+
+
+def arrow(pts, colour=EDGE, sw=1.8, dashed=False):
+    d = 'M' + ' L'.join(f'{x} {y}' for x, y in pts)
+    dash = ' stroke-dasharray="6 4"' if dashed else ''
+    return f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{sw}"{dash} marker-end="url(#arr)"/>'
+
+
+def num(x, y, n):
+    return (f'<circle cx="{x}" cy="{y}" r="12" fill="{INK}"/>'
+            f'<text x="{x}" y="{y + 4.5}" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">{n}</text>')
+
+
+def g(cls, *parts):
+    return f'<g class="{cls}">' + ''.join(parts) + '</g>'
+
+
+def page(path, w, h, title, aria, body, anim=None):
+    css = ''.join(anim.css) if anim else ''
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(aria, {chr(34): "&quot;"})}">'
+        '<style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}'
+        '.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}'
+        f'{css}@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}</style>'
+        f'<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .5L10 5L0 9.5z" fill="{EDGE}"/></marker></defs>'
+        f'<rect width="{w}" height="{h}" fill="#ffffff"/>'
+        f'<text x="40" y="44" font-size="22" font-weight="700" fill="{INK}">{escape(title)}</text>'
+        f'{"".join(body)}</svg>\n')
+    (ROOT / path).write_text(svg)
+    print('wrote', path, f'{len(svg) // 1024} KB')
+
+
+def rag_retrieval_decides():
+    an, b = Anim(12), []
+    lanes = [
+        (84, 'Good retrieval', GR, '#eef7e9', ['Indoor training sneaker', 'Gym shoes, black, size 42', 'Running shoe X-200'],
+         '✓', 'A correct answer', ['It names real products', 'that fit the question.'], 4),
+        (290, 'Broken retrieval', RED, '#fdecea', ['Cleaner for gym shoes', 'Gym bag, large', 'Coffee machine'],
+         '✗', 'A wrong answer', ['Written well, but from', 'the wrong rows.'], 48),
+    ]
+    for y, name, col, fill, chunks, mark, ans, lines, t0 in lanes:
+        sy = y + 48
+        b += [bx(40, y, 1120, 190, fill=fill, stroke=col, sw=1.8), tx(60, y + 28, name, 16, True, col),
+              bx(60, sy, 180, 110), tx(150, sy + 26, 'THE QUESTION', 12, True, MUTED, 'middle'),
+              tx(150, sy + 56, '"shoes for indoor', 14, True, anchor='middle'), tx(150, sy + 76, 'training"', 14, True, anchor='middle'),
+              arrow([(240, sy + 55), (278, sy + 55)]),
+              bx(280, sy, 180, 110, fill='#f1f7fd', stroke=BL), tx(370, sy + 26, 'RETRIEVE', 12, True, BL, 'middle'),
+              tx(370, sy + 56, 'search + rank', 14, True, anchor='middle'), tx(370, sy + 76, 'in the SQL database', 12.5, fill=MUTED, anchor='middle'),
+              arrow([(460, sy + 55), (498, sy + 55)]),
+              bx(500, sy, 270, 110), tx(635, sy + 24, 'TOP K CHUNKS (K = 3)', 12, True, MUTED, 'middle')]
+        for i, c in enumerate(chunks):
+            b.append(g(an.on(t0 + 8 + i * 5), tx(520, sy + 50 + i * 22, f'{mark} {c}', 13.5, True, col)))
+        b += [arrow([(770, sy + 55), (808, sy + 55)]),
+              bx(810, sy, 150, 110, fill='#f7f3ff', stroke=PU), tx(885, sy + 26, 'GENERATE', 12, True, PU, 'middle'),
+              tx(885, sy + 56, 'chat model', 14, True, anchor='middle'), tx(885, sy + 76, 'the SAME model', 12.5, fill=MUTED, anchor='middle'),
+              arrow([(960, sy + 55), (978, sy + 55)]), bx(980, sy, 165, 110, stroke=col, sw=2.2),
+              g(an.on(t0 + 28), tx(1062, sy + 32, ans, 14.5, True, col, 'middle'),
+                *[tx(1062, sy + 58 + i * 18, l, 12, anchor='middle') for i, l in enumerate(lines)])]
+    b += [bx(40, 498, 1120, 56, fill='#fafafa'),
+          tx(600, 522, 'The chat model can only use the chunks that it gets.', 15, True, anchor='middle'),
+          tx(600, 543, 'The same question and the same model. Only the search and the ranking are different.', 13, fill=MUTED, anchor='middle')]
+    page('content/15-rag/rag-6-retrieval-decides.svg', 1200, 574, 'The retrieve step decides the answer', (
+        'An animation with two lanes. In the two lanes the question is the same, shoes for indoor training, and the chat model is the same. '
+        'In the lane Good retrieval, the search and the ranking return the top 3 chunks Indoor training sneaker, Gym shoes black size 42 and Running shoe X-200, '
+        'and the model writes a correct answer that names real products that fit the question. '
+        'In the lane Broken retrieval, the search returns Cleaner for gym shoes, Gym bag large and Coffee machine, '
+        'and the same model writes a wrong answer: written well, but from the wrong rows. '
+        'The chat model can only use the chunks that it gets. Only the search and the ranking are different.'), b, an)
+
+
+def rag_angle():
+    import math
+    an, b = Anim(14), []
+    ox, oy, L, qd = 150, 520, 340, 12
+    end = lambda deg, l=L: (round(ox + l * math.cos(math.radians(deg)), 1), round(oy - l * math.sin(math.radians(deg)), 1))
+    items = [('Indoor training sneaker', 24, GR), ('Gym bag', 47, AMB), ('Coffee machine', 82, RED)]
+    b += [bx(40, 66, 640, 510, fill='#fafafa'), tx(60, 94, 'The space: each text is an arrow (a vector)', 15, True),
+          f'<path d="M{ox} 120 L{ox} {oy} L{ox + 480} {oy}" fill="none" stroke="#9aa5b1" stroke-width="1.4"/>',
+          tx(ox + 480, oy + 20, 'dimension 1', 12, fill=MUTED, anchor='end'), tx(ox - 8, 132, 'dimension 2', 12, fill=MUTED, anchor='end'),
+          tx(60, 562, 'A picture has 2 dimensions. An embedding has 1,536. The idea is the same.', 12.5, fill=MUTED)]
+    qx, qy = end(qd)
+    b += [f'<line x1="{ox}" y1="{oy}" x2="{qx}" y2="{qy}" stroke="{OR}" stroke-width="4"/><circle cx="{qx}" cy="{qy}" r="7" fill="{OR}"/>',
+          tx(qx + 14, qy + 2, '"gym shoes"', 14, True, OR), tx(qx + 14, qy + 20, 'the question', 12, fill=MUTED)]
+    b += [bx(700, 66, 460, 510, fill='#f1f7fd', stroke=BL, sw=1.6), tx(720, 94, 'Small angle = similar meaning', 15, True, BL)]
+    for i, (name, deg, col) in enumerate(items):
+        x, y = end(deg)
+        r = 110 + i * 50
+        (sx, sy), (ex, ey) = end(qd, r), end(deg, r)
+        mx, my = end(qd + (deg - qd) * (.78 if i == 2 else .5), r + 16)
+        cos = math.cos(math.radians(deg - qd))
+        k = an.on(8 + i * 24)
+        b += [f'<line x1="{ox}" y1="{oy}" x2="{x}" y2="{y}" stroke="{BL}" stroke-width="3"/><circle cx="{x}" cy="{y}" r="6" fill="{BL}"/>',
+              tx(x + 12, y + 5, name, 13.5, True)]
+        ry = 132 + i * 100
+        b.append(g(k, f'<path d="M{sx} {sy} A{r} {r} 0 0 0 {ex} {ey}" fill="none" stroke="{col}" stroke-width="3"/>',
+                   tx(mx, my + 4, f'{deg - qd}°', 13, True, col, 'middle'),
+                   tx(720, ry, name, 14, True), tx(1140, ry, f'angle {deg - qd}°', 13, True, col, 'end'),
+                   f'<rect x="720" y="{ry + 12}" width="{cos * 280:.0f}" height="14" rx="3" fill="{GR}"/>',
+                   tx(1140, ry + 24, f'similarity {cos:.2f}', 12.5, anchor='end'),
+                   f'<rect x="720" y="{ry + 36}" width="{max((1 - cos) * 280, 3):.0f}" height="14" rx="3" fill="{OR}"/>',
+                   tx(1140, ry + 48, f'distance {1 - cos:.2f}', 12.5, anchor='end')))
+    b += [f'<line x1="720" y1="436" x2="1140" y2="436" stroke="#b9c2cc" stroke-width="1"/>',
+          tx(720, 462, 'Distance and similarity go in opposite directions.', 13.5, True),
+          tx(720, 492, 'To find similar vectors you need two things:', 13.5, True),
+          tx(720, 516, '1. A space with many dimensions for the vectors.', 13),
+          tx(720, 538, '2. A formula for the angle: cosine or dot product.', 13),
+          tx(720, 562, 'cosine distance = 1 − cosine similarity', 12.5, fill=MUTED, mono=True)]
+    page('content/15-rag/rag-7-angle.svg', 1200, 600, 'Similar vectors: a small angle', (
+        'An animation. On the left, a space with the question gym shoes as an orange arrow and three products as blue arrows. '
+        'The angle between the question and each product is drawn in turn: Indoor training sneaker 12 degrees, Gym bag 35 degrees, Coffee machine 70 degrees. '
+        'On the right, for each product a green bar for the similarity and an orange bar for the distance: '
+        '12 degrees gives similarity 0.98 and distance 0.02, 35 degrees gives similarity 0.82 and distance 0.18, 70 degrees gives similarity 0.34 and distance 0.66. '
+        'A small angle means a similar meaning. Distance and similarity go in opposite directions. '
+        'To find similar vectors you need a space with many dimensions and a formula for the angle, cosine or dot product. Cosine distance is 1 minus cosine similarity.'), b, an)
+
+
+def rag_meaning_map():
+    an, b = Anim(14), []
+    q = (285, 225)
+    pts = [(215, 200, 'Gym shoes, black', 'end', True), (345, 168, 'Indoor training sneaker', 'start', True), (322, 286, 'Running shoe X-200', 'start', True),
+           (130, 350, 'Gym bag', 'start', False), (200, 420, 'Yoga mat', 'start', False),
+           (455, 350, 'Cleaner for gym shoes', 'start', False), (500, 425, 'Shoe polish', 'start', False),
+           (470, 115, 'Coffee machine', 'start', False), (140, 130, 'Kettle', 'start', False)]
+    b += [bx(40, 66, 600, 470, fill='#fafafa'), tx(60, 94, 'A map of meaning (the vector space)', 15, True)]
+    for i, (x, y, name, anc, near) in enumerate(pts):
+        b += [f'<circle cx="{x}" cy="{y}" r="6" fill="{BL}"/>', tx(x + (-1 if anc == 'end' else 1) * (18 if near else 11), y + 4, name, 12.5, anchor=anc)]
+        if near:
+            b.append(g(an.on(24 + i * 6), f'<line x1="{q[0]}" y1="{q[1]}" x2="{x}" y2="{y}" stroke="{OR}" stroke-width="1.6"/>',
+                       f'<circle cx="{x}" cy="{y}" r="12" fill="none" stroke="{GR}" stroke-width="3"/>'))
+    b += [g(an.on(4), f'<circle cx="{q[0]}" cy="{q[1]}" r="9" fill="{OR}" stroke="#fff" stroke-width="2"/>'),
+          g(an.on(14), f'<circle cx="{q[0]}" cy="{q[1]}" r="96" fill="none" stroke="{OR}" stroke-width="1.6" stroke-dasharray="6 5"/>'),
+          tx(60, 518, 'Orange dot: the question "shoes for the gym". The nearest dots have the nearest meaning.', 12.5, fill=MUTED)]
+    cards = [
+        (66, 'Vector search = semantic search', 'compares the MEANING', PU, '#f7f3ff', 46,
+         [('Gym shoes, black', ''), ('Indoor training sneaker', '0 shared words, the same meaning'), ('Running shoe X-200', '')]),
+        (311, 'Keyword search', 'compares the WORDS', BL, '#f1f7fd', 68,
+         [('Gym shoes, black', ''), ('Cleaner for gym shoes', 'shared words, ANOTHER meaning'), ('Gym bag', '1 shared word')]),
+    ]
+    for y, title, sub, col, fill, t0, rows in cards:
+        b += [bx(660, y, 500, 225, fill=fill, stroke=col, sw=1.8), tx(680, y + 30, title, 16, True, col),
+              tx(1140, y + 30, sub, 12.5, True, MUTED, 'end')]
+        for i, (name, note) in enumerate(rows):
+            ry = y + 50 + i * 54
+            b.append(g(an.on(t0 + i * 5), bx(676, ry, 468, 44, stroke=col, rx=5), tx(692, ry + 27, f'{i + 1}', 13, True, col),
+                       tx(712, ry + 27, name, 13.5, True), tx(1132, ry + 27, note, 11.5, True, col, 'end')))
+    page('content/15-rag/rag-8-meaning-map.svg', 1200, 560, 'Vector search finds the meaning, not the words', (
+        'An animation. On the left, a map of meaning with nine products as dots. The shoes are together: Gym shoes black, Indoor training sneaker, Running shoe X-200. '
+        'Gym bag and Yoga mat are together. Cleaner for gym shoes and Shoe polish are together. Coffee machine and Kettle are far away. '
+        'The question, shoes for the gym, lands as an orange dot between the shoes, and the three nearest dots are marked. '
+        'On the right, two result lists. Vector search, which is the same as semantic search, compares the meaning: Gym shoes black, Indoor training sneaker, which has 0 shared words and the same meaning, and Running shoe X-200. '
+        'Keyword search compares the words: Gym shoes black, Cleaner for gym shoes, which has shared words and another meaning, and Gym bag, which has 1 shared word.'), b, an)
+
+
+def rag_tradeoff():
+    an, b = Anim(14), []
+    picked = [3, 12, 14, 21, 25, 28, 36]
+    cards = [
+        (40, 'Exact search', 'ENN / KNN', INK, '#fafafa', list(range(40)), 1.4, 'none', 'the question × EACH row, one after the other',
+         480, 'HIGH. It grows with the table.', 480, '100 %. Guaranteed.'),
+        (610, 'Approximate search', 'ANN', BL, '#f1f7fd', picked, 7, 'a vector index (you build it first)', 'the question × the index, not each row',
+         90, 'LOW. A small part of the rows.', 462, 'Very near. Not guaranteed.'),
+    ]
+    for x, title, sub, col, fill, cells, gap, index, how, work, workt, exact, exactt in cards:
+        b += [bx(x, 66, 550, 382, fill=fill, stroke=col, sw=1.8), tx(x + 22, 96, title, 17, True, col), tx(x + 528, 96, sub, 13, True, MUTED, 'end')]
+        for i in range(40):
+            cx, cy = x + 24 + (i % 10) * 28, 112 + (i // 10) * 28
+            b.append(f'<rect x="{cx}" y="{cy}" width="22" height="22" rx="3" fill="#dfe4ea"/>')
+            if i in cells:
+                b.append(f'<rect class="{an.on(4 + cells.index(i) * gap)}" x="{cx}" y="{cy}" width="22" height="22" rx="3" fill="{OR}"/>')
+        b += [tx(x + 430, 150, 'measures', 13, fill=MUTED, anchor='middle'), tx(x + 430, 184, f'{len(cells)} of 40', 26, True, OR, 'middle'),
+              tx(x + 430, 206, 'rows', 13, fill=MUTED, anchor='middle'),
+              tx(x + 24, 254, 'Index:', 13.5, True), tx(x + 76, 254, index, 13.5),
+              tx(x + 24, 278, 'How:', 13.5, True), tx(x + 76, 278, how, 13.5),
+              tx(x + 24, 314, 'Work for each question:', 13, True), tx(x + 190, 314, workt, 13),
+              f'<rect x="{x + 24}" y="322" width="500" height="14" rx="3" fill="#dfe4ea"/><rect x="{x + 24}" y="322" width="{work}" height="14" rx="3" fill="{OR}"/>',
+              tx(x + 24, 370, 'Exactness:', 13, True), tx(x + 104, 370, exactt, 13),
+              f'<rect x="{x + 24}" y="378" width="500" height="14" rx="3" fill="#dfe4ea"/><rect x="{x + 24}" y="378" width="{exact + 20}" height="14" rx="3" fill="{GR}"/>',
+              tx(x + 24, 426, 'Use for: ' + ('a SMALL set of rows' if x == 40 else 'a LARGE table that needs a fast answer'), 13.5, True, col)]
+    b += [bx(40, 464, 1120, 82, fill='#ffffff'),
+          tx(60, 490, 'small set → EXACT', 13.5, True, INK), tx(1140, 490, 'large table → APPROXIMATE', 13.5, True, BL, 'end'),
+          f'<line x1="60" y1="502" x2="1140" y2="502" stroke="{EDGE}" stroke-width="2"/>',
+          f'<line x1="330" y1="494" x2="330" y2="510" stroke="{OR}" stroke-width="3"/><line x1="770" y1="494" x2="770" y2="510" stroke="{OR}" stroke-width="3"/>',
+          tx(330, 530, '100 vectors: below this, a vector index is not possible', 12, anchor='middle'),
+          tx(770, 530, 'approx. 50,000 vectors: Microsoft says exact search is OK up to here', 12, anchor='middle')]
+    page('content/15-rag/rag-9-tradeoff.svg', 1200, 562, 'Exact or approximate: work against exactness', (
+        'An animation with two cards. Exact search, ENN or KNN: a grid of 40 rows, and each row lights up, one after the other, so it measures 40 of 40 rows. '
+        'It has no index. It compares the question with each row. The work for each question is high and grows with the table. The exactness is 100 percent, guaranteed. Use it for a small set of rows. '
+        'Approximate search, ANN: only 7 of the 40 rows light up. It needs a vector index that you build first. It compares the question with the index, not with each row. '
+        'The work for each question is low. The result is very near, but not guaranteed. Use it for a large table that needs a fast answer. '
+        'A scale at the bottom: below 100 vectors a vector index is not possible, and Microsoft says that exact search is OK up to approximately 50,000 vectors.'), b, an)
+
+
+def rag_exact_rows():
+    an, b = Anim(18), []
+    rows = [(1, 'Gym shoes, black, size 42', 0.19), (2, 'Coffee machine', 0.88), (3, 'Indoor training sneaker', 0.12),
+            (4, 'Yoga mat', 0.57), (5, 'Running shoe X-200', 0.31), (6, 'Cleaner for gym shoes', 0.49)]
+    rank = {r[0]: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: r[2])[:3])}
+    b += [bx(40, 76, 230, 80), tx(155, 102, 'THE QUESTION', 12, True, MUTED, 'middle'), tx(155, 132, '"shoes for indoor training"', 13.5, True, anchor='middle'),
+          arrow([(270, 116), (308, 116)]),
+          bx(310, 76, 220, 80, fill='#f7f3ff', stroke=PU), tx(420, 102, 'EMBEDDING MODEL', 12, True, PU, 'middle'), tx(420, 132, 'text → 1,536 numbers', 13.5, True, anchor='middle'),
+          arrow([(530, 116), (568, 116)]),
+          bx(570, 76, 300, 80, fill='#fff4ec', stroke=OR), tx(720, 102, '@query  vector(1536)', 13, True, OR, 'middle', True), tx(720, 132, '[0.012, -0.034, 0.051, …]', 13, anchor='middle', mono=True),
+          arrow([(720, 156), (720, 188)], colour=OR), tx(708, 178, 'compare with EACH row', 12.5, True, OR, 'end'),
+          bx(40, 190, 830, 262), f'<rect x="40" y="190" width="830" height="32" rx="6" fill="#eef1f4"/>',
+          tx(58, 211, 'ProductId', 12.5, True, mono=True), tx(170, 211, 'Name', 12.5, True, mono=True),
+          tx(430, 211, 'DescriptionVector', 12.5, True, mono=True), tx(700, 211, 'distance', 12.5, True, OR, mono=True)]
+    for i, (pid, name, d) in enumerate(rows):
+        y = 222 + i * 38
+        at = 6 + i * 9
+        b += [f'<line x1="40" y1="{y}" x2="870" y2="{y}" stroke="#dfe4ea" stroke-width="1"/>',
+              f'<rect class="{an.on(at, at + 8)}" x="42" y="{y + 2}" width="826" height="34" rx="4" fill="#ffe9d9"/>',
+              tx(58, y + 24, str(pid), 13, mono=True), tx(170, y + 24, name, 13.5, True),
+              tx(430, y + 24, f'[{0.01 * (pid * 7 % 9 + 1):.3f}, -0.0{pid + 2}1, …]', 12.5, fill=MUTED, mono=True),
+              g(an.on(at + 4), tx(700, y + 24, f'{d:.2f}', 14, True, OR, mono=True))]
+        if pid in rank:
+            b.append(g(an.on(64 + rank[pid] * 3), f'<rect x="42" y="{y + 2}" width="826" height="34" rx="4" fill="none" stroke="{GR}" stroke-width="2.6"/>',
+                       tx(852, y + 24, f'top {rank[pid]}', 12.5, True, GR, 'end')))
+    b += [arrow([(870, 320), (885, 320), (885, 150), (898, 150)]),
+          bx(900, 76, 260, 150, fill='#fff8e6', stroke='#d9860a'), tx(1030, 102, 'AUGMENTED PROMPT', 12, True, AMB, 'middle'),
+          g(an.on(76), tx(920, 134, 'instructions', 13.5), tx(920, 158, '+ the top K chunks (K = 3)', 13.5, True), tx(920, 182, '+ the question', 13.5),
+            tx(920, 208, 'K can be 3, 5, 7, 8, 10 …', 12, fill=MUTED)),
+          arrow([(1030, 226), (1030, 258)]),
+          bx(900, 260, 260, 80, fill='#f7f3ff', stroke=PU), tx(1030, 286, 'CHAT MODEL (LLM)', 12, True, PU, 'middle'), tx(1030, 316, 'writes from the chunks', 13.5, True, anchor='middle'),
+          arrow([(1030, 340), (1030, 372)]),
+          bx(900, 374, 260, 78, fill='#eef7e9', stroke=GR), tx(1030, 400, 'THE RESPONSE', 12, True, GR, 'middle'),
+          g(an.on(86), tx(1030, 430, 'an answer for the user', 13.5, True, anchor='middle')),
+          bx(40, 470, 1120, 122, fill='#fafafa'),
+          num(72, 498, 1), tx(96, 503, 'Embed the question with the SAME model as the rows.', 14),
+          num(72, 532, 2), tx(96, 537, 'Measure the question against each row. No row is left out: that is why it is exact.', 14),
+          num(72, 566, 3), tx(96, 571, 'Order by the distance, lowest first, and keep the top K. They go in the prompt.', 14)]
+    page('content/15-rag/rag-10-exact-rows.svg', 1200, 610, 'Exact search: the question against each row', (
+        'An animation of exact vector search in a RAG pipeline. The question, shoes for indoor training, goes to the embedding model and becomes the vector @query with 1,536 numbers. '
+        'A table has six rows with the columns ProductId, Name and DescriptionVector. A highlight moves down the table row by row, and a distance appears for each row: '
+        'Gym shoes black size 42 0.19, Coffee machine 0.88, Indoor training sneaker 0.12, Yoga mat 0.57, Running shoe X-200 0.31, Cleaner for gym shoes 0.49. '
+        'Then the three rows with the lowest distance are marked: Indoor training sneaker top 1, Gym shoes top 2, Running shoe top 3. '
+        'These top K chunks go in an augmented prompt with the instructions and the question. The chat model writes from the chunks, and the response is an answer for the user. '
+        'Step 1: embed the question with the same model as the rows. Step 2: measure the question against each row. No row is left out, and that is why it is exact. '
+        'Step 3: order by the distance, lowest first, and keep the top K.'), b, an)
+
+
+def rag_layers(seed=44):
+    import math
+    import random
+    rnd = random.Random(seed)
+    an, b = Anim(16), []
+    W, H, SH, X0 = 440, 110, 90, 60
+    Y = [96, 262, 428]
+    pos = lambda u, v, l: (round(X0 + u * W + (1 - v) * SH, 1), round(Y[l] + v * H, 1))
+    base = [((gx + .5) / 8 + rnd.uniform(-.04, .04), (gy + .5) / 4 + rnd.uniform(-.08, .08)) for gy in range(4) for gx in range(8)]
+    q = (0.83, 0.60)
+    scr = lambda a: (X0 + a[0] * W + (1 - a[1]) * SH, a[1] * H)
+    dist = lambda a, c: math.hypot(scr(a)[0] - scr(c)[0], scr(a)[1] - scr(c)[1])
+    ids = list(range(32))
+    rnd.shuffle(ids)
+    mid = sorted(ids[:11])
+    top = sorted(sorted(mid, key=lambda i: base[i][0])[::3])
+    layers = [top, mid, list(range(32))]
+    cur = max(top, key=lambda i: dist(base[i], q))
+    t, measured, hops, drops = 6, set(), [], []
+    for l, members in enumerate(layers):
+        k = min(3 if l < 2 else 4, len(members) - 1)
+        nb = {i: sorted((j for j in members if j != i), key=lambda j: dist(base[i], base[j]))[:k] for i in members}
+        adj = {i: set() for i in members}
+        for i in members:
+            for j in nb[i]:
+                adj[i].add(j)
+                adj[j].add(i)
+        corners = [(X0 + SH, Y[l]), (X0 + SH + W, Y[l]), (X0 + W, Y[l] + H), (X0, Y[l] + H)]
+        b.append(f'<polygon points="{" ".join(f"{x},{y}" for x, y in corners)}" fill="{["#f7f3ff", "#f1f7fd", "#eef7e9"][l]}" stroke="{[PU, BL, GR][l]}" stroke-width="1.6"/>')
+        for i in members:
+            for j in adj[i]:
+                if i < j:
+                    (x1, y1), (x2, y2) = pos(*base[i], l), pos(*base[j], l)
+                    b.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#c3cad3" stroke-width="1"/>')
+        qx, qy = pos(*q, l)
+        if l < 2:
+            b.append(f'<circle cx="{qx}" cy="{qy}" r="7" fill="none" stroke="{OR}" stroke-width="1.6" stroke-dasharray="3 3"/>')
+        measured.add(cur)
+        while True:
+            measured |= adj[cur]
+            best = min(adj[cur], key=lambda j: dist(base[j], q))
+            if dist(base[best], q) >= dist(base[cur], q):
+                break
+            (x1, y1), (x2, y2) = pos(*base[cur], l), pos(*base[best], l)
+            b.append(f'<line class="{an.on(t)}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{OR}" stroke-width="4" stroke-linecap="round"/>')
+            hops.append(l)
+            t += 7
+            cur = best
+        for i in members:
+            x, y = pos(*base[i], l)
+            b.append(f'<circle cx="{x}" cy="{y}" r="{6 if l == 0 else 5}" fill="{BL}"/>')
+        if l < 2:
+            (x1, y1), (x2, y2) = pos(*base[cur], l), pos(*base[cur], l + 1)
+            drops.append(f'<line class="{an.on(t)}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{OR}" stroke-width="2.4" stroke-dasharray="6 5"/>')
+            t += 7
+        else:
+            b.append(f'<circle cx="{qx}" cy="{qy}" r="8" fill="{OR}" stroke="#fff" stroke-width="2"/>')
+            drops.append(f'<text x="{qx + 4}" y="{qy + 28}" font-size="12.5" font-weight="700" text-anchor="middle" fill="{OR}" stroke="#ffffff" stroke-width="4" paint-order="stroke">the question</text>')
+            for i in sorted(members, key=lambda i: dist(base[i], q))[:3]:
+                x, y = pos(*base[i], l)
+                b.append(f'<circle class="{an.on(t + 2)}" cx="{x}" cy="{y}" r="11" fill="none" stroke="{GR}" stroke-width="3"/>')
+        name, sub = [('LAYER 1 (top)', 'few vectors: the entry'), ('LAYER 2', 'more vectors'), ('LAYER 3 (bottom)', 'ALL the vectors, dense')][l]
+        b += [tx(604, Y[l] + 22, name, 14, True, [PU, BL, GR][l]), tx(604, Y[l] + 42, sub, 12.5, fill=MUTED),
+              tx(604, Y[l] + 62, f'{len(members)} vectors', 12.5, True)]
+    ex, ey = pos(*base[max(top, key=lambda i: dist(base[i], q))], 0)
+    b.append(tx(ex, ey - 12, 'start', 12, True, OR, 'middle'))
+    b += drops
+    b += [bx(810, 66, 350, 512, fill='#fafafa'), tx(830, 96, 'The search goes down the layers', 15, True)]
+    steps = [('Start at the top layer.', 'Few vectors, so few measurements.'), ('Move to the vector that is', 'nearest to the question.'),
+             ('Go down one layer at that', 'vector, and move again.'), ('On the bottom layer, take', 'the top K nearest vectors.')]
+    for i, (l1, l2) in enumerate(steps):
+        y = 132 + i * 62
+        b += [num(844, y, i + 1), tx(868, y + 1, l1, 13.5, True), tx(868, y + 20, l2, 13.5)]
+    b += [tx(830, 392, f'Measured: {len(measured)} of 32 vectors.', 14, True, OR), tx(830, 414, 'An exact search measures all 32.', 13),
+          bx(826, 436, 318, 126, fill='#fff8e6', stroke='#d9860a'),
+          tx(840, 460, 'This picture is HNSW:', 13, True), tx(840, 480, 'Hierarchical Navigable Small World.', 13),
+          tx(840, 508, 'Azure SQL Database uses DiskANN.', 13, True, AMB), tx(840, 528, 'Also a graph that the search walks,', 13),
+          tx(840, 548, 'and it is kept on disk.', 13)]
+    page('content/15-rag/rag-11-layers.svg', 1200, 600, 'A vector index: a small top layer shows the way to the dense bottom layer', (
+        f'An animation of a vector index with three layers, of the type HNSW, Hierarchical Navigable Small World. Layer 1 at the top has {len(top)} vectors and is the entry. '
+        f'Layer 2 has {len(mid)} vectors. Layer 3 at the bottom has all 32 vectors and is dense. The vectors in each layer are connected in a graph. '
+        'The search starts at one vector in the top layer and moves to the vector that is nearest to the question. Then it goes down one layer at that vector and moves again. '
+        f'On the bottom layer it arrives near the question and takes the top K nearest vectors. It measured {len(measured)} of 32 vectors, and an exact search measures all 32. '
+        'Azure SQL Database uses DiskANN, which is also a graph that the search walks, and it is kept on disk.'), b, an)
+    print('  layers:', len(top), len(mid), 32, 'hops', hops, 'measured', len(measured))
+
+
+def rag_index_search_pair():
+    an, b = Anim(16), []
+    CW, LH = 8.43, 26
+    left = ['CREATE VECTOR INDEX ix_products_vec', 'ON dbo.Products (DescriptionVector)', "WITH (METRIC = 'cosine',", "      TYPE   = 'DiskANN');"]
+    right = ['SELECT t.ProductId, t.Name, s.distance', 'FROM VECTOR_SEARCH(', '       TABLE      = dbo.Products AS t,', '       COLUMN     = DescriptionVector,',
+             '       SIMILAR_TO = @query,', "       METRIC     = 'cosine',", '       TOP_N      = 10', '     ) AS s', 'ORDER BY s.distance;']
+    marks = [('dbo.Products', BL, '#dcecfb', 'TABLE: the table that has the index.'),
+             ('DescriptionVector', PU, '#ebe0ff', 'COLUMN: the vector column of the index. It holds the document embeddings.'),
+             ("'cosine'", OR, '#ffe3d0', 'METRIC: the SAME metric in the two statements. If not, the search fails.'),
+             ('@query', GR, '#e0f0d5', 'SIMILAR_TO: the vector of the question.   TOP_N: the K of "top K".   Then ORDER BY the distance.')]
+    b += [bx(40, 66, 480, 360, fill='#fafafa'), tx(60, 96, 'STEP 1, one time: build the index', 15, True),
+          bx(550, 66, 610, 360, fill='#f1f7fd', stroke=BL, sw=1.6), tx(570, 96, 'STEP 2, for each question: search the index', 15, True, BL)]
+    hl = [bx(40, 440, 1120, 116, fill='#ffffff')]
+    for mi, (tok, col, fill, note) in enumerate(marks):
+        k = an.on(8 + mi * 20)
+        for x0, lines in ((64, left), (574, right)):
+            for li, line in enumerate(lines):
+                idx = line.find(tok)
+                if idx >= 0:
+                    hl.append(f'<rect class="{k}" x="{x0 + idx * CW - 3:.1f}" y="{150 + li * LH - 17}" width="{len(tok) * CW + 6:.1f}" height="23" rx="4" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+        y = 468 + mi * 26
+        hl.append(g(k, f'<rect x="60" y="{y - 13}" width="16" height="16" rx="3" fill="{fill}" stroke="{col}" stroke-width="1.4"/>', tx(88, y, note, 13.5, True)))
+        if tok == '@query':
+            idx = right[6].find('10')
+            hl.append(f'<rect class="{k}" x="{574 + idx * CW - 3:.1f}" y="{150 + 6 * LH - 17}" width="{2 * CW + 6:.1f}" height="23" rx="4" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+    b += hl
+    for x0, lines in ((64, left), (574, right)):
+        for li, line in enumerate(lines):
+            b.append(f'<text x="{x0}" y="{150 + li * LH}" class="m" font-size="14" fill="{INK}" xml:space="preserve">{escape(line)}</text>')
+    b += [tx(64, 290, 'The table needs 100 or more rows', 13), tx(64, 310, 'that have a vector.', 13),
+          tx(64, 344, "TYPE = 'DiskANN': how the index", 13), tx(64, 364, 'arranges the vectors. The only type.', 13),
+          tx(64, 398, 'Usual metric for text: cosine.', 13, True)]
+    page('content/15-rag/rag-12-index-search-pair.svg', 1200, 572, 'Approximate search: two statements that must agree', (
+        'An animation of two T-SQL statements side by side. Step 1, one time, build the index: CREATE VECTOR INDEX ix_products_vec ON dbo.Products (DescriptionVector) WITH (METRIC = cosine, TYPE = DiskANN). '
+        'The table needs 100 or more rows that have a vector. Step 2, for each question, search the index: SELECT t.ProductId, t.Name, s.distance FROM VECTOR_SEARCH with TABLE = dbo.Products AS t, '
+        'COLUMN = DescriptionVector, SIMILAR_TO = @query, METRIC = cosine, TOP_N = 10, AS s, ORDER BY s.distance. '
+        'The parts that must agree light up in turn. TABLE is the table that has the index. COLUMN is the vector column of the index. METRIC is the same metric in the two statements. '
+        'SIMILAR_TO is the vector of the question, and TOP_N is the K of top K.'), b, an)
+
+
+def rag_keyword():
+    an, b = Anim(14), []
+    CW = 9.03
+    docs = [('Gym shoes, black, size 42', ['Gym', 'shoes'], 'found', GR, ''),
+            ('Cleaner for gym shoes', ['gym', 'shoes'], 'found', AMB, 'the same keywords, ANOTHER meaning'),
+            ('Gym bag, large', ['Gym'], 'found', MUTED, ''),
+            ('Indoor training sneaker', [], 'NOT found', RED, 'the SAME meaning, 0 keywords'),
+            ('Coffee machine', [], 'not found', MUTED, '')]
+    b += [tx(40, 92, 'The question:', 15, True), bx(150, 70, 70, 32, fill='#ffe3d0', stroke=OR, rx=16), tx(185, 92, 'gym', 15, True, OR, 'middle', True),
+          bx(230, 70, 86, 32, fill='#ffe3d0', stroke=OR, rx=16), tx(273, 92, 'shoes', 15, True, OR, 'middle', True),
+          tx(760, 92, 'matching keywords', 12.5, True, MUTED, 'middle'), tx(1140, 92, 'result', 12.5, True, MUTED, 'end')]
+    for i, (text, words, res, col, note) in enumerate(docs):
+        y, at = 112 + i * 70, 6 + i * 13
+        b.append(bx(40, y, 1120, 60, rx=5))
+        for w in words:
+            idx = text.find(w)
+            b.append(f'<rect class="{an.on(at)}" x="{66 + idx * CW - 3:.1f}" y="{y + 16}" width="{len(w) * CW + 6:.1f}" height="27" rx="4" fill="#ffe3d0" stroke="{OR}" stroke-width="1.4"/>')
+        b += [f'<text x="66" y="{y + 36}" class="m" font-size="15" font-weight="700" fill="{INK}" xml:space="preserve">{escape(text)}</text>',
+              g(an.on(at + 5), tx(760, y + 38, str(len(words)), 24, True, OR if words else '#9aa5b1', 'middle'),
+                tx(1140, y + (27 if note else 36), res, 14, True, col, 'end'), tx(1140, y + 46, note, 12, True, col, 'end') if note else '')]
+    b += [bx(40, 472, 1120, 60, fill='#fafafa'),
+          tx(600, 497, 'Keyword search finds the exact words. It does not know the meaning.', 15, True, anchor='middle'),
+          tx(600, 518, 'Many matching keywords ≠ the same meaning. The same meaning ≠ many matching keywords.', 13, fill=MUTED, anchor='middle')]
+    page('content/15-rag/rag-13-keyword.svg', 1200, 552, 'Keyword search: count the matching words', (
+        'An animation. The question has two keywords, gym and shoes. Five product texts are checked in turn, and the matching words light up. '
+        'Gym shoes, black, size 42 has 2 matching keywords and is found. Cleaner for gym shoes has 2 matching keywords and is found, with the same keywords and another meaning. '
+        'Gym bag, large has 1 matching keyword and is found. Indoor training sneaker has 0 matching keywords and is not found, although it has the same meaning. '
+        'Coffee machine has 0 and is not found. Keyword search finds the exact words. It does not know the meaning. '
+        'Many matching keywords does not mean the same meaning, and the same meaning does not mean many matching keywords.'), b, an)
+
+
+def rag_capital():
+    an, b = Anim(14), []
+    rows = [('Canberra is the capital of Australia', 'a place'), ('Capital punishment in the law', 'crime and punishment'),
+            ('Start a name with a capital letter', 'writing'), ('Capital gains tax on an investment', 'finance'),
+            ('The main city of the nation: Canberra', 'a place, and no word "capital"')]
+    cols = [('Keyword search', 'the WORDS', BL, '#f1f7fd', {0: 'has "capital"', 1: 'has "capital"', 2: 'has "capital"', 3: 'has "capital"'}, 40),
+            ('Vector search', 'the MEANING', PU, '#f7f3ff', {0: 'near in meaning', 4: 'near in meaning'}, 420),
+            ('Hybrid search', 'the two, as one list', GR, '#eef7e9', {0: 'in the TWO lists: rank 1', 4: 'from the vector list'}, 800)]
+    b += [bx(440, 62, 320, 40, fill=OR, stroke=OR, rx=20), tx(600, 88, 'the question: "capital of Australia"', 15, True, '#ffffff', 'middle')]
+    for ci, (title, sub, col, fill, found, x) in enumerate(cols):
+        b += [bx(x, 118, 360, 372, fill=fill, stroke=col, sw=1.8), tx(x + 20, 150, title, 17, True, col),
+              tx(x + 340, 150, 'looks at ' + sub, 12.5, True, MUTED, 'end')]
+        for ri, (name, topic) in enumerate(rows):
+            y = 168 + ri * 62
+            b.append(bx(x + 14, y, 332, 54, stroke='#d5dbdb', sw=1.2, rx=5))
+            if ri in found:
+                b += [g(an.on(6 + ci * 28 + list(found).index(ri) * 4), bx(x + 14, y, 332, 54, stroke=col, sw=2.4, rx=5), tx(x + 334, y + 43, found[ri], 11.5, True, col, 'end')),
+                      tx(x + 26, y + 22, name, 13, True), tx(x + 26, y + 43, topic, 11.5, fill=MUTED)]
+            else:
+                b += [tx(x + 26, y + 22, name, 13, fill='#9aa5b1'), tx(x + 26, y + 43, topic, 11.5, fill='#b9c2cc')]
+    b += [bx(40, 506, 1120, 70, fill='#fafafa'),
+          tx(600, 532, 'One word, four meanings: keyword search finds all four and cannot tell them apart.', 14, True, anchor='middle'),
+          tx(600, 556, 'One meaning, other words: only vector search finds row 5. Hybrid search uses the two, and the best row is first.', 13, fill=MUTED, anchor='middle')]
+    page('content/15-rag/rag-14-capital.svg', 1200, 596, 'The word "capital": why one type of search is not sufficient', (
+        'An animation of the question capital of Australia in three types of search on the same five texts. '
+        'The texts: Canberra is the capital of Australia, about a place. Capital punishment in the law, about crime and punishment. Start a name with a capital letter, about writing. '
+        'Capital gains tax on an investment, about finance. The main city of the nation: Canberra, about a place, with no word capital. '
+        'Keyword search looks at the words and finds the first four, because each has the word capital. It cannot tell the four meanings apart, and it does not find the fifth. '
+        'Vector search looks at the meaning and finds the first and the fifth. Hybrid search uses the two as one list: the first text is in the two lists, so it is rank 1, and the fifth comes from the vector list.'), b, an)
+
+
+def rag_search_map():
+    d = Diagram(1200, 540, 'The map: three types of search for the retrieve step', (
+        'An animated map. At the top, the retrieve step: find the top K chunks. It has three types of search. '
+        'Vector search compares the meaning. It has two types: exact, ENN, with VECTOR_DISTANCE, no index and all rows, '
+        'and approximate, ANN, with a vector index of the type DiskANN and VECTOR_SEARCH. '
+        'Keyword search compares the words. It uses a full-text index with CONTAINS, FREETEXT and CONTAINSTABLE. '
+        'Hybrid search takes the list of the vector search and the list of the keyword search and joins them as one list, with reciprocal rank fusion, RRF.'))
+    d.chip(600, 100, 'THE RETRIEVE STEP\nfind the top K chunks', w=220, tone='warn')
+    d.chip(220, 220, 'VECTOR SEARCH\ncompares the MEANING', w=190, tone='ok')
+    d.chip(600, 220, 'HYBRID SEARCH\nthe two lists as one', w=190, tone='ok')
+    d.chip(980, 220, 'KEYWORD SEARCH\ncompares the WORDS', w=190, tone='ok')
+    d.chip(110, 352, 'EXACT (ENN)\nVECTOR_DISTANCE\nno index, all rows', w=170)
+    d.chip(335, 352, 'APPROXIMATE (ANN)\nvector index (DiskANN)\n+ VECTOR_SEARCH', w=210)
+    d.chip(600, 352, 'join the lists:\nreciprocal rank\nfusion (RRF)', w=170)
+    d.chip(980, 352, 'full-text index\nCONTAINS, FREETEXT\nCONTAINSTABLE', w=190)
+    flow = [[(600, 125), (600, 160), (220, 160), (220, 193)], [(600, 125), (600, 160), (980, 160), (980, 193)], [(600, 125), (600, 193)]]
+    rest = [[(220, 245), (220, 282), (110, 282), (110, 316)], [(220, 245), (220, 282), (335, 282), (335, 316)],
+            [(980, 245), (980, 316)], [(600, 245), (600, 316)]]
+    for pts in flow + rest:
+        d.edge(pts)
+    d.edge([(316, 220), (503, 220)], dashed=True)
+    d.edge([(884, 220), (697, 220)], dashed=True)
+    d.packets(flow + rest + [[(316, 220), (503, 220)], [(884, 220), (697, 220)]], slot=1.1)
+    d.steps(56, 446, [
+        ('Vector search.', 'Finds text with a similar meaning. Exact for a small set, approximate for a large table.'),
+        ('Keyword search.', 'Finds exact words, phrases and codes. It does not know the meaning.'),
+        ('Hybrid search.', 'Runs the two and joins the lists. The usual best choice for RAG.'),
+    ], 1088)
+    d.write('content/15-rag/rag-15-search-map.svg')
+
+
 if __name__ == '__main__':
+    rag_retrieval_decides()
+    rag_angle()
+    rag_meaning_map()
+    rag_tradeoff()
+    rag_exact_rows()
+    rag_layers()
+    rag_index_search_pair()
+    rag_keyword()
+    rag_capital()
+    rag_search_map()
     change_functions_logic()
     change_trigger_loop()
     change_ces_flow()
