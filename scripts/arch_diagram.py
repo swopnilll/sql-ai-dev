@@ -1492,7 +1492,205 @@ def rag_search_map():
     d.write('content/15-rag/rag-15-search-map.svg')
 
 
+# ------------------------------------------- database objects (05-database-objects)
+
+def obj_cost_of_change():
+    an, b = Anim(14), []
+    # lane A
+    y = 84
+    b += [bx(40, y, 1120, 170, fill='#eef7e9', stroke=GR, sw=1.8),
+          tx(60, y + 28, 'Change application code', 16, True, GR),
+          tx(262, y + 28, 'a class, a service', 13, fill=MUTED)]
+    sy = y + 50
+    for i, (x, w, head, sub, at) in enumerate([(60, 210, 'Edit the class', 'in the editor', 2),
+                                               (310, 210, 'Deploy the new version', 'the pipeline runs', 8),
+                                               (560, 210, 'Done', 'about 10 minutes', 14)]):
+        b.append(g(an.on(at), bx(x, sy, w, 84, stroke=GR if head == 'Done' else '#7d8998', sw=2.2 if head == 'Done' else 1.4),
+                   tx(x + w / 2, sy + 38, head, 15, True, GR if head == 'Done' else INK, 'middle'),
+                   tx(x + w / 2, sy + 60, sub, 12.5, fill=MUTED, anchor='middle')))
+        if i < 2:
+            b.append(arrow([(x + w, sy + 42), (x + w + 38, sy + 42)]))
+    b += [tx(820, sy + 26, 'The data is not touched.', 14, True),
+          tx(820, sy + 50, 'To go back: deploy the old version.', 13.5, fill=MUTED),
+          tx(820, sy + 72, 'No lock. No user waits.', 13.5, fill=MUTED)]
+    # lane B
+    y = 278
+    b += [bx(40, y, 1120, 196, fill='#fdecea', stroke=RED, sw=1.8),
+          tx(60, y + 28, 'Change the foundation of a table', 16, True, RED),
+          tx(322, y + 28, 'dbo.Orders, 200 million rows, to a different type of table', 13, fill=MUTED)]
+    sy = y + 50
+    b.append(g(an.on(2), bx(60, sy, 190, 100), num(82, sy + 24, 1),
+               tx(155, sy + 58, 'Create the new table', 14.5, True, anchor='middle'),
+               tx(155, sy + 80, 'empty, the new type', 12.5, fill=MUTED, anchor='middle')))
+    b.append(arrow([(250, sy + 50), (288, sy + 50)]))
+    b.append(g(an.on(10), bx(290, sy, 250, 100), num(312, sy + 24, 2),
+               tx(415, sy + 50, 'Copy 200 million rows', 14.5, True, anchor='middle'),
+               bx(315, sy + 64, 200, 16, fill='#ffffff', stroke=RED, rx=4),
+               f'<rect x="315" y="{sy + 64}" width="200" height="16" rx="4" fill="{RED}" opacity=".75">'
+               '<animate attributeName="width" dur="14s" repeatCount="indefinite" values="0;0;200;200" keyTimes="0;0.1;0.7;1"/></rect>'))
+    b.append(arrow([(540, sy + 50), (578, sy + 50)]))
+    b.append(g(an.on(70), bx(580, sy, 190, 100), num(602, sy + 24, 3),
+               tx(675, sy + 58, 'Swap the names', 14.5, True, anchor='middle'),
+               tx(675, sy + 80, 'keys, indexes, permissions', 12.5, fill=MUTED, anchor='middle')))
+    b.append(arrow([(770, sy + 50), (808, sy + 50)]))
+    b.append(g(an.on(80), bx(810, sy, 130, 100, stroke=RED, sw=2.2),
+               tx(875, sy + 48, 'Done', 15, True, RED, 'middle'),
+               tx(875, sy + 70, 'after hours', 12.5, fill=MUTED, anchor='middle')))
+    b += [tx(966, sy + 22, 'While it runs:', 14, True),
+          tx(966, sy + 46, '• locks on the table', 13.5, fill=MUTED),
+          tx(966, sy + 68, '• a large transaction log', 13.5, fill=MUTED),
+          tx(966, sy + 90, '• a slow application', 13.5, fill=MUTED)]
+    b += [bx(40, 496, 1120, 56, fill='#fafafa'),
+          tx(600, 520, 'Code is easy to change. The shape of stored data is not.', 15, True, anchor='middle'),
+          tx(600, 541, 'So you select the type of each table before the first row, from the requirements.', 13, fill=MUTED, anchor='middle')]
+    page('content/05-database-objects/obj-1-cost-of-change.svg', 1200, 572, 'The same word "change", two very different costs', (
+        'An animation with two lanes. Lane 1, change application code: edit the class, deploy the new version, done in about 10 minutes. '
+        'The data is not touched, to go back you deploy the old version, and no user waits. '
+        'Lane 2, change the foundation of a table, dbo.Orders with 200 million rows, to a different type of table: '
+        'step 1 create the new empty table, step 2 copy 200 million rows while a progress bar fills slowly, step 3 swap the names, keys, indexes and permissions, and it is done after hours. '
+        'While it runs there are locks on the table, a large transaction log and a slow application. '
+        'Code is easy to change. The shape of stored data is not. So you select the type of each table before the first row, from the requirements.'), b, an)
+
+
+def obj_the_map():
+    an, b = Anim(26), []
+    groups = [
+        ('TABLE DESIGN', BL, '#f1f7fd', [
+            ('Take orders: many small reads and writes', 'Rowstore table', 'the default'),
+            ('A sales report over 200 million order lines', 'Columnstore index', 'stores each column together'),
+        ]),
+        ('SPECIALIZED TABLES', PU, '#f7f3ff', [
+            ('"What was the price on 1 November?"', 'Temporal table', 'the engine keeps each old version'),
+            ('Prove that no person changed a payment', 'Ledger table', 'hashes that show a change'),
+            ('Shopping carts: thousands of writes each second', 'In-memory table', 'rows live in memory'),
+            ('"Customers who bought this also bought …"', 'Graph tables', 'nodes and edges'),
+            ('Read Parquet files in the lake, with no copy', 'External table', 'the data stays outside'),
+        ]),
+        ('CONSTRAINTS', GR, '#eef7e9', [
+            ('No order without a customer. No quantity of 0', 'Constraints', 'PK, FK, UNIQUE, CHECK, DEFAULT'),
+        ]),
+        ('ADVANCED FEATURES', AMB, '#fff8e6', [
+            ('Each product category has different attributes', 'JSON column', 'a flexible part in a fixed table'),
+            ('One order number for the web and the shop tables', 'SEQUENCE', 'a number maker outside the table'),
+        ]),
+        ('PARTITIONING', '#00a4a6', '#e6f6f7', [
+            ('5 years of orders. Remove the oldest month quickly', 'Partitioned table', 'one table, stored in parts'),
+        ]),
+    ]
+    b += [tx(262, 84, 'WHAT THE ORDERING APP NEEDS', 12.5, True, MUTED),
+          tx(770, 84, 'THE OBJECT THAT DOES IT IN THE ENGINE', 12.5, True, MUTED)]
+    y, n = 98, 0
+    for name, col, fill, rows in groups:
+        h = len(rows) * 46 + 10
+        b += [bx(40, y, 1120, h, fill=fill, stroke=col, sw=1.6),
+              tx(56, y + 32, name, 12.5, True, col)]
+        for i, (need, obj, sub) in enumerate(rows):
+            ry = y + 8 + i * 46
+            b += [bx(250, ry, 440, 36), tx(266, ry + 23, need, 13.5)]
+            b.append(g(an.on(3 + n * 7.5),
+                       arrow([(690, ry + 18), (756, ry + 18)], colour=col, sw=2),
+                       bx(758, ry, 386, 36, stroke=col, sw=2),
+                       tx(774, ry + 23, obj, 14, True, col),
+                       tx(774 + len(obj) * 9.6 + 10, ry + 23, sub, 12.5, fill=MUTED)))
+            n += 1
+        y += h + 10
+    b += [bx(40, y + 4, 1120, 50, fill='#fafafa'),
+          tx(600, y + 35, 'Read the requirement first. The requirement selects the object, not the other way round.', 14.5, True, anchor='middle')]
+    page('content/05-database-objects/obj-2-the-map.svg', 1200, y + 74, 'The map: from a requirement to a database object', (
+        'An animated map with two columns: what the ordering app needs, and the object that does it in the engine. The rows are in five groups. '
+        'Table design: take orders with many small reads and writes, a rowstore table, the default. A sales report over 200 million order lines, a columnstore index. '
+        'Specialized tables: what was the price on 1 November, a temporal table. Prove that no person changed a payment, a ledger table. '
+        'Shopping carts with thousands of writes each second, an in-memory table. Customers who bought this also bought, graph tables. '
+        'Read Parquet files in the lake with no copy, an external table. '
+        'Constraints: no order without a customer and no quantity of 0, constraints: primary key, foreign key, unique, check and default. '
+        'Advanced features: each product category has different attributes, a JSON column. One order number for the web and the shop tables, a sequence. '
+        'Partitioning: 5 years of orders and remove the oldest month quickly, a partitioned table. '
+        'Read the requirement first. The requirement selects the object.'), b, an)
+
+
+def obj_add_it_later():
+    b = []
+    rows = [
+        ('CHECK or FOREIGN KEY', 'Yes', GR, '#eef7e9', 'ALTER TABLE. The engine checks each row that is there. One bad row stops it.'),
+        ('Temporal table', 'Yes, but', AMB, '#fff8e6', 'ALTER TABLE. The history starts on that day. The past before it is lost.'),
+        ('Columnstore index', 'Yes, but', AMB, '#fff8e6', 'The engine builds the full table again in the new format.'),
+        ('Partitioning', 'Yes, but', AMB, '#fff8e6', 'The table is built again on the partition scheme.'),
+        ('A larger data type', 'Yes, but', AMB, '#fff8e6', 'int to bigint writes each row again. Drop the key and the indexes first.'),
+        ('IDENTITY to SEQUENCE', 'No ALTER', RED, '#fdecea', 'You cannot remove IDENTITY from a column. New column or new table, then copy.'),
+        ('In-memory table', 'No ALTER', RED, '#fdecea', 'New table, copy the rows, swap the names.'),
+        ('Ledger table', 'No ALTER', RED, '#fdecea', 'New table and copy. And you can never turn ledger off.'),
+    ]
+    b += [tx(56, 86, 'YOU WANT TO ADD', 12.5, True, MUTED), tx(300, 86, 'LATER?', 12.5, True, MUTED),
+          tx(430, 86, 'WHAT IT COSTS ON A TABLE THAT HAS ROWS', 12.5, True, MUTED)]
+    for i, (obj, ans, col, fill, cost) in enumerate(rows):
+        y = 98 + i * 50
+        b += [bx(40, y, 1120, 42, fill=fill, stroke=col, sw=1.5),
+              tx(56, y + 26, obj, 14.5, True),
+              bx(292, y + 7, 112, 28, stroke=col, sw=1.8, rx=14), tx(348, y + 26, ans, 13.5, True, col, 'middle'),
+              tx(430, y + 26, cost, 13.5)]
+    y = 98 + len(rows) * 50 + 6
+    b += [bx(40, y, 1120, 50, fill='#fafafa'),
+          tx(600, y + 31, 'Green: cheap. Amber: possible, but you lose time or history. Red: a migration.', 14.5, True, anchor='middle')]
+    page('content/05-database-objects/obj-3-add-it-later.svg', 1200, y + 70, 'Can you add it later?', (
+        'A list of eight objects, and what it costs to add each one to a table that has rows. '
+        'A check or foreign key constraint: yes, with ALTER TABLE; the engine checks each row that is there and one bad row stops it. '
+        'A temporal table: yes, but the history starts on that day and the past before it is lost. '
+        'A columnstore index: yes, but the engine builds the full table again in the new format. '
+        'Partitioning: yes, but the table is built again on the partition scheme. '
+        'A larger data type: yes, but int to bigint writes each row again, and you drop the key and the indexes first. '
+        'Identity to sequence: no ALTER; you cannot remove identity from a column, so you make a new column or a new table and copy. '
+        'An in-memory table: no ALTER; new table, copy the rows, swap the names. '
+        'A ledger table: no ALTER; new table and copy, and you can never turn ledger off.'), b)
+
+
+def obj_where_it_runs():
+    b = []
+    cols = [(430, 'sql-server', 'SQL Server', 'your machine or a VM'),
+            (620, 'sql-database', 'Azure SQL', 'Database'),
+            (810, 'sql-managed-instance', 'Azure SQL', 'Managed Instance'),
+            (1000, None, "SQL database", "in Microsoft Fabric")]
+    for x, icon, l1, l2 in cols:
+        if icon:
+            b.append(f'<image href="{icon_uri(icon)}" x="{x - 22}" y="74" width="44" height="44"/>')
+        else:
+            b += [bx(x - 22, 74, 44, 44, fill='#e6f6f7', stroke='#00a4a6', sw=1.8, rx=8), tx(x, 103, 'F', 20, True, '#00a4a6', 'middle')]
+        b += [tx(x, 138, l1, 13.5, True, anchor='middle'), tx(x, 155, l2, 12.5, fill=MUTED, anchor='middle')]
+    Y, N, P = (GR, '#eef7e9'), (RED, '#fdecea'), (AMB, '#fff8e6')
+    rows = [
+        ('Temporal table', [('Yes', Y), ('Yes', Y), ('Yes', Y), ('Yes', Y)]),
+        ('Columnstore index', [('Yes', Y), ('Yes|not Basic, S0 to S2', P), ('Yes', Y), ('Yes|clustered: with the table', P)]),
+        ('In-memory table', [('Yes', Y), ('Premium and|Business Critical only', P), ('Business Critical|only', P), ('No', N)]),
+        ('Ledger table', [('Yes|from SQL Server 2022', Y), ('Yes', Y), ('Yes', Y), ('No', N)]),
+        ('Your own filegroups', [('Yes', Y), ('No|PRIMARY only', N), ('Yes', Y), ('No|PRIMARY only', N)]),
+    ]
+    for i, (name, cells) in enumerate(rows):
+        y = 176 + i * 62
+        b += [bx(40, y, 1120, 54, fill='#fafafa'), tx(58, y + 32, name, 14.5, True)]
+        for (x, *_), (text, (col, fill)) in zip(cols, cells):
+            parts = text.split('|')
+            b.append(bx(x - 90, y + 6, 180, 42, fill=fill, stroke=col, sw=1.5))
+            if len(parts) == 1:
+                b.append(tx(x, y + 32, parts[0], 14, True, col, 'middle'))
+            else:
+                b += [tx(x, y + 24, parts[0], 13, True, col, 'middle'), tx(x, y + 41, parts[1], 12, fill=INK, anchor='middle')]
+    y = 176 + len(rows) * 62 + 4
+    b += [bx(40, y, 1120, 50, fill='#fafafa'),
+          tx(600, y + 31, 'The same T-SQL engine in four places. But not each object is in each place, or in each service tier.', 14.5, True, anchor='middle')]
+    page('content/05-database-objects/obj-4-where-it-runs.svg', 1200, y + 70, 'Where each object is available', (
+        'A table with four platforms: SQL Server on your machine or a virtual machine, Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric. '
+        'Temporal table: yes on all four. '
+        'Columnstore index: yes on all four; in Azure SQL Database not in the tiers Basic and S0 to S2; in Fabric a clustered columnstore index must be created with the table. '
+        'In-memory table: yes in SQL Server; in Azure SQL Database only in the tiers Premium and Business Critical; in Managed Instance only in Business Critical; not in Fabric. '
+        'Ledger table: yes from SQL Server 2022, yes in Azure SQL Database and Managed Instance, not in Fabric. '
+        'Your own filegroups: yes in SQL Server and Managed Instance; Azure SQL Database and Fabric have only the PRIMARY filegroup.'), b)
+
+
+
 if __name__ == '__main__':
+    obj_cost_of_change()
+    obj_the_map()
+    obj_add_it_later()
+    obj_where_it_runs()
     rag_retrieval_decides()
     rag_angle()
     rag_meaning_map()
