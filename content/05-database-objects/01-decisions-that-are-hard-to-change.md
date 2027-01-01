@@ -345,8 +345,9 @@ For the app:
 > - A standard table where a special type was necessary = you build
 >   **triggers and history tables** yourself.
 
-The next lessons take the groups one at a time, and start with the
-design of a table: data types and sizes.
+Next: [Who manages what](/learn/database-objects/who-manages-what).
+The four platforms are the subject of the next three lessons. Then
+the section takes the groups of the map one at a time.
 
 ## Key takeaways
 

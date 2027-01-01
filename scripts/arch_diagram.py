@@ -1686,7 +1686,295 @@ def obj_where_it_runs():
 
 
 
+# ------------------------------------------- platforms (05-database-objects, lessons 02 to 04)
+
+TEAL = '#00a4a6'
+
+
+def fabric_tile(x, y, size=48):
+    """Fabric has no icon in public/azure-icons: a plain tile with an F."""
+    return (bx(x - size / 2, y - size / 2, size, size, fill='#e6f6f7', stroke=TEAL, sw=1.8, rx=8)
+            + tx(x, y + 7, 'F', 21, True, TEAL, 'middle'))
+
+
+def plat_ladder():
+    an, b = Anim(16), []
+    W = 202
+    cols = [(292, 'Physical server', 'one machine, one SQL Server'),
+            (514, 'Private cloud', 'your machines, cut into VMs'),
+            (736, 'SQL Server on a VM', 'IaaS: you rent a machine'),
+            (958, 'Azure SQL', 'PaaS: you rent a database')]
+    b += [bx(292, 64, 868, 28, fill='#ffffff', stroke=INK, sw=1.4, rx=14),
+          tx(726, 83, 'HYBRID CLOUD = some systems on the left side, some on the right side', 12.5, True, anchor='middle'),
+          bx(292, 100, 424, 28, fill='#f4f4f4', stroke='#7d8998', rx=4), tx(504, 119, 'ON-PREMISES: in your building', 12.5, True, MUTED, 'middle'),
+          bx(736, 100, 424, 28, fill='#f1f7fd', stroke=BL, rx=4), tx(948, 119, 'AZURE: in a building of Microsoft', 12.5, True, BL, 'middle')]
+    for i, (x, name, sub) in enumerate(cols):
+        b += [bx(x, 136, W, 58, fill='#ffffff', stroke=INK), num(x + 20, 156, i + 1),
+              tx(x + 40, 161, name, 13.5, True), tx(x + 12, 183, sub, 12, fill=MUTED)]
+    rows = [('Tables, indexes, data, queries', 'the design of the database'),
+            ('SQL Server', 'install, patch, configure'),
+            ('Backups, high availability', 'a second copy, a restore'),
+            ('Operating system', 'Windows Server or Linux'),
+            ('Virtual machines', 'Hyper-V or VMware'),
+            ('Hardware and building', 'power, cooling, network')]
+    own = ['YYYY', 'YYYM', 'YYTM', 'YYYM', '-YMM', 'YYMM']
+    for r, (name, sub) in enumerate(rows):
+        y = 204 + r * 52
+        b += [bx(40, y, 240, 46, fill='#fafafa'), tx(54, y + 20, name, 13.5, True), tx(54, y + 37, sub, 11.5, fill=MUTED)]
+        for c, (x, *_) in enumerate(cols):
+            o = own[r][c]
+            if o == '-':
+                b += [bx(x, y, W, 46, fill='#ffffff', stroke='#c9cfd6'), tx(x + W / 2, y + 28, 'not used', 12.5, fill=MUTED, anchor='middle')]
+            elif o in 'YT':
+                b += [bx(x, y, W, 46, fill='#fff8e6', stroke=AMB),
+                      tx(x + W / 2, y + 28, 'You' if o == 'Y' else 'You, with tools that help', 13.5, True, AMB, 'middle')]
+            else:
+                b += [bx(x, y, W, 46, fill='#ffffff', stroke='#c9cfd6'),
+                      g(an.on(12 + (c - 2) * 30 + (5 - r) * 4), bx(x, y, W, 46, fill='#eef7e9', stroke=GR),
+                        tx(x + W / 2, y + 28, 'Microsoft', 13.5, True, GR, 'middle'))]
+    b += [bx(40, 524, 1120, 50, fill='#fafafa'),
+          tx(600, 555, 'Each step to the right: you manage less, and you control less. Your tables stay yours on each step.', 14.5, True, anchor='middle')]
+    page('content/05-database-objects/plat-1-the-ladder.svg', 1200, 594, 'Who manages what: four steps', (
+        'An animated table with four steps from left to right, and six layers. '
+        'Steps 1 and 2 are on-premises, in your building. Steps 3 and 4 are in Azure, in a building of Microsoft. Hybrid cloud is a mix of the two sides. '
+        'Step 1, a physical server, one machine with one SQL Server: you manage the hardware and building, the operating system, the backups and high availability, SQL Server, and the tables. Virtual machines are not used. '
+        'Step 2, a private cloud, your machines cut into virtual machines: you manage all six layers, and the virtual machines too. '
+        'Step 3, SQL Server on an Azure virtual machine, infrastructure as a service: Microsoft manages the hardware, the building and the virtual machines. '
+        'You manage the operating system, SQL Server, and the backups and high availability with tools that help, and the tables. '
+        'Step 4, Azure SQL, platform as a service: Microsoft manages the hardware, the virtual machines, the operating system, the backups and high availability, and SQL Server. '
+        'You manage only the tables, indexes, data and queries. '
+        'Each step to the right: you manage less, and you control less.'), b, an)
+
+
+def plat_what_it_takes():
+    an, b = Anim(18), []
+    y = 84
+    b += [bx(40, y, 1120, 212, fill='#fff8e6', stroke=AMB, sw=1.8),
+          tx(60, y + 28, 'A database on your own physical server', 16, True, AMB)]
+    steps = [('Buy a server', 'CPU, memory, disks,', 'a rack, power, cooling'),
+             ('Install the OS', 'Windows Server', 'or Linux'),
+             ('Lay out storage', 'data, log and tempdb', 'on separate fast disks'),
+             ('Install SQL Server', 'a license, memory,', 'security, firewall'),
+             ('Run it each day', 'patches, backups,', 'broken disks'),
+             ('Add a 2nd server', 'for high availability', 'and set up failover')]
+    for i, (h, l1, l2) in enumerate(steps):
+        x, sy = 60 + i * 182, y + 46
+        b.append(g(an.on(2 + i * 9), bx(x, sy, 170, 104), num(x + 20, sy + 22, i + 1),
+                   tx(x + 40, sy + 27, h, 13.5, True),
+                   tx(x + 14, sy + 62, l1, 12.5, fill=MUTED), tx(x + 14, sy + 80, l2, 12.5, fill=MUTED)))
+    b += [tx(60, y + 190, 'Weeks before the first CREATE TABLE. And the server has the size of the busiest day, so on most days it does almost nothing.', 13.5, True)]
+    y = 316
+    b += [bx(40, y, 1120, 150, fill='#eef7e9', stroke=GR, sw=1.8),
+          tx(60, y + 28, 'A database as a service (PaaS)', 16, True, GR)]
+    for i, (h, l1) in enumerate([('Create the database', 'in the portal, or with a script'),
+                                 ('Ready in minutes', 'patches, backups, failover: included'),
+                                 ('Change the size later', 'when the load changes')]):
+        x, sy = 60 + i * 290, y + 46
+        b.append(g(an.on(60 + i * 8), bx(x, sy, 250, 80, stroke=GR, sw=1.8),
+                   tx(x + 125, sy + 34, h, 14.5, True, anchor='middle'), tx(x + 125, sy + 56, l1, 12.5, fill=MUTED, anchor='middle')))
+        if i < 2:
+            b.append(arrow([(x + 250, sy + 40), (x + 288, sy + 40)]))
+    b += [tx(930, y + 76, 'Your time goes to', 13.5, True), tx(930, y + 98, 'the tables, not to', 13.5, True), tx(930, y + 120, 'the machine.', 13.5, True)]
+    page('content/05-database-objects/plat-2-what-it-takes.svg', 1200, 486, 'What it takes before the first CREATE TABLE', (
+        'An animation with two lanes. A database on your own physical server needs six steps: buy a server with CPU, memory, disks, a rack, power and cooling; '
+        'install the operating system; lay out the storage with data, log and tempdb on separate fast disks; install SQL Server with a license, memory, security and firewall settings; '
+        'run it each day with patches, backups and broken disks; and buy a second server for high availability and set up failover. '
+        'That is weeks before the first CREATE TABLE, and the server has the size of the busiest day, so on most days it does almost nothing. '
+        'A database as a service needs three steps: create the database in the portal or with a script, it is ready in minutes with patches, backups and failover included, and you change the size later when the load changes. '
+        'Your time goes to the tables, not to the machine.'), b, an)
+
+
+def plat_private_cloud():
+    an, b = Anim(14), []
+    hosts = [80, 340, 600]
+
+    def vm(x, name, col=BL):
+        return bx(x, 190, 108, 96, fill='#f1f7fd', stroke=col, sw=1.6) + tx(x + 54, 216, name, 13.5, True, col, 'middle') \
+            + tx(x + 54, 242, 'its own OS', 12, fill=MUTED, anchor='middle') + tx(x + 54, 262, 'SQL Server', 12.5, True, anchor='middle')
+
+    b += [tx(80, 94, 'One pool of hardware, cut into virtual machines (VMs)', 15, True)]
+    b += [vm(80, 'VM A'), vm(202, 'VM B'), vm(600, 'VM D')]
+    b.append(g(an.on(0, 46), vm(340, 'VM C')))
+    b.append(g(an.on(56), vm(722, 'VM C', GR), tx(776, 180, 'started again here', 12, True, GR, 'middle')))
+    b += [bx(80, 306, 750, 44, fill='#f7f3ff', stroke=PU, sw=1.6),
+          tx(455, 333, 'Virtualization layer: Hyper-V or VMware', 14, True, PU, 'middle')]
+    for i, x in enumerate(hosts):
+        b += [bx(x, 370, 230, 76, fill='#f4f4f4', stroke=INK), tx(x + 115, 402, f'Physical server {i + 1}', 14, True, anchor='middle'),
+              tx(x + 115, 424, 'CPU, memory, disks', 12.5, fill=MUTED, anchor='middle')]
+    b.append(g(an.on(36), bx(340, 370, 230, 76, fill='#fdecea', stroke=RED, sw=2.2),
+               tx(455, 402, 'Physical server 2', 14, True, RED, 'middle'), tx(455, 424, '✗ the hardware fails', 13, True, RED, 'middle')))
+    b.append(g(an.on(46, 60), arrow([(450, 180), (450, 150), (776, 150), (776, 166)], colour=RED, sw=2.2)))
+    b += [bx(870, 190, 290, 256, fill='#fff8e6', stroke=AMB, sw=1.6),
+          tx(890, 220, 'Appliance', 15, True, AMB),
+          tx(890, 250, 'Hardware and software that', 13), tx(890, 270, 'you buy as one box, made for', 13),
+          tx(890, 290, 'one task. For example: a box', 13), tx(890, 310, 'for a data warehouse.', 13),
+          tx(890, 350, 'You put it in the same', 13, fill=MUTED), tx(890, 370, 'building. You still own it.', 13, fill=MUTED)]
+    b += [bx(40, 466, 1120, 56, fill='#fafafa'),
+          tx(600, 490, 'For your teams it works like a cloud: a new database server in minutes, not weeks.', 15, True, anchor='middle'),
+          tx(600, 511, 'But your company still buys, pays for and repairs all the hardware.', 13, fill=MUTED, anchor='middle')]
+    page('content/05-database-objects/plat-3-private-cloud.svg', 1200, 542, 'A private cloud: your hardware, with a virtualization layer', (
+        'An animation. Three physical servers are at the bottom. On top of them is a virtualization layer, Hyper-V or VMware. '
+        'On top of that are four virtual machines, A, B, C and D. Each one has its own operating system and its own SQL Server. '
+        'Physical server 2 fails. Virtual machine C, which was on it, is started again on physical server 3. '
+        'On the right, an appliance: hardware and software that you buy as one box, made for one task, for example a data warehouse. You still own it. '
+        'For your teams a private cloud works like a cloud, with a new database server in minutes. But your company still buys, pays for and repairs all the hardware.'), b, an)
+
+
+def plat_which_platform():
+    d = Diagram(1200, 640, 'Which platform? Three questions, in this order', (
+        'An animated decision map. Question 1: do you need the operating system, or a specific version of SQL Server? Yes: SQL Server on an Azure virtual machine, infrastructure as a service. '
+        'No: question 2. Do you need instance features: SQL Server Agent, cross-database queries, linked servers, Service Broker? Yes: Azure SQL Managed Instance, the usual choice to move an application that exists. '
+        'No: question 3. Must the data be ready for analytics in Fabric with no pipeline? Yes: SQL database in Microsoft Fabric. '
+        'No: Azure SQL Database, the default for a new cloud application.'))
+    qx, ax = 330, 900
+    d.chip(qx, 120, '1. Do you need the operating system,\nor a specific version of SQL Server?', w=420, tone='warn')
+    d.chip(qx, 270, '2. Do you need instance features?\nSQL Server Agent, cross-database queries,\nlinked servers, Service Broker', w=420, tone='warn')
+    d.chip(qx, 420, '3. Must the data be ready for analytics\nin Fabric, with no pipeline?', w=420, tone='warn')
+    d.node(ax, 106, 'sql-server', 'SQL Server on Azure VM', 'IaaS · all control, all the work')
+    d.node(ax, 256, 'sql-managed-instance', 'Azure SQL Managed Instance', 'PaaS · move an application that exists')
+    d.layers['nodes'].append(fabric_tile(ax, 410, 52) + tx(ax, 455, 'SQL database in Fabric', 14, True, anchor='middle')
+                             + tx(ax, 471, 'SaaS · a copy for analytics is included', 12, fill=MUTED, anchor='middle'))
+    d.node(qx, 544, 'sql-database', 'Azure SQL Database', 'PaaS · the default for a new cloud application')
+    yes = [[(540, 120), (862, 120)], [(540, 270), (862, 270)], [(540, 420), (866, 420)]]
+    no = [[(qx, 146), (qx, 234)], [(qx, 305), (qx, 392)], [(qx, 446), (qx, 510)]]
+    for p in yes + no:
+        d.edge(p)
+    for p in yes:
+        d.edge_label(700, p[0][1] + 4, 'Yes')
+    for p in no:
+        d.edge_label(qx, (p[0][1] + p[1][1]) / 2 + 5, 'No')
+    d.packets([no[0], no[1], no[2]], slot=1.4)
+    d.write('content/05-database-objects/plat-4-which-platform.svg')
+
+
+def plat_instance_or_database():
+    d = Diagram(1200, 580, 'An instance with many databases, or one database that stands alone', (
+        'Two pictures. Left: Azure SQL Managed Instance, inside a virtual network, your private network in Azure. One instance holds many databases, here ShopDb and StockDb. '
+        'A query in ShopDb can read StockDb with a three-part name: SELECT FROM StockDb.dbo.Inventory. The instance also has SQL Server Agent, linked servers, Service Broker and Database Mail. '
+        'Right: Azure SQL Database. The logical server is a name for the connection, not an instance. Each database stands alone: '
+        'there is no three-part name between ShopDb and StockDb, no SQL Server Agent, no linked servers, no Service Broker and no Database Mail.'))
+    d.group('teal', 40, 70, 560, 400, 'Virtual network', 'your private network in Azure')
+    d.group('server', 60, 112, 520, 340, 'Azure SQL Managed Instance', 'one instance, many databases', icon='sql-managed-instance')
+    d.node(170, 210, 'sql-database', 'ShopDb')
+    d.node(400, 210, 'sql-database', 'StockDb')
+    d.edge([(206, 210), (364, 210)], both=True)
+    d.edge_label(285, 296, 'SELECT … FROM StockDb.dbo.Inventory')
+    d.layers['notes'].append(tx(285, 316, 'a three-part name: database.schema.table', 12, fill=MUTED, anchor='middle'))
+    d.chip(190, 368, 'SQL Server Agent', w=170, tone='ok')
+    d.chip(420, 368, 'Linked servers', w=170, tone='ok')
+    d.chip(190, 414, 'Service Broker', w=170, tone='ok')
+    d.chip(420, 414, 'Database Mail', w=170, tone='ok')
+
+    d.layers['notes'].append(tx(640, 96, 'Azure SQL Database', 14.5, True))
+    d.group('server', 640, 112, 520, 340, 'Logical server', 'a name for the connection, not an instance', icon='sql-server')
+    d.node(750, 210, 'sql-database', 'ShopDb')
+    d.node(980, 210, 'sql-database', 'StockDb')
+    d.layers['notes'].append(tx(865, 222, '✗', 30, True, RED, 'middle'))
+    d.edge_label(865, 296, 'no three-part name between databases')
+    d.chip(770, 368, 'No SQL Server Agent', w=180, tone='warn')
+    d.chip(1010, 368, 'No linked servers', w=180, tone='warn')
+    d.chip(770, 414, 'No Service Broker', w=180, tone='warn')
+    d.chip(1010, 414, 'No Database Mail', w=180, tone='warn')
+    d.steps(56, 506, [
+        ('Managed Instance.', 'An application that was written for a full SQL Server finds what it expects.'),
+        ('SQL Database.', 'Each database is its own service. Less to manage, and fewer features around the database.'),
+    ], 1088)
+    d.write('content/05-database-objects/plat-5-instance-or-database.svg')
+
+
+def plat_mi_link():
+    d = Diagram(1200, 480, 'Managed Instance link: SQL Server in your building, a copy in Azure', (
+        'An animated picture. On the left, your data centre, with a SQL Server that holds the ordering database and takes the reads and writes. '
+        'On the right, Azure SQL Managed Instance, with the same database as a read-only copy, near real time. '
+        'Between them is the Managed Instance link: a distributed availability group sends each change from SQL Server to Azure. '
+        'Three uses. Read offloading: reports read the copy in Azure. Disaster recovery: if the building fails, the copy in Azure can take over. '
+        'Migration with minimal downtime: the copy stays in sync and you change over in a short planned moment.'))
+    d.group('outside', 40, 80, 380, 236, 'Your data centre', 'on-premises')
+    d.node(230, 170, 'sql-server', 'SQL Server', 'the ordering database\nreads and writes')
+    d.group('server', 780, 80, 380, 236, 'Azure SQL Managed Instance', icon='sql-managed-instance')
+    d.node(970, 170, 'sql-database', 'The same database', 'a copy, near real time\nread-only')
+    d.edge([(270, 170), (930, 170)])
+    d.edge_label(600, 158, 'Managed Instance link')
+    d.edge_label(600, 198, 'a distributed availability group sends each change')
+    d.packets([[(270, 170), (930, 170)]], slot=2.2)
+    d.steps(56, 358, [
+        ('Read offloading.', 'Reports read the copy in Azure. The server in your building does the orders.'),
+        ('Disaster recovery.', 'If the building fails, the copy in Azure can take over.'),
+        ('Migration with minimal downtime.', 'The copy stays in sync. You change over in a short, planned moment.'),
+    ], 1088)
+    d.write('content/05-database-objects/plat-6-mi-link.svg')
+
+
+def plat_fabric_mirroring():
+    d = Diagram(1200, 560, 'SQL database in Fabric: one write, two copies', (
+        'An animated picture of a Fabric workspace. Step 1: the ordering app writes orders to the SQL database, the live tables. '
+        'Step 2: automatic mirroring copies each insert, update and delete to OneLake as Delta Parquet files, with no pipeline and no trigger. '
+        'Step 3: the SQL analytics endpoint gives a read-only T-SQL view of those files. '
+        'Step 4: an analyst runs a heavy report on the SQL analytics endpoint. The report reads the copy, so it does not slow down the orders.'))
+    d.node(110, 215, 'app-service', 'Ordering app', 'takes orders')
+    d.group('teal', 230, 80, 930, 290, 'Fabric workspace')
+    d.node(360, 215, 'sql-database', 'SQL database', 'the live tables\nmany small writes')
+    d.group('green', 500, 126, 270, 210, 'OneLake', 'the storage of Fabric')
+    d.chip(635, 215, 'Delta Parquet files\na copy of each table', w=220)
+    d.chip(920, 215, 'SQL analytics endpoint\nread-only T-SQL', w=210, tone='ok')
+    d.node(1095, 205, 'users', 'Analyst', 'a heavy report', size=44)
+    d.edge([(142, 215), (328, 215)])
+    d.edge([(392, 215), (523, 215)])
+    d.edge([(747, 215), (813, 215)])
+    d.edge([(1070, 205), (1027, 211)])
+    d.badge(186, 215, 1)
+    d.badge(446, 215, 2)
+    d.badge(790, 240, 3)
+    d.badge(1048, 180, 4)
+    d.packets([[(142, 215), (328, 215)], [(392, 215), (523, 215)], [(747, 215), (813, 215)], [(1070, 205), (1027, 211)]])
+    d.steps(56, 410, [
+        ('The app writes.', 'INSERT, UPDATE, DELETE in the SQL database. This is the operational (OLTP) side.'),
+        ('Automatic mirroring.', 'Fabric copies each change to OneLake as Delta Parquet. No pipeline, no trigger, no set-up.'),
+        ('SQL analytics endpoint.', 'A read-only T-SQL view of the copy. Each table that you create shows here.'),
+        ('The report reads the copy.', 'A heavy query does not touch the live tables, so the orders stay fast.'),
+    ], 1088)
+    d.write('content/05-database-objects/plat-7-fabric-mirroring.svg')
+
+
+def plat_two_systems_or_one():
+    an, b = Anim(14), []
+    lanes = [
+        (84, 'Classic: two systems, and a pipeline that you build', AMB, '#fff8e6',
+         [('Operational database', 'the orders'), ('ETL pipeline', 'runs each night'), ('Data warehouse', 'a second system'), ('Report', '')],
+         ['The report shows yesterday.', 'You build, run and repair', 'the pipeline.'], 4),
+        (272, 'SQL database in Fabric: the copy is part of the product', GR, '#eef7e9',
+         [('SQL database', 'the orders'), ('Automatic mirroring', 'always on'), ('OneLake', 'Delta Parquet files'), ('Report', '')],
+         ['The report is near real time.', 'There is no pipeline', 'to build.'], 50),
+    ]
+    for y, name, col, fill, boxes, notes, t0 in lanes:
+        b += [bx(40, y, 1120, 168, fill=fill, stroke=col, sw=1.8), tx(60, y + 28, name, 16, True, col)]
+        sy = y + 50
+        for i, (h, s) in enumerate(boxes):
+            x = 60 + i * 218
+            b.append(g(an.on(t0 + i * 9), bx(x, sy, 180, 90, stroke=col if i == 1 else '#7d8998', sw=2 if i == 1 else 1.4),
+                       tx(x + 90, sy + (50 if not s else 40), h, 14, True, anchor='middle'),
+                       tx(x + 90, sy + 62, s, 12.5, fill=MUTED, anchor='middle')))
+            if i < 3:
+                b.append(arrow([(x + 180, sy + 45), (x + 216, sy + 45)]))
+        for i, n in enumerate(notes):
+            b.append(tx(936, sy + 28 + i * 22, n, 13.5, i == 0, INK if i == 0 else MUTED))
+    page('content/05-database-objects/plat-8-two-systems-or-one.svg', 1200, 460, 'From the orders to the report: two ways', (
+        'An animation with two lanes. Classic: an operational database with the orders, an ETL pipeline that runs each night, a data warehouse as a second system, and a report. '
+        'The report shows yesterday, and you build, run and repair the pipeline. '
+        'SQL database in Fabric: the SQL database with the orders, automatic mirroring that is always on, OneLake with Delta Parquet files, and a report. '
+        'The report is near real time, and there is no pipeline to build.'), b, an)
+
+
+
 if __name__ == '__main__':
+    plat_ladder()
+    plat_what_it_takes()
+    plat_private_cloud()
+    plat_which_platform()
+    plat_instance_or_database()
+    plat_mi_link()
+    plat_fabric_mirroring()
+    plat_two_systems_or_one()
     obj_cost_of_change()
     obj_the_map()
     obj_add_it_later()
